@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "./prisma";
+import { unstable_cache } from "next/cache";
 
 export const socialsSchema = z.object({
   instagram: z.string().optional(),
@@ -12,12 +13,16 @@ export const socialsSchema = z.object({
 
 export type Socials = z.infer<typeof socialsSchema>;
 
-export async function getSettings() {
-  const setting = await prisma.setting.findUnique({ where: { id: "global" } });
-  if (!setting) return null;
-  const socials = socialsSchema.safeParse(setting.socials);
-  return { ...setting, socials: socials.success ? socials.data : {} };
-}
+export const getSettings = unstable_cache(
+  async () => {
+    const setting = await prisma.setting.findUnique({ where: { id: "global" } });
+    if (!setting) return null;
+    const socials = socialsSchema.safeParse(setting.socials);
+    return { ...setting, socials: socials.success ? socials.data : {} };
+  },
+  ["public-settings"],
+  { tags: ["settings"] },
+);
 
 export function settingsJson(socials: Socials): Prisma.InputJsonValue {
   return socials as Prisma.InputJsonValue;
