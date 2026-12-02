@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { getSettings } from "@/lib/settings";
+import { CartProvider } from "@/components/storefront/CartProvider";
+import { CartDrawer } from "@/components/storefront/CartDrawer";
 
 export default async function StorefrontLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSettings();
   const socials = settings?.socials ?? {};
 
   return (
-    <>
+    <CartProvider>
       {settings?.announcementBar && (
         <div className="bg-[var(--pd-pink)] px-4 py-2 text-center text-sm font-semibold text-white">
           {settings.announcementBar}
@@ -21,6 +23,7 @@ export default async function StorefrontLayout({ children }: { children: React.R
             <Link href="/news">News</Link>
             <Link href="/about">About</Link>
             <Link href="/contact">Contact</Link>
+            <CartDrawer />
           </nav>
         </div>
       </header>
@@ -45,6 +48,6 @@ export default async function StorefrontLayout({ children }: { children: React.R
           </div>
         </div>
       </footer>
-    </>
+    </CartProvider>
   );
 }
