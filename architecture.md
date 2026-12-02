@@ -110,7 +110,7 @@ src/
 - **Next.js version:** Next.js 15 (latest stable). It has the widest compatibility with `@react-pdf/renderer`, Prisma and the Supabase SSR helpers. Do not use Next 16 in V1.
 - **Caching API:** `unstable_cache` with `revalidateTag`. Tags: `brands`, `products`, `merch`, `posts`, `settings`.
 - **Images:** configure `next/image` remote patterns for the Supabase Storage domain.
-- **Environment variables:** `DATABASE_URL`, `DIRECT_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_USER_ID`, `PAYSTACK_SECRET_KEY`, `RESEND_API_KEY`, `RECEIPT_TOKEN_SECRET`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `NEXT_PUBLIC_SITE_URL`. Secret keys are server-only.
+- **Environment variables:** `DATABASE_URL`, `DIRECT_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_USER_ID`, `PAYSTACK_SECRET_KEY`, `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `RECEIPT_TOKEN_SECRET`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `NEXT_PUBLIC_SITE_URL`. Secret keys are server-only.
 
 ---
 
