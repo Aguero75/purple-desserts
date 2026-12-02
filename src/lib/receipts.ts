@@ -36,11 +36,24 @@ type ReceiptOrder = {
   items: Array<{ id: string; nameSnapshot: string; priceSnapshot: number; quantity: number }>;
 };
 
-export function buildReceiptPdf(order: ReceiptOrder) {
-  const statusMark = order.status === "CANCELLED" ? "VOID" : order.status === "REFUNDED" ? "REFUND" : null;
+type ReceiptSettings = {
+  businessName?: string | null;
+  contactEmail?: string | null;
+  contactPhone?: string | null;
+  address?: string | null;
+  nafdacNumber?: string | null;
+  receiptFooter?: string | null;
+};
+
+export function buildReceiptPdf(order: ReceiptOrder, settings?: ReceiptSettings | null) {
+  const statusMark = order.status === "CANCELLED" ? "VOID" : order.status === "REFUNDED" ? "REFUNDED" : null;
   return React.createElement(Document, null,
     React.createElement(Page, { size: "A4", style: styles.page },
-      React.createElement(Text, { style: styles.title }, "Purple Desserts Receipt"),
+      React.createElement(Text, { style: styles.title }, `${settings?.businessName ?? "Purple Desserts"} Receipt`),
+      settings?.address && React.createElement(Text, null, settings.address),
+      settings?.contactPhone && React.createElement(Text, null, settings.contactPhone),
+      settings?.contactEmail && React.createElement(Text, null, settings.contactEmail),
+      settings?.nafdacNumber && React.createElement(Text, null, `NAFDAC: ${settings.nafdacNumber}`),
       statusMark && React.createElement(Text, null, statusMark),
       React.createElement(Text, null, `Receipt: ${order.receiptNo}`),
       React.createElement(Text, null, `Date: ${formatLagosDate(order.paidAt ?? order.createdAt)}`),
@@ -55,6 +68,7 @@ export function buildReceiptPdf(order: ReceiptOrder) {
       React.createElement(Text, null, `Delivery: ${formatNaira(order.deliveryFee)} (${order.deliveryFeePaid ? "Paid" : "Unpaid"})`),
       React.createElement(Text, null, `Grand total: ${formatNaira(order.total + order.deliveryFee)}`),
       React.createElement(Text, null, `Payment: ${order.paymentMethod ?? "PAYSTACK"}`),
+      settings?.receiptFooter && React.createElement(Text, null, settings.receiptFooter),
     ),
   );
 }
