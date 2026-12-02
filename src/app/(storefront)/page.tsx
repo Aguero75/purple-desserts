@@ -1,12 +1,87 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getBestSellers, getVisibleBrands } from "@/lib/catalog";
+import { getBestSellers, getCatalogImageUrl, getVisibleBrands } from "@/lib/catalog";
 import { prisma } from "@/lib/prisma";
 import { formatLagosDate } from "@/lib/time";
 import { BestSellers } from "@/components/storefront/BestSellers";
 import { WholesaleForm } from "@/components/storefront/WholesaleForm";
 
 export const revalidate = 60;
+
+const FALLBACK_BEST_SELLERS = [
+  {
+    id: "fallback-1",
+    slug: "grumpy-bears",
+    name: "Grumpy Bears",
+    brandName: "DR. JIGGLES GUMMIES",
+    brandSlug: "dr-jiggles",
+    image: null,
+    effectivePrice: 3500,
+    outOfStock: false,
+  },
+  {
+    id: "fallback-2",
+    slug: "sweet-and-sour-love",
+    name: "Sweet and Sour Love",
+    brandName: "DR. JIGGLES GUMMIES",
+    brandSlug: "dr-jiggles",
+    image: null,
+    effectivePrice: 3500,
+    outOfStock: false,
+  },
+  {
+    id: "fallback-3",
+    slug: "peach-rings",
+    name: "Peach Rings",
+    brandName: "DR. JIGGLES GUMMIES",
+    brandSlug: "dr-jiggles",
+    image: null,
+    effectivePrice: 3500,
+    outOfStock: false,
+  },
+  {
+    id: "fallback-4",
+    slug: "nut-clusters",
+    name: "Nut Clusters",
+    brandName: "VIBES",
+    brandSlug: "vibes",
+    image: null,
+    effectivePrice: 5000,
+    outOfStock: false,
+  },
+];
+
+const FALLBACK_POSTS = [
+  {
+    id: "post-fallback-1",
+    slug: "",
+    category: "NEW LAUNCH",
+    title: "[HEADLINE]",
+    date: "[DATE]",
+    bgClass: "bg-lavender-soft",
+    imageUrl: null as string | null,
+  },
+  {
+    id: "post-fallback-2",
+    slug: "",
+    category: "BEHIND THE SCENES",
+    title: "[HEADLINE]",
+    date: "[DATE]",
+    bgClass: "bg-pink-soft",
+    imageUrl: null as string | null,
+  },
+  {
+    id: "post-fallback-3",
+    slug: "",
+    category: "IN THE PRESS",
+    title: "[HEADLINE]",
+    date: "[DATE]",
+    bgClass: "bg-sky-soft",
+    imageUrl: null as string | null,
+  },
+];
+
+const POST_BGS = ["bg-lavender-soft", "bg-pink-soft", "bg-sky-soft"];
 
 export default async function HomePage() {
   const [brands, bestSellers, posts] = await Promise.all([
@@ -19,38 +94,9 @@ export default async function HomePage() {
     }),
   ]);
 
-  return (
-    <main>
-      <section className="relative min-h-[420px] overflow-hidden bg-[var(--pd-purple)] text-white">
-        <div className="mx-auto flex max-w-6xl items-center px-4 py-20">
-          <div className="max-w-xl">
-            <p className="font-semibold">Making Celebrations Sweeter</p>
-            <h1 className="mt-3 font-[family-name:var(--font-baloo)] text-5xl font-extrabold md:text-7xl">Purple Desserts</h1>
-            <p className="mt-4 text-lg">Gummies, vibes and treats for every celebration.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-16" aria-labelledby="brands-heading">
-        <h2 id="brands-heading" className="text-3xl font-bold">Our brands</h2>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          {brands.map((brand) => (
-            <Link href={`/brands/${brand.slug}`} key={brand.id} className="overflow-hidden rounded-2xl border">
-              {brand.cardImageUrl || brand.heroUrl ? (
-                <Image src={brand.cardImageUrl || brand.heroUrl} alt={brand.name} width={800} height={450} sizes="(max-width: 640px) 100vw, 50vw" className="h-64 w-full object-cover" />
-              ) : null}
-              <div className="p-5" style={{ background: brand.bgColor, color: brand.textColor }}>
-                <h3 className="text-2xl font-bold">{brand.name}</h3>
-                <p>{brand.tagline}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-16" aria-labelledby="best-heading">
-        <h2 id="best-heading" className="text-3xl font-bold">Best sellers</h2>
-        <BestSellers initialItems={bestSellers.map((product) => ({
+  const bestSellerItems =
+    bestSellers.length > 0
+      ? bestSellers.map((product) => ({
           id: product.id,
           slug: product.slug,
           name: product.name,
@@ -60,31 +106,509 @@ export default async function HomePage() {
           effectivePrice: product.variants.length
             ? Math.min(...product.variants.map((v) => v.salePrice ?? v.price))
             : product.salePrice ?? product.price,
-          outOfStock: !product.inStock || (product.variants.length > 0 && product.variants.every((v) => !v.inStock)),
-        }))} />
+          outOfStock:
+            !product.inStock ||
+            (product.variants.length > 0 && product.variants.every((v) => !v.inStock)),
+        }))
+      : FALLBACK_BEST_SELLERS;
+
+  const newsItems =
+    posts.length > 0
+      ? posts.map((post, idx) => ({
+          id: post.id,
+          slug: post.slug,
+          category: post.category,
+          title: post.title,
+          date: post.publishedAt ? formatLagosDate(post.publishedAt) : "",
+          bgClass: POST_BGS[idx % POST_BGS.length],
+          imageUrl: post.imageUrl,
+        }))
+      : FALLBACK_POSTS;
+
+  return (
+    <main className="flex-1">
+      {/* Hero Section */}
+      <section className="relative bg-gradient-to-b from-royal-purple to-royal-purple-bright text-light-on-primary overflow-hidden">
+        <div className="max-w-6xl mx-auto px-4 sm:px-page-margin pt-8 pb-16 sm:pt-10 sm:pb-24 md:pt-14 md:pb-28 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div className="lg:col-span-6 flex flex-col gap-gutter-md">
+            <span className="font-label text-label-sm uppercase text-lavender-eyebrow">
+              PURPLE DESSERTS LIMITED
+            </span>
+            <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">
+              Sweet things, made in Lagos.
+            </h1>
+            <p className="font-body text-body-lg text-lavender-light max-w-lg text-pretty">
+              Purple Desserts Limited is the home of Dr. Jiggles Gummies and VIBES snack bars.
+              Playful treats and good-mood snacks, made by Lagos for Lagos.
+            </p>
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-gutter-md pt-gutter-xs">
+              <a
+                href="#brands"
+                className="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-bubblegum-pink text-on-bubblegum-pink px-6 py-3 font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary"
+              >
+                Explore our brands
+              </a>
+              <a
+                href="#wholesale"
+                className="w-full sm:w-auto inline-flex items-center justify-center rounded-full border border-lavender-light/70 text-light-on-primary px-6 py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-on-primary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bubblegum-pink"
+              >
+                Become a stockist
+              </a>
+            </div>
+          </div>
+
+          {/* Overlapping Tilted Product Placeholders */}
+          <div className="lg:col-span-6 flex items-center justify-center py-4">
+            <div className="relative flex items-center justify-center">
+              <div className="w-36 h-52 sm:w-52 sm:h-72 rounded-xl bg-royal-purple/75 border border-lavender-eyebrow/50 -rotate-6 flex items-center justify-center p-4 text-center shadow-lg">
+                <span className="font-body text-body-sm text-light-on-primary">
+                  [Dr. Jiggles pouch photo]
+                </span>
+              </div>
+              <div className="w-36 h-52 sm:w-52 sm:h-72 rounded-xl bg-royal-purple/75 border border-lavender-eyebrow/50 rotate-6 -ml-6 sm:-ml-8 mt-6 flex items-center justify-center p-4 text-center shadow-lg">
+                <span className="font-body text-body-sm text-light-on-primary">
+                  [VIBES bar photo]
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Curved Convex Bottom Edge */}
+        <div className="w-full overflow-hidden leading-none">
+          <svg
+            viewBox="0 0 1440 72"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="w-full h-10 md:h-16 block"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M0 0C360 72 1080 72 1440 0V72H0V0Z" className="fill-light-surface" />
+          </svg>
+        </div>
       </section>
 
-      <section className="bg-[#fffafc] px-4 py-16">
-        <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2">
-          <div>
-            <h2 className="text-3xl font-bold">About Purple Desserts</h2>
-            <p className="mt-4">Purple Desserts creates joyful confectionery for celebrations across Lagos and beyond.</p>
+      {/* Section 1: Our Brands */}
+      <section id="brands" className="bg-light-surface py-12 md:py-section" aria-labelledby="brands-heading">
+        <div className="max-w-6xl mx-auto px-4 sm:px-page-margin flex flex-col gap-gutter-xl">
+          <div className="text-center max-w-2xl mx-auto flex flex-col gap-gutter-sm">
+            <span className="font-label text-label-sm uppercase text-ink-muted">OUR BRANDS</span>
+            <h2
+              id="brands-heading"
+              className="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-purple text-balance"
+            >
+              Every product deserves a brand of its own
+            </h2>
+            <p className="font-body text-body-md text-ink-muted text-pretty">
+              Each Purple Desserts brand has its own personality, its own story and its own world.
+              Step inside, and watch the family grow into more categories.
+            </p>
           </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-stretch">
+            {brands.length > 0 ? (
+              brands.map((brand, idx) => {
+                const isFirst = idx % 2 === 0;
+                const cardBg = isFirst ? "bg-lavender-tint" : "bg-peach-tint";
+                const boxBg = isFirst
+                  ? "bg-lavender-box border-royal-purple/40"
+                  : "bg-peach-box border-ink-muted/40";
+                const image = brand.cardImageUrl || brand.heroUrl;
+
+                return (
+                  <article
+                    key={brand.id}
+                    className={`h-full ${cardBg} rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md`}
+                  >
+                    <div className="flex flex-col gap-gutter-md">
+                      {image ? (
+                        <div className="h-52 w-full rounded-lg overflow-hidden">
+                          <Image
+                            src={image}
+                            alt={brand.name}
+                            width={800}
+                            height={450}
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                      ) : (
+                        <div
+                          className={`h-52 w-full rounded-lg ${boxBg} border border-dashed flex items-center justify-center p-4 text-center`}
+                        >
+                          <span className="font-body text-body-sm text-ink-purple">
+                            [{brand.name} logo and art]
+                          </span>
+                        </div>
+                      )}
+                      <div className="flex flex-col gap-gutter-xs">
+                        <h3 className="font-headline text-title-lg text-ink-purple">
+                          {brand.name}
+                        </h3>
+                        <p className="font-body text-body-md text-ink-muted text-pretty">
+                          {brand.tagline}
+                        </p>
+                      </div>
+                    </div>
+                    <footer>
+                      <Link
+                        href={`/brands/${brand.slug}`}
+                        className="font-label text-label-lg text-royal-purple underline underline-offset-4 hover:text-light-secondary"
+                      >
+                        Enter the world of {brand.name}
+                      </Link>
+                    </footer>
+                  </article>
+                );
+              })
+            ) : (
+              <>
+                <article className="h-full bg-lavender-tint rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                  <div className="flex flex-col gap-gutter-md">
+                    <div className="h-52 w-full rounded-lg bg-lavender-box border border-dashed border-royal-purple/40 flex items-center justify-center p-4 text-center">
+                      <span className="font-body text-body-sm text-ink-purple">
+                        [Dr. Jiggles logo and character art]
+                      </span>
+                    </div>
+                    <div className="flex flex-col gap-gutter-xs">
+                      <h3 className="font-headline text-title-lg text-ink-purple">
+                        Dr. Jiggles Gummies
+                      </h3>
+                      <p className="font-body text-body-md text-ink-muted text-pretty">
+                        Gummies with a cast of characters. Wiggly, chewy and a little cheeky, set in
+                        everyday Lagos life.
+                      </p>
+                    </div>
+                  </div>
+                  <footer>
+                    <a
+                      href="#best-sellers"
+                      className="font-label text-label-lg text-royal-purple underline underline-offset-4 hover:text-light-secondary"
+                    >
+                      Enter the world of Dr. Jiggles
+                    </a>
+                  </footer>
+                </article>
+
+                <article className="h-full bg-peach-tint rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                  <div className="flex flex-col gap-gutter-md">
+                    <div className="h-52 w-full rounded-lg bg-peach-box border border-dashed border-ink-muted/40 flex items-center justify-center p-4 text-center">
+                      <span className="font-body text-body-sm text-ink-purple">
+                        [VIBES logo and bar photo]
+                      </span>
+                    </div>
+                    <div className="flex flex-col gap-gutter-xs">
+                      <h3 className="font-headline text-title-lg text-ink-purple">VIBES</h3>
+                      <p className="font-body text-body-md text-ink-muted text-pretty">
+                        Snack bars made for good-mood moments, with honey and chocolate-coated nut
+                        clusters.
+                      </p>
+                    </div>
+                  </div>
+                  <footer>
+                    <a
+                      href="#best-sellers"
+                      className="font-label text-label-lg text-royal-purple underline underline-offset-4 hover:text-light-secondary"
+                    >
+                      Enter the world of VIBES
+                    </a>
+                  </footer>
+                </article>
+              </>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 2: Best Sellers */}
+      <section
+        id="best-sellers"
+        className="bg-lavender-mist py-12 md:py-section"
+        aria-labelledby="best-heading"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-page-margin flex flex-col gap-gutter-xl">
+          <div className="text-center flex flex-col gap-gutter-xs">
+            <span className="font-label text-label-sm uppercase text-ink-muted">
+              CUSTOMER FAVOURITES
+            </span>
+            <h2
+              id="best-heading"
+              className="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-purple"
+            >
+              Best sellers
+            </h2>
+          </div>
+
+          <BestSellers initialItems={bestSellerItems} />
+        </div>
+      </section>
+
+      {/* Section 3: Our Profile, Key Facts & What We Do */}
+      <section id="profile" className="bg-warm-cream py-12 md:py-section">
+        <div className="max-w-6xl mx-auto px-4 sm:px-page-margin flex flex-col gap-gutter-xl">
+          {/* Our Profile */}
+          <div className="text-center max-w-3xl mx-auto flex flex-col gap-gutter-sm">
+            <span className="font-label text-label-sm uppercase text-ink-muted">OUR PROFILE</span>
+            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-purple text-balance">
+              The next great global food brands can come from Nigeria.
+            </h2>
+            <p className="font-body text-body-md text-ink-muted text-pretty">
+              Purple Desserts Limited is a food innovation company. We turn bold ideas into
+              products, and products into brands, with Nigerian flavour, humour and ambition at the
+              centre. We are building the company that proves it.
+            </p>
+          </div>
+
+          {/* Key Facts */}
+          <div className="flex flex-col gap-gutter-md">
+            <h3 className="font-headline text-title-lg text-ink-purple text-center">Key facts</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+              <div className="h-full bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-sm flex flex-col items-center text-center gap-gutter-xs">
+                <span className="font-headline text-headline-lg-mobile text-light-tertiary">
+                  Lagos
+                </span>
+                <p className="font-body text-body-sm text-ink-muted text-balance">
+                  Where every Purple Desserts brand begins.
+                </p>
+              </div>
+              <div className="h-full bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-sm flex flex-col items-center text-center gap-gutter-xs">
+                <span className="font-headline text-headline-lg-mobile text-light-tertiary">
+                  2 brands
+                </span>
+                <p className="font-body text-body-sm text-ink-muted text-balance">
+                  Dr. Jiggles Gummies and VIBES are on the market today.
+                </p>
+              </div>
+              <div className="h-full bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-sm flex flex-col items-center text-center gap-gutter-xs">
+                <span className="font-headline text-headline-lg-mobile text-light-tertiary tabular-nums">
+                  2025
+                </span>
+                <p className="font-body text-body-sm text-ink-muted text-balance">
+                  The year we launched, with more categories in development.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* What We Do */}
+          <div className="flex flex-col gap-gutter-lg pt-gutter-md">
+            <div className="text-center flex flex-col gap-gutter-xs">
+              <span className="font-label text-label-sm uppercase text-ink-muted">WHAT WE DO</span>
+              <h3 className="font-headline text-headline-md text-ink-purple">
+                Create. Build. Grow.
+              </h3>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+              <div className="h-full bg-lavender-tint rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+                <h4 className="font-headline text-title-lg text-ink-purple">Create</h4>
+                <p className="font-body text-body-sm text-ink-muted text-pretty">
+                  We turn bold ideas into products people crave, from the first recipe to the final
+                  pack.
+                </p>
+              </div>
+              <div className="h-full bg-lavender-tint rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+                <h4 className="font-headline text-title-lg text-ink-purple">Build</h4>
+                <p className="font-body text-body-sm text-ink-muted text-pretty">
+                  We give every product a brand with a personality, a story and a loyal following.
+                </p>
+              </div>
+              <div className="h-full bg-lavender-tint rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+                <h4 className="font-headline text-title-lg text-ink-purple">Grow</h4>
+                <p className="font-body text-body-sm text-ink-muted text-pretty">
+                  We take brands from Lagos shelves toward markets around the world.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 4: About Us */}
+      <section id="about" className="bg-warm-cream pb-12 md:pb-section pt-4">
+        <div className="max-w-6xl mx-auto px-4 sm:px-page-margin grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-gutter-xl items-center">
+          <div className="h-60 sm:h-72 md:h-80 w-full rounded-xl bg-lavender-box border border-dashed border-royal-purple/30 flex items-center justify-center p-gutter-lg text-center">
+            <span className="font-body text-body-sm text-ink-purple">
+              [Founder or team photo, or confectioner at work in kitchen]
+            </span>
+          </div>
+
+          <div className="flex flex-col gap-gutter-md">
+            <span className="font-label text-label-sm uppercase text-ink-muted">ABOUT US</span>
+            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-purple text-balance">
+              A confectionery company with a big sweet tooth for ideas
+            </h2>
+            <p className="font-body text-body-md text-ink-muted text-pretty">
+              Purple Desserts Limited was founded in Lagos to build confectionery and snack brands
+              that feel fun, familiar and proudly Nigerian.
+            </p>
+            <p className="font-body text-body-md text-ink-muted text-pretty">
+              [ADD YOUR STORY: why you started, what you stand for, and where you are headed.]
+            </p>
+            <div className="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+              <span className="rounded-full bg-lavender-tint text-royal-purple px-4 py-1.5 font-label text-label-sm">
+                Made for Lagos
+              </span>
+              <span className="rounded-full bg-lavender-tint text-royal-purple px-4 py-1.5 font-label text-label-sm">
+                Playful by design
+              </span>
+              <span className="rounded-full bg-lavender-tint text-royal-purple px-4 py-1.5 font-label text-label-sm">
+                Built to grow
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 5: Wholesale & Distributors */}
+      <section id="wholesale" className="bg-royal-purple text-light-on-primary py-12 md:py-section">
+        <div className="max-w-6xl mx-auto px-4 sm:px-page-margin grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-gutter-xl items-center">
+          <div className="flex flex-col gap-gutter-md">
+            <span className="font-label text-label-sm uppercase text-lavender-eyebrow">
+              WHOLESALE AND DISTRIBUTORS
+            </span>
+            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary text-balance">
+              Stock Purple Desserts brands
+            </h2>
+            <p className="font-body text-body-md text-lavender-light max-w-md text-pretty">
+              Tell us about your store or distribution network and we will send our wholesale price
+              list and minimum order details.
+            </p>
+            <ul className="flex flex-col gap-gutter-sm pt-gutter-xs">
+              <li className="flex items-center gap-gutter-sm">
+                <span
+                  className="w-2 h-2 rounded-full bg-bubblegum-pink shrink-0"
+                  aria-hidden="true"
+                />
+                <span className="font-body text-body-md text-lavender-light">
+                  Tiered wholesale pricing
+                </span>
+              </li>
+              <li className="flex items-center gap-gutter-sm">
+                <span
+                  className="w-2 h-2 rounded-full bg-bubblegum-pink shrink-0"
+                  aria-hidden="true"
+                />
+                <span className="font-body text-body-md text-lavender-light">
+                  Display-ready packs for counters and shelves
+                </span>
+              </li>
+              <li className="flex items-center gap-gutter-sm">
+                <span
+                  className="w-2 h-2 rounded-full bg-bubblegum-pink shrink-0"
+                  aria-hidden="true"
+                />
+                <span className="font-body text-body-md text-lavender-light">
+                  Support for retailers and distributors
+                </span>
+              </li>
+            </ul>
+          </div>
+
           <WholesaleForm />
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16" aria-labelledby="posts-heading">
-        <h2 id="posts-heading" className="text-3xl font-bold">Latest news</h2>
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
-          {posts.map((post) => (
-            <article className="rounded border p-5" key={post.id}>
-              <p className="text-sm">{post.publishedAt ? formatLagosDate(post.publishedAt) : ""}</p>
-              <h3 className="mt-2 text-xl font-bold">{post.title}</h3>
-              <p className="mt-2">{post.excerpt}</p>
-              <Link className="mt-4 inline-block underline" href={`/news/${post.slug}`}>Read more</Link>
-            </article>
-          ))}
+      {/* Section 6: Testimonials */}
+      <section id="testimonials" className="bg-light-surface py-12 md:py-section">
+        <div className="max-w-6xl mx-auto px-4 sm:px-page-margin flex flex-col gap-gutter-xl">
+          <div className="text-center flex flex-col gap-gutter-xs">
+            <span className="font-label text-label-sm uppercase text-ink-muted">
+              WHAT PEOPLE SAY
+            </span>
+            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-purple">
+              Testimonials
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <blockquote className="h-full bg-neutral-tint rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div className="flex flex-col gap-gutter-sm">
+                <span
+                  className="font-display text-headline-lg text-light-tertiary leading-none"
+                  aria-hidden="true"
+                >
+                  “
+                </span>
+                <p className="font-body text-body-md text-ink-purple">
+                  [ADD A REAL CUSTOMER QUOTE HERE]
+                </p>
+              </div>
+              <footer className="font-label text-label-md text-ink-purple">
+                [CUSTOMER NAME]
+              </footer>
+            </blockquote>
+
+            <blockquote className="h-full bg-neutral-tint rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div className="flex flex-col gap-gutter-sm">
+                <span
+                  className="font-display text-headline-lg text-light-tertiary leading-none"
+                  aria-hidden="true"
+                >
+                  “
+                </span>
+                <p className="font-body text-body-md text-ink-purple">
+                  [ADD A STOCKIST OR RETAILER QUOTE HERE]
+                </p>
+              </div>
+              <footer className="font-label text-label-md text-ink-purple">
+                [NAME AND BUSINESS]
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 7: Blog and News */}
+      <section id="news" className="bg-lavender-mist py-12 md:py-section" aria-labelledby="posts-heading">
+        <div className="max-w-6xl mx-auto px-4 sm:px-page-margin flex flex-col gap-gutter-xl">
+          <div className="text-center flex flex-col gap-gutter-xs">
+            <span className="font-label text-label-sm uppercase text-ink-muted">LATEST POSTS</span>
+            <h2
+              id="posts-heading"
+              className="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-purple"
+            >
+              Blog and news
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            {newsItems.map((post) => (
+              <Link
+                key={post.id}
+                href={post.slug ? `/news/${post.slug}` : "#news"}
+                className="group flex flex-col gap-gutter-sm rounded-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5"
+              >
+                {post.imageUrl ? (
+                  <div className="aspect-[16/10] w-full rounded-lg overflow-hidden">
+                    <Image
+                      src={post.imageUrl}
+                      alt={post.title}
+                      width={640}
+                      height={400}
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className={`aspect-[16/10] w-full rounded-lg ${post.bgClass} border border-dashed border-lavender-eyebrow flex items-center justify-center p-4`}
+                  >
+                    <span className="font-body text-body-sm text-ink-muted">[Post image]</span>
+                  </div>
+                )}
+                <div className="flex flex-col gap-gutter-xs">
+                  <span className="font-label text-label-sm uppercase text-ink-muted">
+                    {post.category}
+                  </span>
+                  <h3 className="font-title text-title-md text-ink-purple group-hover:text-light-secondary">
+                    {post.title}
+                  </h3>
+                  <span className="font-body text-body-sm text-ink-muted">{post.date}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
     </main>

@@ -5,23 +5,71 @@ import { submitEnquiry } from "@/actions/storefront-enquiries";
 
 export function WholesaleForm() {
   const [submitted, setSubmitted] = useState(false);
+
   async function submit(formData: FormData) {
     const result = await submitEnquiry(formData);
     if (result.ok) setSubmitted(true);
   }
-  if (submitted) return <p className="rounded border bg-white p-6 font-bold">Thank you. We will be in touch.</p>;
+
   return (
-    <form className="grid gap-3 rounded-xl border bg-white p-6" action={submit}>
-      <h2 className="text-2xl font-bold">Wholesale enquiries</h2>
-      <input name="businessName" required placeholder="Business name" className="rounded border p-2" />
-      <input name="email" type="email" required placeholder="Email" className="rounded border p-2" />
-      <input name="cityState" required placeholder="City / State" className="rounded border p-2" />
-      <input name="phone" placeholder="Phone (optional)" className="rounded border p-2" />
-      <textarea name="message" required placeholder="Your message" className="rounded border p-2" />
-      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-      <button className="rounded bg-[var(--pd-purple)] px-4 py-3 font-bold text-white" type="submit">
-        Make an enquiry
-      </button>
-    </form>
+    <div className="bg-light-surface-container-lowest text-ink-purple rounded-xl p-5 sm:p-gutter-lg md:p-gutter-xl shadow-lg">
+      <form className="flex flex-col gap-gutter-md" action={submit}>
+        <label className="flex flex-col gap-gutter-xs">
+          <span className="font-label text-label-lg text-ink-purple">Business name</span>
+          <input
+            type="text"
+            name="businessName"
+            required
+            className="w-full rounded-md border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-ink-purple focus:border-royal-purple focus:ring-2 focus:ring-royal-purple/20"
+          />
+        </label>
+
+        <label className="flex flex-col gap-gutter-xs">
+          <span className="font-label text-label-lg text-ink-purple">Email address</span>
+          <input
+            type="email"
+            name="email"
+            inputMode="email"
+            required
+            className="w-full rounded-md border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-ink-purple focus:border-royal-purple focus:ring-2 focus:ring-royal-purple/20"
+          />
+        </label>
+
+        <label className="flex flex-col gap-gutter-xs">
+          <span className="font-label text-label-lg text-ink-purple">City and state</span>
+          <input
+            type="text"
+            name="cityState"
+            required
+            className="w-full rounded-md border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-ink-purple focus:border-royal-purple focus:ring-2 focus:ring-royal-purple/20"
+          />
+        </label>
+
+        <label className="flex flex-col gap-gutter-xs">
+          <span className="font-label text-label-lg text-ink-purple">Tell us what you need</span>
+          <textarea
+            name="message"
+            rows={3}
+            required
+            className="w-full rounded-md border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md text-ink-purple focus:border-royal-purple focus:ring-2 focus:ring-royal-purple/20"
+          />
+        </label>
+
+        <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+
+        <button
+          type="submit"
+          className="w-full inline-flex items-center justify-center rounded-full bg-bubblegum-pink text-on-bubblegum-pink px-6 py-3 font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-purple"
+        >
+          Request the price list
+        </button>
+
+        {submitted && (
+          <p className="font-body text-body-sm text-light-tertiary text-center" role="status">
+            Thanks! Your wholesale request has been received.
+          </p>
+        )}
+      </form>
+    </div>
   );
 }

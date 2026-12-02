@@ -98,7 +98,7 @@ Rules for every admin mutation: call `requireAdmin()`, validate with Zod, and ca
 
 ## 6. Phase 5: Operations, walk-in sales and analytics (Days 15–18)
 
-- [ ] **Orders (`/admin/orders`):**
+- [x] **Orders (`/admin/orders`):**
   - Filterable table (status, source, date). The default view hides PENDING website orders.
   - An "Awaiting payment" tab with a "Verify with Paystack" button.
   - Order detail with items, totals, customer details and receipt.
@@ -107,9 +107,9 @@ Rules for every admin mutation: call `requireAdmin()`, validate with Zod, and ca
   - Highlight `needsAttention` orders.
   - Resend receipt email button.
   - No delete. CANCELLED and REFUNDED receipts show VOID or REFUNDED.
-- [ ] **Walk-in sales (`/admin/walk-in`):** catalog products and variants plus custom lines, quantities, discount, payment method (cash, transfer, POS), optional customer name and email. Receipt number from the same atomic counter, then an immediate receipt view with PDF print and download and an optional email.
-- [ ] **Promos (`/admin/promos`):** code (stored uppercase), percentage (1–100) or fixed amount, expiry, usage limit, active toggle. Deactivate instead of delete.
-- [ ] **Dashboard (`/admin`):** date range filter, KPI cards (revenue, orders, average order value), Recharts charts (website vs walk-in split, top products and brands), an **out-of-stock list**, and a count of orders needing attention.
+- [x] **Walk-in sales (`/admin/walk-in`):** catalog products and variants plus custom lines, quantities, discount, payment method (cash, transfer, POS), optional customer name and email. Receipt number from the same atomic counter, then an immediate receipt view with PDF print and download and an optional email.
+- [x] **Promos (`/admin/promos`):** code (stored uppercase), percentage (1–100) or fixed amount, expiry, usage limit, active toggle. Deactivate instead of delete.
+- [x] **Dashboard (`/admin`):** date range filter, KPI cards (revenue, orders, average order value), Recharts charts (website vs walk-in split, top products and brands), an **out-of-stock list**, and a count of orders needing attention.
   - Revenue counts PAID, PACKED, SHIPPED and DELIVERED orders only, plus the delivery fee where it is marked paid.
   - Group days in Lagos time and compute sums as bigint in SQL.
 

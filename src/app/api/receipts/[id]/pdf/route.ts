@@ -21,8 +21,8 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     include: { items: true },
   });
   if (!order || !order.receiptNo) return NextResponse.json({ error: "Receipt not found" }, { status: 404 });
-  await getSettings();
-  const pdf = await renderToBuffer(buildReceiptPdf(order));
+  const settings = await getSettings();
+  const pdf = await renderToBuffer(buildReceiptPdf(order, settings));
   return new NextResponse(Uint8Array.from(pdf), {
     headers: {
       "Content-Type": "application/pdf",

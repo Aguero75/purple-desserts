@@ -16,6 +16,13 @@ type ProductItem = {
   outOfStock: boolean;
 };
 
+const PLACEHOLDER_BGS = [
+  "bg-lavender-soft",
+  "bg-pink-soft",
+  "bg-peach-box",
+  "bg-beige-soft",
+];
+
 export function BestSellers({ initialItems }: { initialItems: ProductItem[] }) {
   const [expanded, setExpanded] = useState(false);
   const [allItems, setAllItems] = useState<ProductItem[] | null>(null);
@@ -39,35 +46,74 @@ export function BestSellers({ initialItems }: { initialItems: ProductItem[] }) {
   const items = expanded ? allItems ?? [] : initialItems;
 
   return (
-    <div>
-      <div className="mt-8 grid gap-6 sm:grid-cols-2 md:grid-cols-4">
-        {items.map((product) => (
-          <article className="overflow-hidden rounded-xl border" key={product.id}>
-            {product.image && (
-              <Image src={product.image} alt={product.name} width={600} height={600} sizes="(max-width: 640px) 100vw, 25vw" className="aspect-square w-full object-cover" />
-            )}
-            <div className="p-4">
-              <p className="text-xs">{product.brandName}</p>
-              <h3 className="font-bold">{product.name}</h3>
-              <p>{formatNaira(product.effectivePrice)}</p>
-              {product.outOfStock ? (
-                <button disabled className="mt-3 w-full rounded border px-3 py-2 opacity-60">Out of stock</button>
-              ) : (
-                <Link href={`/products/${product.slug}`} className="mt-3 block rounded bg-black px-3 py-2 text-center text-white">View product</Link>
-              )}
-            </div>
-          </article>
-        ))}
+    <div className="flex flex-col gap-gutter-lg">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+        {items.map((product, index) => {
+          const placeholderBg = PLACEHOLDER_BGS[index % PLACEHOLDER_BGS.length];
+          return (
+            <Link
+              href={`/products/${product.slug}`}
+              key={product.id}
+              className="group block h-full"
+            >
+              <article className="h-full bg-light-surface-container-lowest rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm transition-transform duration-state-change ease-state-change group-hover:-translate-y-0.5">
+                {product.image ? (
+                  <div className="aspect-square w-full rounded-md overflow-hidden bg-lavender-soft">
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      width={600}
+                      height={600}
+                      sizes="(max-width: 640px) 100vw, 25vw"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className={`aspect-square w-full rounded-md ${placeholderBg} border border-dashed border-lavender-eyebrow flex items-center justify-center p-4`}
+                  >
+                    <span className="font-body text-body-sm text-ink-muted">
+                      [Product photo]
+                    </span>
+                  </div>
+                )}
+                <div className="flex flex-col gap-gutter-xs pt-gutter-xs">
+                  <span className="font-label text-label-sm uppercase text-ink-muted">
+                    {product.brandName}
+                  </span>
+                  <h3 className="font-title text-title-md text-ink-purple group-hover:text-light-secondary transition-colors duration-state-change">
+                    {product.name}
+                  </h3>
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="font-headline text-title-lg text-ink-purple tabular-nums">
+                      {formatNaira(product.effectivePrice)}
+                    </p>
+                    {product.outOfStock && (
+                      <span className="font-label text-label-sm uppercase text-ink-muted">
+                        Out of stock
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </article>
+            </Link>
+          );
+        })}
       </div>
-      <button
-        type="button"
-        onClick={toggle}
-        disabled={loading}
-        aria-expanded={expanded}
-        className="glow-button mx-auto mt-8 block rounded-full border-2 border-[var(--pd-pink)] px-6 py-3 font-bold"
-      >
-        {loading ? "Loading..." : expanded ? "Collapse products" : "Browse all products"}
-      </button>
+
+      {items.length > 0 && (
+        <div className="flex justify-center pt-gutter-xs">
+          <button
+            type="button"
+            onClick={toggle}
+            disabled={loading}
+            aria-expanded={expanded}
+            className="inline-flex items-center justify-center rounded-full border border-royal-purple/30 bg-light-surface px-6 py-2.5 font-label text-label-lg text-royal-purple transition-colors duration-state-change hover:bg-lavender-tint"
+          >
+            {loading ? "Loading..." : expanded ? "Show best sellers" : "Browse all products"}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
