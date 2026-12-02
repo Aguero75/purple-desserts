@@ -1,9 +1,12 @@
 import "server-only";
 import { Resend } from "resend";
+import { prisma } from "./prisma";
+import { signReceiptToken } from "./tokens";
 
 export async function notifyAdmin(subject: string, text: string): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.RESEND_ADMIN_EMAIL;
+  const setting = await prisma.setting.findUnique({ where: { id: "global" } });
+  const to = setting?.contactEmail;
   if (!apiKey || !to) {
     console.warn("Admin notification skipped: missing Resend configuration");
     return;
@@ -18,5 +21,29 @@ export async function notifyAdmin(subject: string, text: string): Promise<void> 
     });
   } catch (error) {
     console.error("Failed to send admin notification", error);
+  }
+}
+
+export async function sendReceiptEmail(order: {
+  id: string;
+  customerEmail: string | null;
+  receiptNo: string | null;
+}): Promise<void> {
+  if (!order.customerEmail) return;
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return;
+  try {
+    const expiresAt = Date.now() + 90 * 24 * 60 * 60 * 1000;
+    const token = signReceiptToken(order.id, expiresAt);
+    const pdfUrl = `${process.env.NEXT_PUBLIC_SITE_URL}/api/receipts/${order.id}/pdf?token=${encodeURIComponent(token)}`;
+    const resend = new Resend(apiKey);
+    await resend.emails.send({
+      from: process.env.RESEND_FROM_EMAIL ?? "Purple Desserts <orders@example.com>",
+      to: order.customerEmail,
+      subject: `Your Purple Desserts receipt ${order.receiptNo ?? ""}`,
+      text: `Thank you for your order.\n\nView receipt: ${pdfUrl}`,
+    });
+  } catch (error) {
+    console.error("Failed to send receipt email", error);
   }
 }

@@ -3,6 +3,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getVisibleProductBySlug, getVisibleProducts, isOutOfStock } from "@/lib/catalog";
 import { formatNaira } from "@/lib/money";
+import { AddToCartButton } from "@/components/storefront/AddToCartButton";
+import { VariantPicker } from "@/components/storefront/VariantPicker";
 
 export const revalidate = 60;
 
@@ -65,20 +67,21 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <span>{formatNaira(low)}</span>
           </div>
           {product.variants.length > 0 && (
-            <fieldset className="mt-6">
-              <legend className="font-bold">Choose a variant</legend>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {product.variants.map((variant) => (
-                  <button key={variant.id} type="button" disabled={!variant.inStock} className="rounded border px-4 py-2 disabled:opacity-50">
-                    {variant.label} — {formatNaira(variant.salePrice ?? variant.price)}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
+            <VariantPicker
+              productId={product.id}
+              variants={product.variants.map((variant) => ({
+                id: variant.id,
+                label: variant.label,
+                price: variant.price,
+                salePrice: variant.salePrice,
+                inStock: variant.inStock,
+              }))}
+              outOfStock={outOfStock}
+            />
           )}
-          <button disabled={outOfStock} className="mt-6 w-full rounded bg-[var(--pd-purple)] px-5 py-3 font-bold text-white disabled:opacity-50">
-            {outOfStock ? "Out of stock" : "Add to cart"}
-          </button>
+          {product.variants.length === 0 && (
+            <AddToCartButton productId={product.id} outOfStock={outOfStock} />
+          )}
         </div>
       </div>
     </main>
