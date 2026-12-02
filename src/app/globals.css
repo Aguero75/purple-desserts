@@ -130,6 +130,24 @@
   * {
     @apply border-border outline-ring/50;
   }
+
+  .glow-button {
+    box-shadow: 0 0 22px rgba(228, 10, 125, 0.55);
+    transition: transform 150ms ease, box-shadow 150ms ease;
+  }
+
+  .glow-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 32px rgba(228, 10, 125, 0.75);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glow-button,
+    .glow-button:hover {
+      transition: none;
+      box-shadow: none;
+    }
+  }
   body {
     @apply bg-background text-foreground;
   }

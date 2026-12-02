@@ -1,0 +1,86 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { getVisibleProductBySlug, getVisibleProducts, isOutOfStock } from "@/lib/catalog";
+import { formatNaira } from "@/lib/money";
+
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  return (await getVisibleProducts()).map((product) => ({ slug: product.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await getVisibleProductBySlug(slug);
+  if (!product) return {};
+  return {
+    title: `${product.name} | Purple Desserts`,
+    description: product.description,
+    openGraph: { title: product.name, description: product.description, images: product.images },
+  };
+}
+
+export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const product = await getVisibleProductBySlug(slug);
+  if (!product) notFound();
+  const outOfStock = isOutOfStock(product);
+  const effectivePrices = product.variants.length
+    ? product.variants.map((variant) => variant.salePrice ?? variant.price)
+    : [product.salePrice ?? product.price];
+  const low = Math.min(...effectivePrices);
+  const high = Math.max(...effectivePrices);
+  const original = product.variants.length ? Math.max(...product.variants.map((variant) => variant.price)) : product.price;
+  const hasSale = low < original;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description,
+    image: product.images,
+    brand: { "@type": "Brand", name: product.brand.name },
+    offers: product.variants.length
+      ? { "@type": "AggregateOffer", lowPrice: (low / 100).toFixed(2), highPrice: (high / 100).toFixed(2), priceCurrency: "NGN", availability: outOfStock ? "https://schema.org/OutOfStock" : "https://schema.org/InStock" }
+      : { "@type": "Offer", price: (low / 100).toFixed(2), priceCurrency: "NGN", availability: outOfStock ? "https://schema.org/OutOfStock" : "https://schema.org/InStock" },
+  };
+
+  return (
+    <main className="mx-auto max-w-6xl px-4 py-12">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <div className="grid gap-10 md:grid-cols-2">
+        <div className="grid gap-3">
+          {(product.images.length ? product.images : ["/placeholder-brand.png"]).map((image, index) => (
+            <Image key={image} src={image} alt={`${product.name}${index ? ` view ${index + 1}` : ""}`} width={900} height={900} sizes="(max-width: 768px) 100vw, 50vw" priority={index === 0} className="aspect-square w-full rounded-xl object-cover" />
+          ))}
+        </div>
+        <div>
+          <p className="text-sm font-semibold">{product.brand.name}</p>
+          <h1 className="mt-2 text-4xl font-bold">{product.name}</h1>
+          <p className="mt-4 whitespace-pre-wrap">{product.description}</p>
+          <div className="mt-6 text-2xl font-bold">
+            {product.variants.length && <span className="mr-2 text-base">From</span>}
+            {hasSale && <span className="mr-2 text-lg line-through">{formatNaira(original)}</span>}
+            <span>{formatNaira(low)}</span>
+          </div>
+          {product.variants.length > 0 && (
+            <fieldset className="mt-6">
+              <legend className="font-bold">Choose a variant</legend>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {product.variants.map((variant) => (
+                  <button key={variant.id} type="button" disabled={!variant.inStock} className="rounded border px-4 py-2 disabled:opacity-50">
+                    {variant.label} — {formatNaira(variant.salePrice ?? variant.price)}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          )}
+          <button disabled={outOfStock} className="mt-6 w-full rounded bg-[var(--pd-purple)] px-5 py-3 font-bold text-white disabled:opacity-50">
+            {outOfStock ? "Out of stock" : "Add to cart"}
+          </button>
+        </div>
+      </div>
+    </main>
+  );
+}

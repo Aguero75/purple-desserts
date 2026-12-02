@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { createImageUploadUrl } from "@/actions/uploads";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
@@ -36,7 +37,7 @@ export function ImageUploader({
     <div className="space-y-2">
       <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={(event) => event.target.files?.[0] && upload(event.target.files[0])} />
       <input id={name} name={name} type="hidden" value={url} readOnly />
-      {url && <img src={url} alt="Uploaded preview" className="h-32 w-32 rounded object-cover" />}
+      {url && <Image src={url} alt="Uploaded preview" width={128} height={128} className="h-32 w-32 rounded object-cover" />}
       {error && <p className="text-sm text-red-700">{error}</p>}
     </div>
   );

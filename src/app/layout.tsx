@@ -23,6 +23,7 @@ const nunito = Nunito({
 export const metadata: Metadata = {
   title: "Purple Desserts",
   description: "Dr. Jiggles Gummies and VIBES",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
 };
 
 export default function RootLayout({
