@@ -34,3 +34,9 @@ export async function signInWithPassword(formData: FormData) {
   }
   redirect("/admin/dashboard");
 }
+
+export async function signOut() {
+  const supabase = await createSupabaseServerClient();
+  await supabase.auth.signOut();
+  redirect("/admin/login");
+}
