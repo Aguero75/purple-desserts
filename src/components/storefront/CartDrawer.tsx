@@ -29,11 +29,16 @@ export function CartDrawer() {
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="rounded border px-3 py-2" aria-label={`Open cart with ${lines.length} items`}>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="inline-flex items-center justify-center rounded-full border border-lavender-light/50 px-3 sm:px-4 py-2 font-label text-xs sm:text-label-lg text-light-on-primary transition-colors duration-state-change hover:bg-light-on-primary/10 whitespace-nowrap"
+        aria-label={`Open cart with ${lines.length} items`}
+      >
         Cart ({lines.length})
       </button>
       {open && (
-        <div className="fixed inset-0 z-50 bg-black/40" role="dialog" aria-modal="true" aria-label="Shopping cart">
+        <div className="fixed inset-0 z-50 bg-black/40 text-ink-purple" role="dialog" aria-modal="true" aria-label="Shopping cart">
           <aside className="ml-auto h-full w-full max-w-md overflow-y-auto bg-white p-5">
             <div className="flex items-center justify-between">
               <h2 className="text-xl font-bold">Your cart</h2>
