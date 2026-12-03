@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { toast } from "react-toastify";
 import { useCart } from "./CartProvider";
 
 export function AddToCartButton({ productId, variantId, outOfStock, label }: { productId: string; variantId?: string; outOfStock: boolean; label?: string }) {
@@ -13,6 +14,7 @@ export function AddToCartButton({ productId, variantId, outOfStock, label }: { p
       onClick={() => {
         add({ productId, variantId: variantId ?? null, quantity: 1 });
         setAdded(true);
+        toast.success("Added to cart");
       }}
       className="mt-6 w-full rounded bg-[var(--pd-purple)] px-5 py-3 font-bold text-white disabled:opacity-50"
     >

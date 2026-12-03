@@ -65,11 +65,16 @@ export function CheckoutForm({ deliveryNote }: { deliveryNote: string }) {
     <div className="grid gap-10 md:grid-cols-[1fr_360px]">
       <form onSubmit={submit} className="grid gap-4">
         {error && <p className="rounded bg-red-50 p-3 text-red-700">{error}</p>}
-        <input name="name" required placeholder="Full name" className="rounded border p-3" />
-        <input name="email" type="email" required placeholder="Email" className="rounded border p-3" />
-        <input name="phone" required placeholder="Phone" className="rounded border p-3" />
-        <textarea name="address" required placeholder="Delivery address" className="rounded border p-3" />
-        <select name="state" required defaultValue="" className="rounded border p-3">
+        <label className="sr-only" htmlFor="checkout-name">Full name</label>
+        <input id="checkout-name" name="name" required placeholder="Full name" className="rounded border p-3" />
+        <label className="sr-only" htmlFor="checkout-email">Email</label>
+        <input id="checkout-email" name="email" type="email" required placeholder="Email" className="rounded border p-3" />
+        <label className="sr-only" htmlFor="checkout-phone">Phone</label>
+        <input id="checkout-phone" name="phone" required placeholder="Phone" className="rounded border p-3" />
+        <label className="sr-only" htmlFor="checkout-address">Delivery address</label>
+        <textarea id="checkout-address" name="address" required placeholder="Delivery address" className="rounded border p-3" />
+        <label className="sr-only" htmlFor="checkout-state">State</label>
+        <select id="checkout-state" name="state" required defaultValue="" className="rounded border p-3">
           <option value="" disabled>Select state</option>
           {states.map((state) => <option key={state}>{state}</option>)}
         </select>
@@ -89,7 +94,8 @@ export function CheckoutForm({ deliveryNote }: { deliveryNote: string }) {
           ))}
         </div>
         <div className="mt-5 flex gap-2">
-          <input value={promoCode} onChange={(event) => setPromoCode(event.target.value)} placeholder="Promo code" className="min-w-0 flex-1 rounded border px-3 py-2" />
+          <label className="sr-only" htmlFor="checkout-promo-code">Promo code</label>
+          <input id="checkout-promo-code" value={promoCode} onChange={(event) => setPromoCode(event.target.value)} placeholder="Promo code" className="min-w-0 flex-1 rounded border px-3 py-2" />
           <button type="button" onClick={applyPromo} className="rounded border px-3">Apply</button>
         </div>
         {promoError && <p className="mt-2 text-sm text-red-700">{promoError}</p>}

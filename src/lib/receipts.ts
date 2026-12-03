@@ -13,6 +13,10 @@ export async function nextReceiptNumber(tx: Prisma.TransactionClient, now = new 
     RETURNING "lastValue"
   `;
   const lastValue = Number(rows[0].lastValue);
+  return formatReceiptNumber(year, lastValue);
+}
+
+export function formatReceiptNumber(year: number, lastValue: number) {
   return `PD-${year}-${String(lastValue).padStart(4, "0")}`;
 }
 

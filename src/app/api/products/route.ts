@@ -13,6 +13,9 @@ export async function GET() {
         : [product.salePrice ?? product.price];
       const effectivePrice = Math.min(...effectivePrices);
       const outOfStock = !product.inStock || (product.variants.length > 0 && product.variants.every((variant) => !variant.inStock));
+      const defaultVariantId = product.variants.length > 0
+        ? (product.variants.find((variant) => variant.inStock)?.id ?? product.variants[0].id)
+        : null;
       return {
         id: product.id,
         slug: product.slug,
@@ -23,6 +26,7 @@ export async function GET() {
         effectivePrice,
         effectivePriceLabel: formatNaira(effectivePrice),
         outOfStock,
+        defaultVariantId,
       };
     }),
   });

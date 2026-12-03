@@ -13,6 +13,10 @@ export type MerchDTO = {
   updatedAt: string;
 };
 
+export function getCatalogImageUrl(imageUrl: string) {
+  return imageUrl === "/placeholder-brand.png" ? "/placeholder-brand.svg" : imageUrl;
+}
+
 export function isOutOfStock(product: { inStock: boolean; variants?: Array<{ inStock: boolean }> }): boolean {
   if (!product.inStock) return true;
   if (product.variants && product.variants.length > 0) {

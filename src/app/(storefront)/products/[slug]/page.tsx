@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getVisibleProductBySlug, getVisibleProducts, isOutOfStock } from "@/lib/catalog";
+import { getCatalogImageUrl, getVisibleProductBySlug, getVisibleProducts, isOutOfStock } from "@/lib/catalog";
 import { formatNaira } from "@/lib/money";
 import { AddToCartButton } from "@/components/storefront/AddToCartButton";
 import { VariantPicker } from "@/components/storefront/VariantPicker";
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${product.name} | Purple Desserts`,
     description: product.description,
-    openGraph: { title: product.name, description: product.description, images: product.images },
+    openGraph: { title: product.name, description: product.description, images: product.images.map(getCatalogImageUrl) },
   };
 }
 
@@ -41,7 +41,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     "@type": "Product",
     name: product.name,
     description: product.description,
-    image: product.images,
+    image: product.images.map(getCatalogImageUrl),
     brand: { "@type": "Brand", name: product.brand.name },
     offers: product.variants.length
       ? { "@type": "AggregateOffer", lowPrice: (low / 100).toFixed(2), highPrice: (high / 100).toFixed(2), priceCurrency: "NGN", availability: outOfStock ? "https://schema.org/OutOfStock" : "https://schema.org/InStock" }
@@ -53,8 +53,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <div className="grid gap-10 md:grid-cols-2">
         <div className="grid gap-3">
-          {(product.images.length ? product.images : ["/placeholder-brand.png"]).map((image, index) => (
-            <Image key={image} src={image} alt={`${product.name}${index ? ` view ${index + 1}` : ""}`} width={900} height={900} sizes="(max-width: 768px) 100vw, 50vw" priority={index === 0} className="aspect-square w-full rounded-xl object-cover" />
+          {(product.images.length ? product.images : ["/placeholder-brand.svg"]).map((image, index) => (
+            <Image key={image} src={getCatalogImageUrl(image)} alt={`${product.name}${index ? ` view ${index + 1}` : ""}`} width={900} height={900} sizes="(max-width: 768px) 100vw, 50vw" priority={index === 0} className="aspect-square w-full rounded-xl object-cover" />
           ))}
         </div>
         <div>
