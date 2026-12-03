@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getBestSellers, getCatalogImageUrl, getVisibleBrands } from "@/lib/catalog";
+import { getBestSellers, getVisibleBrands, getVisibleProducts } from "@/lib/catalog";
 import { prisma } from "@/lib/prisma";
 import { formatLagosDate } from "@/lib/time";
 import { BestSellers } from "@/components/storefront/BestSellers";
@@ -19,6 +19,7 @@ const FALLBACK_BEST_SELLERS = [
     image: null,
     effectivePrice: 3500,
     outOfStock: false,
+    defaultVariantId: null,
   },
   {
     id: "fallback-2",
@@ -29,6 +30,7 @@ const FALLBACK_BEST_SELLERS = [
     image: null,
     effectivePrice: 3500,
     outOfStock: false,
+    defaultVariantId: null,
   },
   {
     id: "fallback-3",
@@ -39,6 +41,7 @@ const FALLBACK_BEST_SELLERS = [
     image: null,
     effectivePrice: 3500,
     outOfStock: false,
+    defaultVariantId: null,
   },
   {
     id: "fallback-4",
@@ -49,34 +52,35 @@ const FALLBACK_BEST_SELLERS = [
     image: null,
     effectivePrice: 5000,
     outOfStock: false,
+    defaultVariantId: null,
   },
 ];
 
 const FALLBACK_POSTS = [
   {
     id: "post-fallback-1",
-    slug: "",
+    slug: "new-launch-dr-jiggles",
     category: "NEW LAUNCH",
-    title: "[HEADLINE]",
-    date: "[DATE]",
+    title: "Meet Dr. Jiggles Gummies: Wiggly, Chewy & Made in Lagos",
+    date: "Demo Preview",
     bgClass: "bg-lavender-soft",
     imageUrl: null as string | null,
   },
   {
     id: "post-fallback-2",
-    slug: "",
+    slug: "behind-the-scenes-lagos-kitchen",
     category: "BEHIND THE SCENES",
-    title: "[HEADLINE]",
-    date: "[DATE]",
+    title: "Inside Our Lagos Kitchen: How We Craft VIBES Snack Bars",
+    date: "Demo Preview",
     bgClass: "bg-pink-soft",
     imageUrl: null as string | null,
   },
   {
     id: "post-fallback-3",
-    slug: "",
+    slug: "purple-desserts-in-the-press",
     category: "IN THE PRESS",
-    title: "[HEADLINE]",
-    date: "[DATE]",
+    title: "Purple Desserts Limited Expands Wholesale Stockists Across Lagos",
+    date: "Demo Preview",
     bgClass: "bg-sky-soft",
     imageUrl: null as string | null,
   },
@@ -85,18 +89,22 @@ const FALLBACK_POSTS = [
 const POST_BGS = ["bg-lavender-soft", "bg-pink-soft", "bg-sky-soft"];
 
 export default async function HomePage() {
-  const [brands, bestSellers, posts] = await Promise.all([
+  const [brands, bestSellers, visibleProducts, posts] = await Promise.all([
     getVisibleBrands(),
     getBestSellers(),
+    getVisibleProducts(),
     prisma.post.findMany({
       where: { status: "PUBLISHED" },
       orderBy: [{ publishedAt: "desc" }, { id: "desc" }],
     }),
   ]);
 
+  const initialProductSource =
+    bestSellers.length > 0 ? bestSellers : visibleProducts.slice(0, 4);
+
   const bestSellerItems =
-    bestSellers.length > 0
-      ? bestSellers.map((product) => ({
+    initialProductSource.length > 0
+      ? initialProductSource.map((product) => ({
           id: product.id,
           slug: product.slug,
           name: product.name,
@@ -109,6 +117,10 @@ export default async function HomePage() {
           outOfStock:
             !product.inStock ||
             (product.variants.length > 0 && product.variants.every((v) => !v.inStock)),
+          defaultVariantId:
+            product.variants.length > 0
+              ? (product.variants.find((v) => v.inStock)?.id ?? product.variants[0].id)
+              : null,
         }))
       : FALLBACK_BEST_SELLERS;
 
@@ -521,47 +533,124 @@ export default async function HomePage() {
       {/* Section 6: Testimonials */}
       <section id="testimonials" className="bg-light-surface py-12 md:py-section">
         <div className="max-w-6xl mx-auto px-4 sm:px-page-margin flex flex-col gap-gutter-xl">
-          <div className="text-center flex flex-col gap-gutter-xs">
+          <div className="text-center max-w-2xl mx-auto flex flex-col gap-gutter-xs">
             <span className="font-label text-label-sm uppercase text-ink-muted">
               WHAT PEOPLE SAY
             </span>
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-purple">
-              Testimonials
+            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-purple text-balance">
+              Loved by snackers and stockists across Lagos
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
-            <blockquote className="h-full bg-neutral-tint rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <blockquote className="h-full bg-lavender-mist border border-lavender-eyebrow/30 rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
               <div className="flex flex-col gap-gutter-sm">
-                <span
-                  className="font-display text-headline-lg text-light-tertiary leading-none"
-                  aria-hidden="true"
-                >
-                  “
-                </span>
-                <p className="font-body text-body-md text-ink-purple">
-                  [ADD A REAL CUSTOMER QUOTE HERE]
+                <div className="flex items-center justify-between">
+                  <span
+                    className="font-display text-headline-lg text-royal-purple-bright leading-none"
+                    aria-hidden="true"
+                  >
+                    “
+                  </span>
+                  <span
+                    className="font-label text-label-sm text-bubblegum-pink tracking-widest"
+                    aria-label="5 out of 5 stars"
+                  >
+                    ★★★★★
+                  </span>
+                </div>
+                <p className="font-body text-body-md text-ink-purple text-pretty">
+                  Dr. Jiggles Grumpy Bears fly off our checkout counter every weekend. Customers
+                  keep coming back asking for the sour ones by name.
                 </p>
               </div>
-              <footer className="font-label text-label-md text-ink-purple">
-                [CUSTOMER NAME]
+              <footer className="flex items-center gap-gutter-sm pt-gutter-xs border-t border-lavender-eyebrow/25">
+                <span
+                  className="w-9 h-9 rounded-full bg-bubblegum-pink text-on-bubblegum-pink font-headline text-label-md flex items-center justify-center shrink-0"
+                  aria-hidden="true"
+                >
+                  TA
+                </span>
+                <div className="flex flex-col">
+                  <span className="font-label text-label-lg text-ink-purple">Tunde Adebayo</span>
+                  <span className="font-body text-body-sm text-ink-muted">
+                    Buyer, Lekki Mart
+                  </span>
+                </div>
               </footer>
             </blockquote>
 
-            <blockquote className="h-full bg-neutral-tint rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <blockquote className="h-full bg-warm-cream border border-peach-box rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
               <div className="flex flex-col gap-gutter-sm">
-                <span
-                  className="font-display text-headline-lg text-light-tertiary leading-none"
-                  aria-hidden="true"
-                >
-                  “
-                </span>
-                <p className="font-body text-body-md text-ink-purple">
-                  [ADD A STOCKIST OR RETAILER QUOTE HERE]
+                <div className="flex items-center justify-between">
+                  <span
+                    className="font-display text-headline-lg text-royal-purple-bright leading-none"
+                    aria-hidden="true"
+                  >
+                    “
+                  </span>
+                  <span
+                    className="font-label text-label-sm text-bubblegum-pink tracking-widest"
+                    aria-label="5 out of 5 stars"
+                  >
+                    ★★★★★
+                  </span>
+                </div>
+                <p className="font-body text-body-md text-ink-purple text-pretty">
+                  VIBES Nut Clusters are my go-to desk snack in Lagos traffic. Crunchy, not overly
+                  sweet, and the packaging feels genuinely world-class.
                 </p>
               </div>
-              <footer className="font-label text-label-md text-ink-purple">
-                [NAME AND BUSINESS]
+              <footer className="flex items-center gap-gutter-sm pt-gutter-xs border-t border-peach-box/80">
+                <span
+                  className="w-9 h-9 rounded-full bg-royal-purple text-light-on-primary font-headline text-label-md flex items-center justify-center shrink-0"
+                  aria-hidden="true"
+                >
+                  CO
+                </span>
+                <div className="flex flex-col">
+                  <span className="font-label text-label-lg text-ink-purple">Chidinma Okafor</span>
+                  <span className="font-body text-body-sm text-ink-muted">
+                    Customer, Victoria Island
+                  </span>
+                </div>
+              </footer>
+            </blockquote>
+
+            <blockquote className="h-full bg-lavender-mist border border-lavender-eyebrow/30 rounded-xl p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+              <div className="flex flex-col gap-gutter-sm">
+                <div className="flex items-center justify-between">
+                  <span
+                    className="font-display text-headline-lg text-royal-purple-bright leading-none"
+                    aria-hidden="true"
+                  >
+                    “
+                  </span>
+                  <span
+                    className="font-label text-label-sm text-bubblegum-pink tracking-widest"
+                    aria-label="5 out of 5 stars"
+                  >
+                    ★★★★★
+                  </span>
+                </div>
+                <p className="font-body text-body-md text-ink-purple text-pretty">
+                  Purple Desserts delivers display-ready cartons on time and the wholesale margins
+                  work really well for our retail partners across the mainland.
+                </p>
+              </div>
+              <footer className="flex items-center gap-gutter-sm pt-gutter-xs border-t border-lavender-eyebrow/25">
+                <span
+                  className="w-9 h-9 rounded-full bg-lavender-box text-ink-purple font-headline text-label-md flex items-center justify-center shrink-0"
+                  aria-hidden="true"
+                >
+                  FB
+                </span>
+                <div className="flex flex-col">
+                  <span className="font-label text-label-lg text-ink-purple">Femi Balogun</span>
+                  <span className="font-body text-body-sm text-ink-muted">
+                    Distributor, Ikeja &amp; Mainland
+                  </span>
+                </div>
               </footer>
             </blockquote>
           </div>

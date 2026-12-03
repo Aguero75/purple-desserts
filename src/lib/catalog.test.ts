@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { getEffectivePrice, isOutOfStock } from "./catalog";
+import { getCatalogImageUrl, getEffectivePrice, isOutOfStock } from "./catalog";
 
 describe("catalog helpers", () => {
+  it("uses the available SVG for legacy placeholder image paths", () => {
+    expect(getCatalogImageUrl("/placeholder-brand.png")).toBe("/placeholder-brand.svg");
+    expect(getCatalogImageUrl("https://cdn.example.com/brand.jpg")).toBe("https://cdn.example.com/brand.jpg");
+  });
+
   it("uses a lower variant effective price", () => {
     expect(getEffectivePrice({
       price: 10000,

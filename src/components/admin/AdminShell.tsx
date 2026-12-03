@@ -1,50 +1,135 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  ExternalLink,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  MessageSquare,
+  Newspaper,
+  Package,
+  Settings,
+  Shirt,
+  ShoppingCart,
+  Store,
+  Tags,
+  Ticket,
+  X,
+} from "lucide-react";
 import { signOut } from "@/actions/auth";
 
-const links = [
-  ["Dashboard", "/admin/dashboard"],
-  ["Brands", "/admin/brands"],
-  ["Products", "/admin/products"],
-  ["Merch", "/admin/merch"],
-  ["Posts", "/admin/posts"],
-  ["Orders", "/admin/orders"],
-  ["Walk-in", "/admin/walk-in"],
-  ["Promos", "/admin/promos"],
-  ["Enquiries", "/admin/enquiries"],
-  ["Settings", "/admin/settings"],
+const NAV_ITEMS = [
+  { label: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
+  { label: "Brands", href: "/admin/brands", icon: Tags },
+  { label: "Products", href: "/admin/products", icon: Package },
+  { label: "Merch", href: "/admin/merch", icon: Shirt },
+  { label: "Posts", href: "/admin/posts", icon: Newspaper },
+  { label: "Orders", href: "/admin/orders", icon: ShoppingCart },
+  { label: "Walk-in", href: "/admin/walk-in", icon: Store },
+  { label: "Promos", href: "/admin/promos", icon: Ticket },
+  { label: "Enquiries", href: "/admin/enquiries", icon: MessageSquare },
+  { label: "Settings", href: "/admin/settings", icon: Settings },
 ];
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
   if (pathname === "/admin/login") return <>{children}</>;
 
   return (
-    <div className="min-h-screen md:grid md:grid-cols-[220px_1fr]">
-      <aside className="border-b bg-white p-4 md:min-h-screen md:border-b-0 md:border-r">
-        <Link className="font-bold text-purple-700" href="/admin/dashboard">
-          Purple Desserts
+    <div className="min-h-screen bg-lavender-mist text-ink-purple md:grid md:grid-cols-[256px_1fr]">
+      {/* Mobile Top Bar */}
+      <header className="md:hidden bg-royal-purple text-light-on-primary px-4 py-3.5 flex items-center justify-between gap-3 sticky top-0 z-40 shadow-sm">
+        <Link href="/admin/dashboard" className="flex items-center gap-2.5">
+          <span className="w-4 h-4 rounded-full bg-bubblegum-pink inline-block shrink-0" aria-hidden="true" />
+          <span className="font-headline text-title-md text-light-on-primary">Purple Desserts</span>
+          <span className="rounded-full bg-light-on-primary/15 px-2 py-0.5 font-label text-[10px] uppercase tracking-wider text-lavender-eyebrow">
+            Admin
+          </span>
         </Link>
-        <nav className="mt-4 flex flex-wrap gap-2 md:flex-col" aria-label="Admin navigation">
-          {links.map(([label, href]) => (
-            <Link
-              key={href}
-              href={href}
-              className={`rounded px-3 py-2 text-sm ${pathname.startsWith(href) ? "bg-purple-100 text-purple-900" : "hover:bg-gray-100"}`}
-            >
-              {label}
-            </Link>
-          ))}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-expanded={mobileOpen}
+          aria-label={mobileOpen ? "Close admin menu" : "Open admin menu"}
+          className="w-9 h-9 rounded-full border border-lavender-light/35 flex items-center justify-center text-light-on-primary hover:bg-light-on-primary/10 transition-colors"
+        >
+          {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+        </button>
+      </header>
+
+      {/* Sidebar */}
+      <aside
+        className={`${
+          mobileOpen ? "block" : "hidden"
+        } md:flex md:flex-col md:justify-between bg-gradient-to-b from-royal-purple to-royal-purple-bright text-light-on-primary p-4 md:p-5 md:min-h-screen md:sticky md:top-0 md:h-screen md:overflow-y-auto`}
+      >
+        <div>
+          <Link
+            className="hidden md:flex items-center gap-2.5 px-2 py-1.5 mb-6"
+            href="/admin/dashboard"
+          >
+            <span className="w-4 h-4 rounded-full bg-bubblegum-pink inline-block shrink-0" aria-hidden="true" />
+            <span className="font-headline text-title-lg text-light-on-primary">Purple Desserts</span>
+          </Link>
+
+          <p className="hidden md:block px-3 mb-2 font-label text-label-sm uppercase text-lavender-eyebrow">
+            Management
+          </p>
+
+          <nav className="flex flex-col gap-1" aria-label="Admin navigation">
+            {NAV_ITEMS.map(({ label, href, icon: Icon }) => {
+              const active = pathname.startsWith(href);
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  className={`flex items-center gap-3 rounded-lg px-3 py-2.5 font-label text-label-lg transition-colors duration-state-change ${
+                    active
+                      ? "bg-bubblegum-pink text-on-bubblegum-pink shadow-sm"
+                      : "text-lavender-light hover:bg-light-on-primary/10 hover:text-light-on-primary"
+                  }`}
+                >
+                  <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>{label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+
+        <div className="mt-6 pt-4 border-t border-lavender-eyebrow/20 flex flex-col gap-1.5">
+          <Link
+            href="/"
+            className="flex items-center gap-3 rounded-lg px-3 py-2 font-label text-label-md text-lavender-light hover:bg-light-on-primary/10 hover:text-light-on-primary transition-colors"
+          >
+            <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>View storefront</span>
+          </Link>
           <form action={signOut}>
-            <button className="rounded px-3 py-2 text-sm hover:bg-gray-100" type="submit">
-              Sign out
+            <button
+              className="w-full flex items-center gap-3 rounded-lg px-3 py-2 font-label text-label-md text-lavender-light hover:bg-light-on-primary/10 hover:text-light-on-primary transition-colors text-left"
+              type="submit"
+            >
+              <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Sign out</span>
             </button>
           </form>
-        </nav>
+        </div>
       </aside>
-      <main className="min-w-0 p-4 md:p-8">{children}</main>
+
+      {/* Main Content */}
+      <main className="min-w-0 p-4 sm:p-6 lg:p-8">
+        <div className="max-w-6xl mx-auto">{children}</div>
+      </main>
     </div>
   );
 }
