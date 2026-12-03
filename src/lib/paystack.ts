@@ -24,8 +24,28 @@ export async function initializeTransaction(params: {
     }),
   });
   const body = await response.json();
-  if (!response.ok || !body.status) throw new Error(body.message ?? "Paystack initialization failed");
-  return body.data as { authorization_url: string };
+  if (!response.ok || !isRecord(body) || body.status !== true) {
+    const message = isRecord(body) && typeof body.message === "string"
+      ? body.message
+      : "Paystack initialization failed";
+    throw new Error(message);
+  }
+
+  const data = isRecord(body.data) ? body.data : null;
+  if (typeof data?.authorization_url !== "string") {
+    throw new Error("Paystack did not return a checkout URL");
+  }
+
+  const authorizationUrl = new URL(data.authorization_url);
+  const hostname = authorizationUrl.hostname.toLowerCase();
+  if (
+    authorizationUrl.protocol !== "https:" ||
+    (hostname !== "paystack.com" && !hostname.endsWith(".paystack.com"))
+  ) {
+    throw new Error("Paystack returned an invalid checkout URL");
+  }
+
+  return { authorization_url: authorizationUrl.toString() };
 }
 
 export async function verifyTransaction(reference: string) {
@@ -42,4 +62,8 @@ export function verifySignature(rawBody: string | Buffer, signatureHeader: strin
   const actual = crypto.createHmac("sha512", secret).update(rawBody).digest();
   const supplied = Buffer.from(signatureHeader, "hex");
   return actual.length === supplied.length && crypto.timingSafeEqual(actual, supplied);
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
 }

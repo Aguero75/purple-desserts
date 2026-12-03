@@ -12,19 +12,29 @@ export function CartDrawer() {
   const { lines, setQuantity, remove } = useCart();
   const [open, setOpen] = useState(false);
   const [details, setDetails] = useState<CartDetailsLine[]>([]);
-  const [notice, setNotice] = useState("");
+  const [validatedSignature, setValidatedSignature] = useState<string | null>(null);
+  const [validationError, setValidationError] = useState("");
+  const cartSignature = JSON.stringify(
+    lines.map(({ productId, variantId, quantity }) => ({ productId, variantId, quantity })),
+  );
 
   useEffect(() => {
     if (!open) return;
     if (lines.length === 0) {
       setDetails([]);
-      setNotice("");
+      setValidatedSignature(cartSignature);
+      setValidationError("");
       return;
     }
 
     let cancelled = false;
+    setValidationError("");
     void getCartDetails(lines).then((result) => {
-      if (cancelled || !result.ok) return;
+      if (cancelled) return;
+      if (!result.ok) {
+        setValidationError(result.error);
+        return;
+      }
       const merged = result.lines.map((detail) => {
         if (detail.status === "removed" && detail.productId.startsWith("fallback-")) {
           const source = lines.find(
@@ -44,27 +54,51 @@ export function CartDrawer() {
         return detail;
       });
       setDetails(merged);
-      if (merged.some((line) => line.status === "removed")) {
-        setNotice("Some removed or unpublished items were dropped.");
-      } else {
-        setNotice("");
-      }
+      setValidatedSignature(cartSignature);
+    }).catch(() => {
+      if (!cancelled) setValidationError("Could not verify cart items. Please close and try again.");
     });
 
     return () => {
       cancelled = true;
     };
-  }, [open, lines]);
+  }, [open, lines, cartSignature]);
 
   const totalCount = lines.reduce((sum, line) => sum + line.quantity, 0);
-  const subtotal = details.reduce(
+  const currentDetails = validatedSignature === cartSignature ? details : null;
+  const displayDetails: CartDetailsLine[] = lines.map((line) => {
+    const validatedLine = currentDetails?.find(
+      (detail) => detail.productId === line.productId && detail.variantId === line.variantId,
+    );
+    if (validatedLine) return validatedLine;
+
+    return {
+      ...line,
+      status: line.meta ? "ok" : "removed",
+      name: line.meta?.name ?? null,
+      image: line.meta?.image ?? null,
+      effectivePrice: line.meta?.price ?? null,
+      inStock: Boolean(line.meta),
+    };
+  });
+  const subtotal = displayDetails.reduce(
     (total, line) =>
       line.status === "ok" && line.effectivePrice != null
         ? total + line.effectivePrice * line.quantity
         : total,
     0,
   );
-  const blocked = details.length === 0 || details.some((line) => line.status !== "ok");
+  const blocked =
+    currentDetails === null ||
+    displayDetails.length === 0 ||
+    displayDetails.some((line) => line.status !== "ok");
+  const notice = validationError
+    ? validationError
+    : currentDetails === null && lines.length > 0
+      ? "Checking item availability and prices…"
+      : displayDetails.some((line) => line.status === "removed")
+        ? "Some removed or unpublished items were dropped."
+        : "";
 
   return (
     <>
@@ -97,12 +131,12 @@ export function CartDrawer() {
             </div>
             {notice && <p className="mt-4 text-sm text-amber-800">{notice}</p>}
             <div className="mt-6 space-y-4 flex-1">
-              {details.length === 0 ? (
+              {displayDetails.length === 0 ? (
                 <p className="font-body text-body-md text-ink-muted text-center py-8">
                   Your cart is currently empty.
                 </p>
               ) : (
-                details.map((line) => (
+                displayDetails.map((line) => (
                   <article
                     key={`${line.productId}:${line.variantId ?? ""}`}
                     className="flex gap-3 border-b border-light-outline-variant/40 pb-4"

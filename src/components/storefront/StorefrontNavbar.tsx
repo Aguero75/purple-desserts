@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { CartDrawer } from "@/components/storefront/CartDrawer";
@@ -27,7 +28,7 @@ export function StorefrontNavbar() {
   }, [menuOpen]);
 
   return (
-    <div className="bg-royal-purple text-light-on-primary relative z-40">
+    <div className="sticky top-0 z-40 bg-royal-purple text-light-on-primary shadow-sm">
       <nav
         aria-label="Primary navigation"
         className="max-w-6xl mx-auto px-4 sm:px-page-margin py-4 sm:py-5 flex items-center justify-between gap-gutter-sm sm:gap-gutter-md"
@@ -37,9 +38,14 @@ export function StorefrontNavbar() {
           className="flex items-center gap-gutter-sm shrink-0"
           onClick={() => setMenuOpen(false)}
         >
-          <span
-            className="w-5 h-5 rounded-full bg-bubblegum-pink inline-block shrink-0"
-            aria-hidden="true"
+          <Image
+            src="/assets/purple_logo.jpeg"
+            alt="Purple Desserts logo"
+            width={40}
+            height={40}
+            sizes="40px"
+            priority
+            className="h-9 w-9 sm:h-10 sm:w-10 rounded-lg object-cover shrink-0"
           />
           <span className="font-headline text-base sm:text-title-lg text-light-on-primary whitespace-nowrap">
             Purple Desserts
@@ -73,10 +79,16 @@ export function StorefrontNavbar() {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-menu"
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={
+              menuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-lavender-light/40 text-light-on-primary hover:bg-light-on-primary/10 transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bubblegum-pink"
           >
-            {menuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
+            {menuOpen ? (
+              <X className="w-5 h-5" aria-hidden="true" />
+            ) : (
+              <Menu className="w-5 h-5" aria-hidden="true" />
+            )}
           </button>
         </div>
       </nav>

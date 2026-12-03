@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { signInWithPassword } from "@/actions/auth";
 
@@ -6,8 +7,16 @@ export default function AdminLoginPage() {
     <main className="min-h-screen bg-gradient-to-b from-royal-purple to-royal-purple-bright flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md bg-light-surface-container-lowest text-ink-purple rounded-xl p-6 sm:p-8 shadow-xl">
         <div className="flex flex-col gap-2 mb-6">
-          <Link href="/" className="flex items-center gap-2 self-start">
-            <span className="w-4 h-4 rounded-full bg-bubblegum-pink inline-block" aria-hidden="true" />
+          <Link href="/" className="flex items-center gap-2.5 self-start">
+            <Image
+              src="/assets/purple_logo.jpeg"
+              alt="Purple Desserts logo"
+              width={36}
+              height={36}
+              sizes="36px"
+              priority
+              className="h-9 w-9 rounded-lg object-cover shrink-0"
+            />
             <span className="font-headline text-title-md text-royal-purple">Purple Desserts</span>
           </Link>
           <span className="font-label text-label-sm uppercase text-ink-muted mt-2">

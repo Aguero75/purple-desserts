@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getSettings } from "@/lib/settings";
 import { CartProvider } from "@/components/storefront/CartProvider";
@@ -54,9 +55,13 @@ export default async function StorefrontLayout({ children }: { children: React.R
               {/* Brand Info */}
               <div className="sm:col-span-2 lg:col-span-1 flex flex-col gap-gutter-md">
                 <Link href="/" className="flex items-center gap-gutter-sm">
-                  <span
-                    className="w-5 h-5 rounded-full bg-bubblegum-pink inline-block shrink-0"
-                    aria-hidden="true"
+                  <Image
+                    src="/assets/purple_logo.jpeg"
+                    alt="Purple Desserts logo"
+                    width={36}
+                    height={36}
+                    sizes="36px"
+                    className="h-9 w-9 rounded-lg object-cover shrink-0"
                   />
                   <span className="font-headline text-title-md text-light-on-primary">
                     Purple Desserts

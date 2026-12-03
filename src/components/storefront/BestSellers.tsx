@@ -41,7 +41,7 @@ export function BestSellers({ initialItems }: { initialItems: ProductItem[] }) {
     if (!allItems) {
       setLoading(true);
       try {
-        const response = await fetch("/api/products");
+        const response = await fetch("/api/products", { cache: "no-store" });
         const data = await response.json();
         setAllItems(data.products ?? []);
       } catch {

@@ -6,10 +6,14 @@ import { formatNaira } from "@/lib/money";
 
 export function VariantPicker({
   productId,
+  productName,
+  productImage,
   variants,
   outOfStock,
 }: {
   productId: string;
+  productName: string;
+  productImage: string | null;
   variants: Array<{ id: string; label: string; price: number; salePrice: number | null; inStock: boolean }>;
   outOfStock: boolean;
 }) {
@@ -33,7 +37,19 @@ export function VariantPicker({
           ))}
         </div>
       </fieldset>
-      <AddToCartButton productId={productId} variantId={variantId || undefined} outOfStock={outOfStock || !variantId} />
+      <AddToCartButton
+        productId={productId}
+        variantId={variantId || undefined}
+        outOfStock={outOfStock || !variantId}
+        meta={{
+          name: productName,
+          price:
+            variants.find((variant) => variant.id === variantId)?.salePrice ??
+            variants.find((variant) => variant.id === variantId)?.price ??
+            0,
+          image: productImage,
+        }}
+      />
     </>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -40,16 +41,29 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     setMobileOpen(false);
+    if (pathname === "/admin/login") return;
+
+    const root = document.documentElement;
+    root.classList.add("admin-scrollbar-hidden");
+    return () => root.classList.remove("admin-scrollbar-hidden");
   }, [pathname]);
 
   if (pathname === "/admin/login") return <>{children}</>;
 
   return (
-    <div className="min-h-screen bg-lavender-mist text-ink-purple md:grid md:grid-cols-[256px_1fr]">
+    <div className="min-h-screen bg-lavender-mist text-ink-purple md:grid md:h-screen md:grid-cols-[256px_1fr] md:overflow-hidden">
       {/* Mobile Top Bar */}
       <header className="md:hidden bg-royal-purple text-light-on-primary px-4 py-3.5 flex items-center justify-between gap-3 sticky top-0 z-40 shadow-sm">
         <Link href="/admin/dashboard" className="flex items-center gap-2.5">
-          <span className="w-4 h-4 rounded-full bg-bubblegum-pink inline-block shrink-0" aria-hidden="true" />
+          <Image
+            src="/assets/purple_logo.jpeg"
+            alt="Purple Desserts logo"
+            width={32}
+            height={32}
+            sizes="32px"
+            priority
+            className="h-8 w-8 rounded-lg object-cover shrink-0"
+          />
           <span className="font-headline text-title-md text-light-on-primary">Purple Desserts</span>
           <span className="rounded-full bg-light-on-primary/15 px-2 py-0.5 font-label text-[10px] uppercase tracking-wider text-lavender-eyebrow">
             Admin
@@ -70,14 +84,22 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <aside
         className={`${
           mobileOpen ? "block" : "hidden"
-        } md:flex md:flex-col md:justify-between bg-gradient-to-b from-royal-purple to-royal-purple-bright text-light-on-primary p-4 md:p-5 md:min-h-screen md:sticky md:top-0 md:h-screen md:overflow-y-auto`}
+        } admin-scrollbar-hidden md:flex md:flex-col md:justify-between bg-gradient-to-b from-royal-purple to-royal-purple-bright text-light-on-primary p-4 md:p-5 md:min-h-screen md:sticky md:top-0 md:h-screen md:overflow-y-auto`}
       >
         <div>
           <Link
             className="hidden md:flex items-center gap-2.5 px-2 py-1.5 mb-6"
             href="/admin/dashboard"
           >
-            <span className="w-4 h-4 rounded-full bg-bubblegum-pink inline-block shrink-0" aria-hidden="true" />
+            <Image
+              src="/assets/purple_logo.jpeg"
+              alt="Purple Desserts logo"
+              width={36}
+              height={36}
+              sizes="36px"
+              priority
+              className="h-9 w-9 rounded-lg object-cover shrink-0"
+            />
             <span className="font-headline text-title-lg text-light-on-primary">Purple Desserts</span>
           </Link>
 
@@ -127,7 +149,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Main Content */}
-      <main className="min-w-0 p-4 sm:p-6 lg:p-8">
+      <main className="admin-scrollbar-hidden min-w-0 p-4 sm:p-6 lg:p-8 md:h-screen md:min-h-0 md:overflow-y-auto">
         <div className="max-w-6xl mx-auto">{children}</div>
       </main>
     </div>

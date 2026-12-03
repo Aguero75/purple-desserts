@@ -69,6 +69,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {product.variants.length > 0 && (
             <VariantPicker
               productId={product.id}
+              productName={product.name}
+              productImage={product.images[0] ? getCatalogImageUrl(product.images[0]) : null}
               variants={product.variants.map((variant) => ({
                 id: variant.id,
                 label: variant.label,
@@ -80,7 +82,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             />
           )}
           {product.variants.length === 0 && (
-            <AddToCartButton productId={product.id} outOfStock={outOfStock} />
+            <AddToCartButton
+              productId={product.id}
+              outOfStock={outOfStock}
+              meta={{
+                name: product.name,
+                price: product.salePrice ?? product.price,
+                image: product.images[0] ? getCatalogImageUrl(product.images[0]) : null,
+              }}
+            />
           )}
         </div>
       </div>

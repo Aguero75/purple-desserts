@@ -54,9 +54,47 @@ export async function createPromoFromForm(formData: FormData) {
   });
 }
 
+export async function updatePromoFromForm(id: string, formData: FormData) {
+  await requireAdmin();
+  const type = String(formData.get("type"));
+  const rawValue = String(formData.get("value") ?? "");
+  let value: number;
+  try { value = type === "FIXED" ? toKobo(rawValue) : Number(rawValue); }
+  catch { return { ok: false as const, error: "Enter a valid promo value." }; }
+  const usage = String(formData.get("usageLimit") ?? "");
+  const parsed = promoSchema.safeParse({
+    code: String(formData.get("code") ?? ""),
+    type,
+    value,
+    expiresAt: String(formData.get("expiresAt") ?? ""),
+    usageLimit: usage ? Number(usage) : null,
+    active: formData.get("active") === "on",
+  });
+  if (!parsed.success) return { ok: false as const, error: "Please check the promo details." };
+  if (parsed.data.type === "PERCENTAGE" && parsed.data.value > 100) {
+    return { ok: false as const, error: "Percentage promos must be between 1 and 100." };
+  }
+  const expiresAt = parsed.data.expiresAt ? new Date(`${parsed.data.expiresAt}T23:59:59+01:00`) : null;
+  if (expiresAt && Number.isNaN(expiresAt.getTime())) return { ok: false as const, error: "Invalid expiry date." };
+
+  await prisma.promo.update({
+    where: { id },
+    data: { ...parsed.data, code: parsed.data.code.toUpperCase(), expiresAt },
+  });
+  revalidatePath("/admin/promos");
+  return { ok: true as const };
+}
+
 export async function setPromoActive(id: string, active: boolean) {
   await requireAdmin();
   await prisma.promo.update({ where: { id }, data: { active } });
+  revalidatePath("/admin/promos");
+  return { ok: true as const };
+}
+
+export async function deletePromo(id: string) {
+  await requireAdmin();
+  await prisma.promo.delete({ where: { id } });
   revalidatePath("/admin/promos");
   return { ok: true as const };
 }
