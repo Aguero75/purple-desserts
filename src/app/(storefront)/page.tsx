@@ -4,6 +4,7 @@ import { getBestSellers, getCatalogImageUrl, getVisibleBrands } from "@/lib/cata
 import { prisma } from "@/lib/prisma";
 import { formatLagosDate } from "@/lib/time";
 import { BestSellers } from "@/components/storefront/BestSellers";
+import { Carousel } from "@/components/storefront/Carousel";
 import { WholesaleForm } from "@/components/storefront/WholesaleForm";
 
 export const revalidate = 60;
@@ -90,7 +91,6 @@ export default async function HomePage() {
     prisma.post.findMany({
       where: { status: "PUBLISHED" },
       orderBy: [{ publishedAt: "desc" }, { id: "desc" }],
-      take: 3,
     }),
   ]);
 
@@ -206,7 +206,11 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-stretch">
+          <Carousel
+            label="Our brands"
+            showControlsAfter={2}
+            slideClassName="w-full md:basis-[calc(50%-0.75rem)]"
+          >
             {brands.length > 0 ? (
               brands.map((brand, idx) => {
                 const isFirst = idx % 2 === 0;
@@ -262,9 +266,11 @@ export default async function HomePage() {
                   </article>
                 );
               })
-            ) : (
-              <>
-                <article className="h-full bg-lavender-tint rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            ) : [
+                <article
+                  key="fallback-dr-jiggles"
+                  className="h-full bg-lavender-tint rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md"
+                >
                   <div className="flex flex-col gap-gutter-md">
                     <div className="h-52 w-full rounded-lg bg-lavender-box border border-dashed border-royal-purple/40 flex items-center justify-center p-4 text-center">
                       <span className="font-body text-body-sm text-ink-purple">
@@ -289,9 +295,12 @@ export default async function HomePage() {
                       Enter the world of Dr. Jiggles
                     </a>
                   </footer>
-                </article>
+                </article>,
 
-                <article className="h-full bg-peach-tint rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <article
+                  key="fallback-vibes"
+                  className="h-full bg-peach-tint rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md"
+                >
                   <div className="flex flex-col gap-gutter-md">
                     <div className="h-52 w-full rounded-lg bg-peach-box border border-dashed border-ink-muted/40 flex items-center justify-center p-4 text-center">
                       <span className="font-body text-body-sm text-ink-purple">
@@ -314,10 +323,10 @@ export default async function HomePage() {
                       Enter the world of VIBES
                     </a>
                   </footer>
-                </article>
-              </>
-            )}
-          </div>
+                </article>,
+              ]
+            }
+          </Carousel>
         </div>
       </section>
 
@@ -572,7 +581,11 @@ export default async function HomePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <Carousel
+            label="Blog and news"
+            showControlsAfter={3}
+            slideClassName="w-full md:basis-[calc(50%-0.75rem)] lg:basis-[calc(33.333333%-1rem)]"
+          >
             {newsItems.map((post) => (
               <Link
                 key={post.id}
@@ -608,7 +621,7 @@ export default async function HomePage() {
                 </div>
               </Link>
             ))}
-          </div>
+          </Carousel>
         </div>
       </section>
     </main>
