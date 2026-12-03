@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { getVisibleBrandBySlug, getVisibleBrands, getVisibleProducts } from "@/lib/catalog";
+import { getCatalogImageUrl, getVisibleBrandBySlug, getVisibleBrands, getVisibleProducts } from "@/lib/catalog";
 import { ThemeProvider } from "@/components/storefront/ThemeProvider";
 import { MeetTheGang } from "@/components/storefront/MeetTheGang";
 import { MerchShelf, MerchSkeleton } from "@/components/storefront/MerchSection";
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${brand.name} | Purple Desserts`,
     description: brand.tagline,
-    openGraph: { title: brand.name, description: brand.tagline, images: [brand.heroUrl] },
+    openGraph: { title: brand.name, description: brand.tagline, images: [getCatalogImageUrl(brand.heroUrl)] },
   };
 }
 
@@ -30,6 +30,7 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
   const { slug } = await params;
   const brand = await getVisibleBrandBySlug(slug);
   if (!brand) notFound();
+  const heroImage = getCatalogImageUrl(brand.heroUrl);
   const [allProducts, brands] = await Promise.all([getVisibleProducts(), getVisibleBrands()]);
   const products = allProducts.filter((product) => product.brandId === brand.id);
   const crossLinks = brands.filter((item) => item.id !== brand.id);
@@ -39,7 +40,7 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
       <main style={{ background: "var(--brand-bg)", color: "var(--brand-text)", minHeight: "70vh" }}>
         <Link href="/" className="block border-b px-4 py-3 text-sm font-bold">← Back to Purple Desserts</Link>
         <section className="relative overflow-hidden">
-          <Image src={brand.heroUrl} alt={brand.name} width={1600} height={700} sizes="100vw" priority className="h-[420px] w-full object-cover" />
+          <Image src={heroImage} alt={brand.name} width={1600} height={700} sizes="100vw" priority className="h-[420px] w-full object-cover" />
           <div className="absolute inset-0 bg-black/30" />
           <div className="absolute bottom-8 left-1/2 w-full max-w-6xl -translate-x-1/2 px-4 text-white">
             <h1 className="font-[family-name:var(--font-baloo)] text-5xl font-extrabold">{brand.name}</h1>

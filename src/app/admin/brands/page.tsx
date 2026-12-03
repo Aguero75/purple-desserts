@@ -9,21 +9,78 @@ export const dynamic = "force-dynamic";
 
 export default async function BrandsPage() {
   await requireAdmin();
-  const brands = await prisma.brand.findMany({ orderBy: [{ sortOrder: "asc" }, { id: "asc" }], take: 25 });
+  const brands = await prisma.brand.findMany({
+    orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+    take: 25,
+  });
+
   return (
-    <div>
-      <PageHeader title="Brands" action={<Link className="rounded bg-purple-700 px-4 py-2 text-white" href="/admin/brands/new">New brand</Link>} />
-      <div className="overflow-x-auto rounded border">
+    <div className="flex flex-col gap-gutter-lg">
+      <PageHeader
+        title="Brands"
+        subtitle="Manage Purple Desserts brand worlds and ordering."
+        action={
+          <Link
+            className="inline-flex items-center justify-center rounded-full bg-bubblegum-pink text-on-bubblegum-pink px-5 py-2 font-label text-label-lg transition-transform duration-state-change hover:scale-[1.02]"
+            href="/admin/brands/new"
+          >
+            New brand
+          </Link>
+        }
+      />
+
+      <div className="overflow-x-auto rounded-xl border border-lavender-eyebrow/30 bg-light-surface-container-lowest shadow-sm">
         <table className="w-full text-left">
-          <thead><tr className="border-b"><th className="p-3">Name</th><th>Status</th><th>Order</th><th /></tr></thead>
-          <tbody>{brands.map((brand) => (
-            <tr className="border-b" key={brand.id}>
-              <td className="p-3"><Link className="underline" href={`/admin/brands/${brand.id}`}>{brand.name}</Link></td>
-              <td>{brand.published ? "Published" : "Draft"}</td>
-              <td>{brand.sortOrder}</td>
-              <td><ConfirmDialog action={deleteBrand} id={brand.id} label="Delete" message="Delete this brand permanently? Its merchandise will also be removed." /></td>
+          <thead>
+            <tr className="border-b border-lavender-eyebrow/30 bg-lavender-mist/60 font-label text-label-sm uppercase text-ink-muted">
+              <th className="p-3.5">Name</th>
+              <th className="p-3.5">Status</th>
+              <th className="p-3.5">Order</th>
+              <th className="p-3.5 text-right">Actions</th>
             </tr>
-          ))}</tbody>
+          </thead>
+          <tbody className="divide-y divide-lavender-tint font-body text-body-md">
+            {brands.map((brand) => (
+              <tr className="transition-colors hover:bg-lavender-mist/40" key={brand.id}>
+                <td className="p-3.5">
+                  <Link
+                    className="font-label text-label-lg text-royal-purple underline underline-offset-4 hover:text-light-secondary"
+                    href={`/admin/brands/${brand.id}`}
+                  >
+                    {brand.name}
+                  </Link>
+                </td>
+                <td className="p-3.5">
+                  <span
+                    className={`rounded-full px-3 py-1 font-label text-label-sm ${
+                      brand.published
+                        ? "bg-lavender-tint text-royal-purple"
+                        : "bg-neutral-tint text-ink-muted"
+                    }`}
+                  >
+                    {brand.published ? "Published" : "Draft"}
+                  </span>
+                </td>
+                <td className="p-3.5 text-ink-muted tabular-nums">{brand.sortOrder}</td>
+                <td className="p-3.5 text-right">
+                  <div className="inline-flex items-center gap-2">
+                    <Link
+                      href={`/admin/brands/${brand.id}`}
+                      className="rounded-full border border-royal-purple/30 bg-lavender-mist px-3.5 py-1 font-label text-label-sm text-royal-purple hover:bg-lavender-tint transition-colors"
+                    >
+                      Edit
+                    </Link>
+                    <ConfirmDialog
+                      action={deleteBrand}
+                      id={brand.id}
+                      label="Delete"
+                      message="Delete this brand permanently? Its merchandise will also be removed."
+                    />
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
         </table>
       </div>
     </div>

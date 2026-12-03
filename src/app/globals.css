@@ -287,3 +287,12 @@
     @apply font-sans;
   }
 }
+
+.admin-scrollbar-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.admin-scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}

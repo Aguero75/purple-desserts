@@ -1,3 +1,4 @@
+import "server-only";
 import { after } from "next/server";
 import { prisma } from "./prisma";
 import { nextReceiptNumber } from "./receipts";
@@ -22,8 +23,13 @@ export function canTransition(order: { source: "WEBSITE" | "WALK_IN"; status: ke
 
 export async function markOrderPaid(
   paystackRef: string,
-  deps: { verify: (reference: string) => Promise<{ status?: string; currency?: string; amount?: number | string }>; now: () => Date } = { verify: verifyTransaction, now: () => new Date() },
+  deps: {
+    verify: (reference: string) => Promise<{ status?: string; currency?: string; amount?: number | string }>;
+    now: () => Date;
+    scheduleAfter?: (task: () => Promise<void>) => void;
+  } = { verify: verifyTransaction, now: () => new Date() },
 ) {
+  const scheduleAfter = deps.scheduleAfter ?? after;
   const order = await prisma.order.findUnique({
     where: { paystackRef },
     include: { items: true, promo: true },
@@ -75,8 +81,8 @@ export async function markOrderPaid(
   if (result.claimed) {
     const paidOrder = await prisma.order.findUnique({ where: { id: order.id }, include: { items: true, promo: true } });
     if (paidOrder) {
-      after(() => sendReceiptEmail(paidOrder));
-      after(() => notifyAdmin("Purple Desserts order paid", `Order ${paidOrder.receiptNo ?? paidOrder.id} was paid. Total: ${paidOrder.total}.`));
+      scheduleAfter(() => sendReceiptEmail(paidOrder));
+      scheduleAfter(() => notifyAdmin("Purple Desserts order paid", `Order ${paidOrder.receiptNo ?? paidOrder.id} was paid. Total: ${paidOrder.total}.`));
     }
   }
   return { ok: true as const, claimed: result.claimed };

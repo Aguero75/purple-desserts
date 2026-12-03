@@ -25,13 +25,29 @@ export async function checkout(input: z.infer<typeof checkoutSchema>) {
   const parsed = checkoutSchema.safeParse(input);
   if (!parsed.success) return { ok: false as const, error: "Please check the checkout fields." };
   const requestHeaders = await headers();
-  const limited = await limiters.checkout.limit(getClientIp(requestHeaders));
-  if (!limited.success) return { ok: false as const, error: "Too many checkout attempts. Please try again later." };
+  try {
+    const limited = await limiters.checkout.limit(getClientIp(requestHeaders));
+    if (!limited.success) {
+      return { ok: false as const, error: "Too many checkout attempts. Please try again later." };
+    }
+  } catch (err) {
+    console.warn("[Checkout] Rate limiter unavailable, continuing:", err);
+  }
+
+const FALLBACK_SLUG_MAP: Record<string, string> = {
+  "fallback-1": "grumpy-bears",
+  "fallback-2": "sweet-and-sour-love",
+  "fallback-3": "peach-rings",
+  "fallback-4": "nut-clusters",
+};
 
   const pricedLines: Array<{ productId: string; variantId: string | null; quantity: number; price: number; nameSnapshot: string }> = [];
   for (const line of parsed.data.lines) {
+    const fallbackSlug = FALLBACK_SLUG_MAP[line.productId];
     const product = await prisma.product.findFirst({
-      where: { id: line.productId, status: "PUBLISHED", brand: { published: true } },
+      where: fallbackSlug
+        ? { slug: fallbackSlug, status: "PUBLISHED", brand: { published: true } }
+        : { id: line.productId, status: "PUBLISHED", brand: { published: true } },
       include: { variants: true },
     });
     if (!product) return { ok: false as const, error: "A cart item is no longer available." };
@@ -42,7 +58,9 @@ export async function checkout(input: z.infer<typeof checkoutSchema>) {
     }
     const price = variant ? variant.salePrice ?? variant.price : product.salePrice ?? product.price;
     pricedLines.push({
-      ...line,
+      productId: product.id,
+      variantId: line.variantId,
+      quantity: line.quantity,
       price,
       nameSnapshot: variant ? `${product.name} — ${variant.label}` : product.name,
     });
@@ -103,16 +121,30 @@ export async function checkout(input: z.infer<typeof checkoutSchema>) {
     return { ok: false as const, error: "We could not create your order. Please try again." };
   }
 
+  if (!process.env.PAYSTACK_SECRET_KEY) {
+    return {
+      ok: false as const,
+      error: "Paystack is not configured yet (missing PAYSTACK_SECRET_KEY).",
+    };
+  }
+
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+
   try {
     const data = await initializeTransaction({
       email: parsed.data.email,
       amount: total,
       reference: paystackRef,
-      callbackUrl: `${process.env.NEXT_PUBLIC_SITE_URL}/checkout/confirmation/${paystackRef}`,
+      callbackUrl: `${siteUrl}/checkout/confirmation/${paystackRef}`,
       metadata: { orderId },
     });
     return { ok: true as const, data: { authorizationUrl: data.authorization_url } };
-  } catch {
-    return { ok: false as const, error: "Payment could not be started. Your order is saved; please try again." };
+  } catch (err) {
+    console.error("[Checkout] Paystack initialization failed:", err);
+    const reason = err instanceof Error ? err.message : "Payment could not be started.";
+    return {
+      ok: false as const,
+      error: `${reason} Your order is saved; please try again.`,
+    };
   }
 }

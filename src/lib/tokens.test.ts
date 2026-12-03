@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
+vi.mock("server-only", () => ({}));
 process.env.RECEIPT_TOKEN_SECRET = "test-secret";
 
 describe("receipt tokens", () => {

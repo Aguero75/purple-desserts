@@ -30,7 +30,7 @@ async function main() {
   for (const brand of brands) {
     const theme = checkTheme(brand.bgColor, brand.accentColor);
     if (!theme.ok) throw new Error(`Invalid seeded theme for ${brand.slug}: ${theme.errors.join(", ")}`);
-    await prisma.brand.upsert({
+    const savedBrand = await prisma.brand.upsert({
       where: { slug: brand.slug },
       update: {},
       create: {
@@ -38,9 +38,9 @@ async function main() {
         slug: brand.slug,
         tagline: "",
         story: "",
-        logoUrl: "/placeholder-brand.png",
+        logoUrl: "/placeholder-brand.svg",
         cardImageUrl: null,
-        heroUrl: "/placeholder-brand.png",
+        heroUrl: "/placeholder-brand.svg",
         bgColor: brand.bgColor,
         accentColor: brand.accentColor,
         textColor: theme.textColor,
@@ -48,6 +48,69 @@ async function main() {
         published: true,
       },
     });
+
+    if (brand.slug === "dr-jiggles") {
+      const jigglesProducts = [
+        {
+          name: "Grumpy Bears",
+          slug: "grumpy-bears",
+          description: "Tangy, chewy gummy bears with a cheeky sour kick.",
+          price: 350000,
+          sortOrder: 1,
+        },
+        {
+          name: "Sweet and Sour Love",
+          slug: "sweet-and-sour-love",
+          description: "Heart-shaped gummies balancing sweet fruit and sour sugar.",
+          price: 350000,
+          sortOrder: 2,
+        },
+        {
+          name: "Peach Rings",
+          slug: "peach-rings",
+          description: "Juicy peach-flavoured gummy rings made for sharing.",
+          price: 350000,
+          sortOrder: 3,
+        },
+      ];
+      for (const p of jigglesProducts) {
+        await prisma.product.upsert({
+          where: { slug: p.slug },
+          update: {},
+          create: {
+            brandId: savedBrand.id,
+            name: p.name,
+            slug: p.slug,
+            description: p.description,
+            price: p.price,
+            images: [],
+            isBestSeller: true,
+            sortOrder: p.sortOrder,
+            inStock: true,
+            status: "PUBLISHED",
+          },
+        });
+      }
+    }
+
+    if (brand.slug === "vibes") {
+      await prisma.product.upsert({
+        where: { slug: "nut-clusters" },
+        update: {},
+        create: {
+          brandId: savedBrand.id,
+          name: "Nut Clusters",
+          slug: "nut-clusters",
+          description: "Crunchy honey and chocolate-coated nut clusters.",
+          price: 500000,
+          images: [],
+          isBestSeller: true,
+          sortOrder: 4,
+          inStock: true,
+          status: "PUBLISHED",
+        },
+      });
+    }
   }
 }
 
