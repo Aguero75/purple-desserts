@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import { LogoLoader } from "@/components/LogoLoader";
 import { useCart } from "./CartProvider";
 import { getCartDetails, previewPromo, type CartDetailsLine } from "@/lib/cart";
 import { checkout } from "@/actions/checkout";
@@ -234,9 +235,18 @@ export function CheckoutForm({ deliveryNote }: { deliveryNote: string }) {
         <button
           disabled={submitting || blocked}
           type="submit"
+          aria-busy={submitting}
           className="mt-2 w-full rounded-full bg-bubblegum-pink text-on-bubblegum-pink px-6 py-3 font-label text-label-lg transition-transform duration-state-change hover:scale-[1.01] disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {submitting ? "Starting payment..." : "Pay with Paystack"}
+          {submitting ? (
+            <LogoLoader
+              label="Starting payment"
+              size="sm"
+              className="text-royal-purple"
+            />
+          ) : (
+            "Pay with Paystack"
+          )}
         </button>
       </form>
 
@@ -244,7 +254,7 @@ export function CheckoutForm({ deliveryNote }: { deliveryNote: string }) {
         <h2 className="font-headline text-title-lg text-ink-purple">Order summary</h2>
         <div className="mt-4 space-y-3 border-b border-lavender-tint pb-4">
           {loadingDetails ? (
-            <p className="font-body text-body-sm text-ink-muted">Loading cart items...</p>
+            <LogoLoader label="Loading cart items" size="sm" />
           ) : details.length === 0 ? (
             <p className="font-body text-body-sm text-ink-muted">Your cart is empty.</p>
           ) : (

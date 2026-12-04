@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, X } from "lucide-react";
+import { LogoLoader } from "@/components/LogoLoader";
 
 export function ConfirmDialog({
   action,
@@ -128,7 +129,15 @@ export function ConfirmDialog({
                 onClick={handleConfirm}
                 className="rounded-full bg-light-error px-5 py-2 font-label text-label-md text-light-on-error hover:opacity-90 transition-opacity disabled:opacity-60"
               >
-                {pending ? "Deleting..." : "Yes, delete"}
+                {pending ? (
+                  <LogoLoader
+                    label="Deleting"
+                    size="sm"
+                    className="text-light-on-error"
+                  />
+                ) : (
+                  "Yes, delete"
+                )}
               </button>
             </div>
           </div>

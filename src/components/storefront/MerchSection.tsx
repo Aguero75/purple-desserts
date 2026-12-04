@@ -1,18 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
+import { LogoLoader } from "@/components/LogoLoader";
 import { getVisibleMerchByBrand, type MerchDTO } from "@/lib/catalog";
 import { getSettings, buildWhatsAppLink } from "@/lib/settings";
 import { formatNaira } from "@/lib/money";
 
 export function MerchSkeleton() {
   return (
-    <div aria-hidden="true" className="grid grid-cols-1 gap-6 md:grid-cols-3">
-      {[1, 2, 3].map((item) => (
-        <div key={item} className="animate-pulse rounded-xl border p-4 motion-reduce:animate-none">
-          <div className="aspect-square rounded bg-gray-200" />
-          <div className="mt-4 h-5 w-2/3 rounded bg-gray-200" />
-        </div>
-      ))}
+    <div className="flex min-h-48 items-center justify-center">
+      <LogoLoader label="Loading merchandise" size="md" />
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { createWalkInSale } from "@/actions/walk-in";
+import { LogoLoader } from "@/components/LogoLoader";
 
 type CatalogProduct = {
   id: string;
@@ -23,25 +24,34 @@ export function WalkInForm({ products }: { products: CatalogProduct[] }) {
   async function submit(formData: FormData) {
     setSaving(true);
     setError("");
-    const result = await createWalkInSale({
-      customerName: String(formData.get("customerName") ?? ""),
-      customerEmail: String(formData.get("customerEmail") ?? ""),
-      paymentMethod: String(formData.get("paymentMethod")),
-      discountNaira: String(formData.get("discountNaira") ?? "0"),
-      lines: lines.map((line) => ({
-        productId: line.productId || null,
-        variantId: line.variantId || null,
-        name: line.name,
-        priceNaira: line.priceNaira,
-        quantity: Number(line.quantity),
-      })),
-    });
-    if (!result.ok) {
-      setError(result.error);
+    try {
+      const result = await createWalkInSale({
+        customerName: String(formData.get("customerName") ?? ""),
+        customerEmail: String(formData.get("customerEmail") ?? ""),
+        paymentMethod: String(formData.get("paymentMethod")),
+        discountNaira: String(formData.get("discountNaira") ?? "0"),
+        lines: lines.map((line) => ({
+          productId: line.productId || null,
+          variantId: line.variantId || null,
+          name: line.name,
+          priceNaira: line.priceNaira,
+          quantity: Number(line.quantity),
+        })),
+      });
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
+      window.location.assign(`/admin/orders/${result.order.id}`);
+    } catch (saveError) {
+      setError(
+        saveError instanceof Error
+          ? saveError.message
+          : "Could not record the sale. Please try again.",
+      );
+    } finally {
       setSaving(false);
-      return;
     }
-    window.location.assign(`/admin/orders/${result.order.id}`);
   }
 
   return (
@@ -87,7 +97,9 @@ export function WalkInForm({ products }: { products: CatalogProduct[] }) {
         <input name="discountNaira" type="number" min="0" step="0.01" defaultValue="0" placeholder="Fixed discount (naira)" className="rounded border p-2" />
         <select name="paymentMethod" className="rounded border p-2"><option value="CASH">Cash</option><option value="TRANSFER">Transfer</option><option value="POS">POS</option></select>
       </div>
-      <button disabled={saving} className="rounded bg-purple-700 px-5 py-3 font-bold text-white disabled:opacity-50">{saving ? "Recording sale..." : "Record walk-in sale"}</button>
+      <button disabled={saving} className="rounded bg-purple-700 px-5 py-3 font-bold text-white disabled:opacity-50">
+        {saving ? <LogoLoader label="Recording sale" size="sm" /> : "Record walk-in sale"}
+      </button>
     </form>
   );
 }

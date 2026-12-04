@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { toast } from "react-toastify";
+import { LogoLoader } from "@/components/LogoLoader";
 import { formatNaira } from "@/lib/money";
 import { useCart } from "./CartProvider";
 
@@ -208,10 +209,11 @@ export function BestSellers({ initialItems }: { initialItems: ProductItem[] }) {
             onClick={toggle}
             disabled={loading}
             aria-expanded={expanded}
+            aria-busy={loading}
             className="inline-flex items-center justify-center rounded-full border border-royal-purple/30 bg-light-surface px-6 py-2.5 font-label text-label-lg text-royal-purple transition-colors duration-state-change hover:bg-lavender-tint"
           >
             {loading
-              ? "Loading..."
+              ? <LogoLoader label="Loading products" size="sm" />
               : expanded
                 ? "Show best sellers"
                 : "View all products"}

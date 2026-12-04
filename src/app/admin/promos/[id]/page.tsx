@@ -5,16 +5,19 @@ import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { updatePromoFromForm } from "@/actions/promos";
+import { ActionError } from "@/components/admin/ActionError";
 
 export const dynamic = "force-dynamic";
 
 export default async function EditPromoPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ error?: string }>;
 }) {
   await requireAdmin();
-  const { id } = await params;
+  const [{ id }, { error }] = await Promise.all([params, searchParams]);
   const promo = await prisma.promo.findUnique({ where: { id } });
   if (!promo) notFound();
 
@@ -25,6 +28,7 @@ export default async function EditPromoPage({
     "use server";
     const result = await updatePromoFromForm(id, formData);
     if (result.ok) redirect("/admin/promos");
+    redirect(`/admin/promos/${id}?error=${encodeURIComponent(result.error)}`);
   }
 
   return (
@@ -45,6 +49,9 @@ export default async function EditPromoPage({
         action={save}
         className="grid gap-gutter-md rounded-xl border border-lavender-eyebrow/30 bg-light-surface-container-lowest p-gutter-lg shadow-sm md:grid-cols-2"
       >
+        <div className="md:col-span-2">
+          <ActionError message={error} />
+        </div>
         <label className="flex flex-col gap-1 font-label text-label-md text-ink-purple">
           Promo code
           <input

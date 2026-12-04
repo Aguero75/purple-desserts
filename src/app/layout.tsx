@@ -1,6 +1,34 @@
 import type { Metadata } from "next";
-import { Baloo_2, Poppins, Nunito, Plus_Jakarta_Sans, Rubik, Red_Hat_Mono } from "next/font/google";
+import {
+  Anton,
+  Baloo_2,
+  Fraunces,
+  Geologica,
+  Poppins,
+  Nunito,
+  Plus_Jakarta_Sans,
+  Rubik,
+  Red_Hat_Mono,
+} from "next/font/google";
 import "./globals.css";
+
+const anton = Anton({
+  variable: "--font-anton",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const geologica = Geologica({
+  variable: "--font-geologica",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  weight: ["700", "800", "900"],
+});
 
 const baloo = Baloo_2({
   variable: "--font-baloo",
@@ -53,7 +81,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
-        className={`${baloo.variable} ${poppins.variable} ${nunito.variable} ${jakarta.variable} ${rubik.variable} ${redHatMono.variable} bg-light-surface text-ink-purple font-body antialiased`}
+        className={`${anton.variable} ${geologica.variable} ${fraunces.variable} ${baloo.variable} ${poppins.variable} ${nunito.variable} ${jakarta.variable} ${rubik.variable} ${redHatMono.variable} bg-light-surface text-ink-purple font-body antialiased`}
       >
         {children}
       </body>

@@ -3,11 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { getCatalogImageUrl, getVisibleBrandBySlug, getVisibleBrands, getVisibleProducts } from "@/lib/catalog";
+import { getCatalogImageUrl, getVisibleBrandBySlug, getVisibleBrands, getVisibleMerchByBrand, getVisibleProducts } from "@/lib/catalog";
 import { ThemeProvider } from "@/components/storefront/ThemeProvider";
 import { MeetTheGang } from "@/components/storefront/MeetTheGang";
 import { MerchShelf, MerchSkeleton } from "@/components/storefront/MerchSection";
 import { formatNaira } from "@/lib/money";
+import { getSettings } from "@/lib/settings";
+import { DrJigglesBrandPage } from "@/components/storefront/DrJigglesBrandPage";
+import { VibesBrandPage } from "@/components/storefront/VibesBrandPage";
 
 export const revalidate = 60;
 
@@ -19,6 +22,30 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const brand = await getVisibleBrandBySlug(slug);
   if (!brand) return {};
+  if (slug === "dr-jiggles") {
+    return {
+      title: "Dr. Jiggles and the Gang | What's Your Mood Today?",
+      description:
+        "Meet the Dr. Jiggles crew from everyday Lagos, discover Jelly Blast gummies and shop the official merch.",
+      openGraph: {
+        title: "Dr. Jiggles and the Gang — What's Your Mood Today?",
+        description: brand.tagline || "Meet the gang, discover Jelly Blast gummies and shop the official merch.",
+        images: ["/brands/dr-jiggles/logo.png"],
+      },
+    };
+  }
+  if (slug === "vibes") {
+    return {
+      title: "VIBES — Honey. Chocolate. Crunch.",
+      description:
+        "VIBES nut clusters and snack bars, made in Lagos. Grab a pouch for the table or a bar for the pocket.",
+      openGraph: {
+        title: "VIBES — Honey. Chocolate. Crunch.",
+        description: brand.tagline || "Nut clusters and snack bars, made in Lagos.",
+        images: ["/brands/vibes/hero-products.png"],
+      },
+    };
+  }
   return {
     title: `${brand.name} | Purple Desserts`,
     description: brand.tagline,
@@ -30,6 +57,58 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
   const { slug } = await params;
   const brand = await getVisibleBrandBySlug(slug);
   if (!brand) notFound();
+
+  if (slug === "dr-jiggles") {
+    const [allProducts, merchItems, settings] = await Promise.all([
+      getVisibleProducts(),
+      getVisibleMerchByBrand(brand.id),
+      getSettings(),
+    ]);
+    const phone = settings?.contactPhone || "09135810050";
+    const email =
+      !settings?.contactEmail || settings.contactEmail.endsWith("@example.com")
+        ? "purpledessertss@gmail.com"
+        : settings.contactEmail;
+
+    return (
+      <DrJigglesBrandPage
+        products={allProducts
+          .filter((product) => product.brandId === brand.id)
+          .map(({ name, slug: productSlug }) => ({ name, slug: productSlug }))}
+        merchItems={merchItems}
+        phone={phone}
+        email={email}
+      />
+    );
+  }
+
+  if (slug === "vibes") {
+    const [allProducts, settings] = await Promise.all([
+      getVisibleProducts(),
+      getSettings(),
+    ]);
+    const phone = settings?.contactPhone || "09135810050";
+    const email =
+      !settings?.contactEmail || settings.contactEmail.endsWith("@example.com")
+        ? "purpledessertss@gmail.com"
+        : settings.contactEmail;
+
+    return (
+      <VibesBrandPage
+        products={allProducts
+          .filter((product) => product.brandId === brand.id)
+          .map(({ name, slug: productSlug, price, salePrice }) => ({
+            name,
+            slug: productSlug,
+            price,
+            salePrice,
+          }))}
+        phone={phone}
+        email={email}
+      />
+    );
+  }
+
   const heroImage = getCatalogImageUrl(brand.heroUrl);
   const [allProducts, brands] = await Promise.all([getVisibleProducts(), getVisibleBrands()]);
   const products = allProducts.filter((product) => product.brandId === brand.id);
