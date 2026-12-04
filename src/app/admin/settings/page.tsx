@@ -1,14 +1,31 @@
+import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { updateSettings } from "@/actions/settings";
 import { PageHeader } from "@/components/admin/PageHeader";
+import { ActionError } from "@/components/admin/ActionError";
 
 export const dynamic = "force-dynamic";
 
-export default async function SettingsPage() {
+export default async function SettingsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string; saved?: string }>;
+}) {
   await requireAdmin();
+  const { error, saved } = await searchParams;
   const setting = await prisma.setting.findUnique({ where: { id: "global" } });
   const socials = (setting?.socials as Record<string, string> | null) ?? {};
+
+  async function save(formData: FormData) {
+    "use server";
+    const result = await updateSettings(formData);
+    if (!result.ok) {
+      const message = Object.values(result.errors).flat()[0] ?? "Please check the settings.";
+      redirect(`/admin/settings?error=${encodeURIComponent(message)}`);
+    }
+    redirect("/admin/settings?saved=1");
+  }
 
   return (
     <div className="flex flex-col gap-gutter-lg">
@@ -18,9 +35,15 @@ export default async function SettingsPage() {
       />
 
       <form
-        action={updateSettings as never}
+        action={save}
         className="rounded-xl border border-lavender-eyebrow/30 bg-light-surface-container-lowest p-gutter-lg shadow-sm grid max-w-3xl gap-gutter-md"
       >
+        <ActionError message={error} />
+        {saved === "1" && (
+          <p role="status" className="rounded-lg bg-lavender-tint px-3.5 py-2.5 font-body text-body-sm text-royal-purple">
+            Settings saved.
+          </p>
+        )}
         <div className="grid gap-gutter-md sm:grid-cols-2">
           <input
             name="businessName"

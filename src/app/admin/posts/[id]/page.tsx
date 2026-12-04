@@ -5,16 +5,19 @@ import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { savePost } from "@/actions/posts";
 import { PageHeader } from "@/components/admin/PageHeader";
+import { ActionError } from "@/components/admin/ActionError";
 
 export const dynamic = "force-dynamic";
 
 export default async function EditPostPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ error?: string }>;
 }) {
   await requireAdmin();
-  const { id } = await params;
+  const [{ id }, { error }] = await Promise.all([params, searchParams]);
   const post = await prisma.post.findUnique({ where: { id } });
   if (!post) notFound();
 
@@ -33,6 +36,8 @@ export default async function EditPostPage({
       id,
     );
     if (result.ok) redirect("/admin/posts");
+    const message = Object.values(result.errors).flat()[0] ?? "Please check the post details.";
+    redirect(`/admin/posts/${id}?error=${encodeURIComponent(message)}`);
   }
 
   return (
@@ -53,6 +58,7 @@ export default async function EditPostPage({
         action={save}
         className="grid gap-gutter-md rounded-xl border border-lavender-eyebrow/30 bg-light-surface-container-lowest p-gutter-lg shadow-sm"
       >
+        <ActionError message={error} />
         <div className="grid gap-gutter-md sm:grid-cols-2">
           <label className="flex flex-col gap-1 font-label text-label-md text-ink-purple">
             Title

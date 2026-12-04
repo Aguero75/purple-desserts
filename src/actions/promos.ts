@@ -77,10 +77,17 @@ export async function updatePromoFromForm(id: string, formData: FormData) {
   const expiresAt = parsed.data.expiresAt ? new Date(`${parsed.data.expiresAt}T23:59:59+01:00`) : null;
   if (expiresAt && Number.isNaN(expiresAt.getTime())) return { ok: false as const, error: "Invalid expiry date." };
 
-  await prisma.promo.update({
-    where: { id },
-    data: { ...parsed.data, code: parsed.data.code.toUpperCase(), expiresAt },
-  });
+  try {
+    await prisma.promo.update({
+      where: { id },
+      data: { ...parsed.data, code: parsed.data.code.toUpperCase(), expiresAt },
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message.includes("Unique constraint")) {
+      return { ok: false as const, error: "That promo code already exists." };
+    }
+    throw error;
+  }
   revalidatePath("/admin/promos");
   return { ok: true as const };
 }

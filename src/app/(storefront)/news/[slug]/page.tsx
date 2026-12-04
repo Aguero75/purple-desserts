@@ -6,6 +6,7 @@ import { ArrowLeft } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { prisma } from "@/lib/prisma";
 import { formatLagosDate } from "@/lib/time";
+import styles from "./NewsArticle.module.css";
 
 export const revalidate = 60;
 
@@ -96,53 +97,59 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const imageUrl = post ? post.imageUrl : null;
 
   return (
-    <main className="flex-1 bg-light-surface py-10 md:py-section">
-      <article className="max-w-3xl mx-auto px-4 sm:px-page-margin flex flex-col gap-gutter-lg">
-        <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-royal-purple/25 bg-lavender-mist px-4 py-2 font-label text-label-md text-royal-purple hover:bg-lavender-tint transition-colors duration-state-change"
-          >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Back to home</span>
+    <main className={styles.page}>
+      <article className={styles.container}>
+        <div className={styles.topBar}>
+          <Link href="/news" className={styles.backLink}>
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>Back to stories</span>
           </Link>
-          <Link
-            href="/news"
-            className="font-label text-label-md text-royal-purple underline underline-offset-4 hover:text-light-secondary"
-          >
-            All news
-          </Link>
+          <div className={styles.journalMark}>
+            <Image src="/assets/purple_logo.jpeg" alt="" width={84} height={84} />
+            <span>Purple Desserts Journal</span>
+          </div>
         </div>
 
-        <header className="flex flex-col gap-gutter-sm">
-          <div className="flex flex-wrap items-center gap-gutter-sm font-label text-label-sm uppercase text-ink-muted">
-            <span className="rounded-full bg-lavender-tint text-royal-purple px-3 py-1">
-              {category}
-            </span>
-            {dateLabel && <span>· {dateLabel}</span>}
+        <header className={styles.articleHeader}>
+          <div className={styles.headerMain}>
+            <p className={styles.kicker}>Stories, ideas & good things from Lagos</p>
+            <div className={styles.metaLine}>
+              <span className={styles.category}>{category}</span>
+              {dateLabel && <time>{dateLabel}</time>}
+            </div>
+            <h1 className={styles.title}>{title}</h1>
           </div>
-          <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-purple text-balance">
-            {title}
-          </h1>
-          {excerpt && (
-            <p className="font-body text-body-lg text-ink-muted text-pretty">{excerpt}</p>
-          )}
+          {excerpt && <p className={styles.dek}>{excerpt}</p>}
         </header>
 
-        {imageUrl && (
-          <div className="aspect-[16/9] w-full rounded-xl overflow-hidden bg-lavender-soft">
+        <figure className={styles.heroMedia}>
+          {imageUrl ? (
             <Image
               src={imageUrl}
               alt={title}
-              width={1200}
-              height={675}
-              sizes="(max-width: 768px) 100vw, 768px"
-              className="h-full w-full object-cover"
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 1100px"
+              className={styles.heroImage}
             />
-          </div>
-        )}
+          ) : (
+            <div className={styles.fallbackMedia} aria-hidden="true">
+              <span className={styles.fallbackLabel}>Purple Desserts<br />Stories from Lagos</span>
+              <span className={styles.fallbackMonogram}>PD</span>
+            </div>
+          )}
+        </figure>
 
-        <div className="prose max-w-none font-body text-body-md text-ink-purple prose-headings:font-headline prose-headings:text-ink-purple prose-a:text-royal-purple">
+        <div className={styles.storyLayout}>
+          <aside className={styles.storyAside}>
+            <p className={styles.asideEyebrow}>The journal</p>
+            <p className={styles.asideText}>Fresh stories from our brands, kitchen, and community.</p>
+            <Link href="/news" className={styles.asideLink}>
+              Explore all stories <ArrowLeft className="h-4 w-4 rotate-180" aria-hidden="true" />
+            </Link>
+          </aside>
+
+          <div className={styles.articleBody}>
           <ReactMarkdown
             components={{
               a: ({ ...props }) => <a {...props} rel="noopener noreferrer" />,
@@ -150,15 +157,16 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           >
             {body}
           </ReactMarkdown>
+          </div>
         </div>
 
-        <footer className="pt-gutter-lg border-t border-light-outline-variant/40">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-full bg-royal-purple px-5 py-2.5 font-label text-label-lg text-light-on-primary hover:bg-royal-purple-bright transition-colors duration-state-change"
-          >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Back to home</span>
+        <footer className={styles.bottomCta}>
+          <div>
+            <h2>More good things to read</h2>
+            <p>Catch up on the latest from Purple Desserts and our brands.</p>
+          </div>
+          <Link href="/news" className={styles.ctaLink}>
+            Browse all stories <ArrowLeft className="h-4 w-4 rotate-180" aria-hidden="true" />
           </Link>
         </footer>
       </article>

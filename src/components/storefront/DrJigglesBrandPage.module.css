@@ -1,0 +1,1222 @@
+.brandPage {
+  --brand-dark: #131019;
+  --brand-muted: #b8b0c2;
+  --brand-magenta: #e4097d;
+  --brand-magenta-light: #ff5299;
+  --brand-purple: #7c11f5;
+  --surface-lavender: #f4e9ff;
+  --ink: #131019;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-geologica), sans-serif;
+}
+
+.brandPage * {
+  box-sizing: border-box;
+}
+
+.container {
+  width: min(100% - 48px, 1080px);
+  margin-inline: auto;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  color: #fff;
+  background: var(--brand-dark);
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+}
+
+.headerInner {
+  width: min(100% - 48px, 1200px);
+  min-height: 78px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.headerBrand {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.backLink,
+.brandLogo,
+.desktopNav,
+.mobileNav,
+.navAction,
+.navLink,
+.mobileNavLink,
+.mobileNavAction {
+  display: inline-flex;
+  align-items: center;
+}
+
+.backLink {
+  gap: 7px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.backLink:hover,
+.navLink:hover {
+  color: var(--brand-magenta-light);
+}
+
+.brandLogo {
+  flex: 0 0 auto;
+  width: 92px;
+}
+
+.brandLogo img {
+  width: 100%;
+  height: auto;
+}
+
+.desktopNav {
+  gap: 30px;
+}
+
+.navLink,
+.navAction,
+.mobileNavLink,
+.mobileNavAction {
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.navAction,
+.mobileNavAction {
+  justify-content: center;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: var(--brand-magenta);
+  color: #fff;
+}
+
+.navAction:hover,
+.mobileNavAction:hover {
+  background: #b90061;
+}
+
+.menuToggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: #231e25;
+  cursor: pointer;
+}
+
+.mobileNav {
+  display: none;
+}
+
+.hero {
+  overflow: hidden;
+  padding-block: 48px 56px;
+  color: #fff;
+  background: var(--brand-dark);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 23px;
+}
+
+.eyebrow,
+.launchBadge,
+.categoryBadge,
+.dialogEyebrow,
+.contactDetails span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  color: var(--brand-magenta-light);
+}
+
+.heroTitle,
+.sectionTitle,
+.moodCard h3,
+.collectCard h3,
+.merchCard h3,
+.packCard h3,
+.footerIntro h2,
+.dialogHeading h2 {
+  margin: 0;
+  font-family: var(--font-anton), Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.heroTitle {
+  font-size: clamp(52px, 7.3vw, 88px);
+  line-height: 0.99;
+  letter-spacing: -0.01em;
+}
+
+.heroTitle span {
+  color: var(--brand-magenta-light);
+}
+
+.heroCopy > p {
+  max-width: 430px;
+  margin: 0;
+  color: var(--brand-muted);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 2px;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.primaryButton {
+  color: #fff;
+  background: var(--brand-magenta);
+}
+
+.primaryButton:hover {
+  background: #b90061;
+}
+
+.secondaryButton {
+  border: 1px solid rgb(255 255 255 / 50%);
+  color: #fff;
+}
+
+.secondaryButton:hover {
+  border-color: #fff;
+  background: rgb(255 255 255 / 10%);
+}
+
+.heroArtwork {
+  position: relative;
+  min-height: 410px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heroOrbit {
+  position: absolute;
+  width: min(80%, 390px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 82 153 / 40%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(228 9 125 / 20%), transparent 68%);
+}
+
+.heroArtwork img {
+  position: absolute;
+  width: 43%;
+  height: 68%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 22px rgb(0 0 0 / 25%));
+}
+
+.heroHeartbroken {
+  z-index: 1;
+  left: 12%;
+  bottom: 1%;
+  transform: rotate(-9deg);
+}
+
+.heroSmug {
+  z-index: 2;
+  left: 30%;
+  top: 0;
+  width: 48% !important;
+  height: 82% !important;
+}
+
+.heroGrumpy {
+  z-index: 3;
+  right: 3%;
+  bottom: 0;
+  transform: rotate(9deg);
+}
+
+.marquee {
+  overflow: hidden;
+  padding-block: 14px;
+  color: #fff;
+  background: var(--brand-magenta);
+}
+
+.marqueeTrack,
+.marqueeGroup {
+  display: flex;
+  width: max-content;
+}
+
+.marqueeTrack {
+  animation: ticker-scroll 28s linear infinite;
+}
+
+.marqueeGroup {
+  align-items: center;
+  gap: 24px;
+  padding-inline: 12px;
+  font-family: var(--font-anton), Impact, sans-serif;
+  font-size: 20px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.marqueeGroup > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.gangSection,
+.gummiesSection {
+  padding-block: 72px;
+}
+
+.gangSection {
+  background: #fff;
+}
+
+.gangContent {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.sectionIntro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.sectionTitle {
+  font-size: clamp(38px, 5.2vw, 64px);
+  line-height: 1.03;
+}
+
+.sectionIntro > p,
+.gummiesCopy > p {
+  max-width: 440px;
+  margin: 0;
+  color: #5b3f47;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.moodGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+}
+
+.moodCard {
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  border-radius: 12px;
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.moodCard:hover,
+.collectCard:hover {
+  transform: translateY(-4px);
+}
+
+.smugCard {
+  background: #f4e1ff;
+}
+
+.overjoyedCard {
+  background: #e9f9ca;
+}
+
+.heartbrokenCard {
+  background: #ffe0ef;
+}
+
+.shhhCard {
+  background: #fff1c2;
+}
+
+.grumpyCard {
+  background: #ffe3cd;
+}
+
+.furiousCard {
+  background: #ffd9d6;
+}
+
+.calmCard {
+  background: #d9eeff;
+}
+
+.moodArtwork {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.moodImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.moodCard h3 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.moodCard p {
+  margin: 4px 0 0;
+  color: #5b3f47;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.moodFace {
+  position: relative;
+  width: 67%;
+  aspect-ratio: 0.86;
+  border: 3px solid rgb(19 16 25 / 15%);
+  border-radius: 48% 48% 42% 42%;
+  box-shadow: inset 0 -12px rgb(19 16 25 / 7%), 0 15px 20px rgb(19 16 25 / 13%);
+}
+
+.faceOverjoyed {
+  background: #a4d64e;
+}
+
+.faceShhh {
+  background: #f6cc50;
+}
+
+.faceFurious {
+  background: #eb524a;
+}
+
+.faceEye {
+  position: absolute;
+  top: 35%;
+  left: 29%;
+  width: 8%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--brand-dark);
+}
+
+.faceEye + .faceEye {
+  left: 63%;
+}
+
+.faceMouth {
+  position: absolute;
+  bottom: 23%;
+  left: 41%;
+  width: 20%;
+  height: 8%;
+  border-bottom: 3px solid var(--brand-dark);
+  border-radius: 50%;
+}
+
+.faceFurious .faceMouth {
+  bottom: 25%;
+  height: 3px;
+  border: 0;
+  border-top: 3px solid var(--brand-dark);
+  border-radius: 0;
+}
+
+.faceShhh .faceMouth {
+  left: 45%;
+  width: 10%;
+  height: 15%;
+  border: 2px solid var(--brand-dark);
+  border-radius: 50%;
+}
+
+.collectCard {
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px;
+  border-radius: 12px;
+  color: #fff;
+  background: var(--brand-magenta);
+  text-decoration: none;
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.collectCard h3 {
+  font-size: clamp(34px, 3.2vw, 48px);
+  line-height: 0.99;
+}
+
+.collectCard p {
+  max-width: 220px;
+  margin: 16px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.collectCard > span {
+  align-self: flex-start;
+  padding: 11px 19px;
+  border-radius: 999px;
+  color: var(--brand-dark);
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.merchSection {
+  padding-block: 72px;
+  color: #fff;
+  background: var(--brand-magenta);
+}
+
+.merchSection .container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.merchIntro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.launchBadge {
+  padding: 6px 10px;
+  border-radius: 4px;
+  color: #fff;
+  background: var(--brand-dark);
+}
+
+.merchIntro > p {
+  max-width: 600px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.merchGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 24px;
+}
+
+.merchCard {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px;
+  border-radius: 16px;
+  color: var(--ink);
+  background: #fff;
+}
+
+.merchImage {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.merchImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.teeImage {
+  background: #f0eaf4;
+}
+
+.boxImage {
+  background: #f4e1ff;
+}
+
+.hoodieImage {
+  background: #ffe3e2;
+}
+
+.balmImage {
+  background: #ffe0ef;
+}
+
+.merchDetails {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.categoryBadge {
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--brand-magenta);
+}
+
+.merchCard h3 {
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.merchDetails p {
+  margin: 0;
+  color: #5b3f47;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.merchAction {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding-top: 2px;
+}
+
+.merchPrice {
+  font-family: var(--font-anton), Impact, sans-serif;
+  font-size: 22px;
+}
+
+.orderButton {
+  min-height: 42px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--brand-dark);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.orderButton:hover:not(:disabled) {
+  background: #342d39;
+}
+
+.orderButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.gummiesSection {
+  background: var(--surface-lavender);
+}
+
+.gummiesGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px;
+}
+
+.gummiesCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.gummyLogo {
+  width: auto;
+  height: 88px;
+  object-fit: contain;
+}
+
+.gummiesCopy > p {
+  max-width: 440px;
+}
+
+.gummyTypes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 2px;
+}
+
+.gummyType {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--brand-purple);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a.gummyType:hover {
+  background: #5f0cc4;
+}
+
+.packGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+}
+
+.packCard {
+  padding: 24px;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.packCard h3 {
+  margin-bottom: 12px;
+  color: var(--brand-purple);
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.packCard dl {
+  margin: 0;
+}
+
+.packCard dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 13px;
+  border-top: 1px solid rgb(143 111 119 / 30%);
+}
+
+.packCard dt,
+.packCard dd {
+  margin: 0;
+  font-size: 14px;
+}
+
+.packCard dt {
+  color: #5b3f47;
+}
+
+.packCard dd {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.footer {
+  padding-block: 56px 40px;
+  color: #fff;
+  background: var(--brand-dark);
+}
+
+.footerContent {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.footerMain {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+
+.footerIntro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.footerLogo {
+  width: 150px;
+  height: 76px;
+  object-fit: contain;
+}
+
+.footerIntro h2 {
+  font-size: 48px;
+  line-height: 1.04;
+}
+
+.footerIntro p {
+  max-width: 370px;
+  margin: 0;
+  color: var(--brand-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.contactDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-top: 4px;
+}
+
+.contactDetails > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.contactDetails span {
+  color: var(--brand-magenta-light);
+}
+
+.contactDetails a {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contactDetails a:hover {
+  color: var(--brand-magenta-light);
+}
+
+.footerBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 22px;
+  border-top: 1px solid rgb(255 255 255 / 15%);
+  color: var(--brand-muted);
+  font-size: 12px;
+}
+
+.footerBottom p {
+  margin: 0;
+}
+
+.orderDialog {
+  width: min(100% - 32px, 448px);
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  color: var(--ink);
+  background: #fff;
+}
+
+.orderDialog::backdrop {
+  background: rgb(19 16 25 / 80%);
+}
+
+.dialogContent {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+}
+
+.dialogHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dialogEyebrow {
+  color: var(--brand-magenta);
+}
+
+.dialogHeading h2 {
+  margin-top: 5px;
+  font-size: 26px;
+}
+
+.dialogClose {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink);
+  background: #f0eaf4;
+  cursor: pointer;
+  font-size: 24px;
+}
+
+.dialogContent > p {
+  margin: 0;
+  color: #5b3f47;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.dialogActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dialogActions a {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.dialogCall {
+  background: var(--brand-magenta);
+}
+
+.dialogEmail {
+  background: var(--brand-dark);
+}
+
+.backLink:focus-visible,
+.brandLogo:focus-visible,
+.navLink:focus-visible,
+.navAction:focus-visible,
+.menuToggle:focus-visible,
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible,
+.collectCard:focus-visible,
+.gummyType:focus-visible,
+.orderButton:focus-visible,
+.dialogActions a:focus-visible,
+.dialogClose:focus-visible {
+  outline: 2px solid var(--brand-magenta-light);
+  outline-offset: 3px;
+}
+
+@keyframes ticker-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 1023px) {
+  .moodGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .moodCard,
+  .collectCard {
+    min-height: 320px;
+  }
+
+  .heroTitle {
+    font-size: clamp(52px, 7vw, 72px);
+  }
+}
+
+@media (max-width: 767px) {
+  .container,
+  .headerInner {
+    width: min(100% - 36px, 600px);
+  }
+
+  .headerInner {
+    min-height: 70px;
+  }
+
+  .headerBrand {
+    gap: 12px;
+  }
+
+  .backLink {
+    font-size: 11px;
+  }
+
+  .brandLogo {
+    width: 76px;
+  }
+
+  .desktopNav {
+    display: none;
+  }
+
+  .menuToggle {
+    display: inline-flex;
+    flex: 0 0 auto;
+  }
+
+  .mobileNav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 18px 20px;
+    border-top: 1px solid rgb(255 255 255 / 10%);
+    background: #231e25;
+  }
+
+  .mobileNavLink {
+    padding: 10px 4px;
+  }
+
+  .hero {
+    padding-block: 42px;
+  }
+
+  .heroGrid,
+  .gummiesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .heroCopy {
+    gap: 18px;
+  }
+
+  .heroTitle {
+    font-size: clamp(54px, 12vw, 78px);
+  }
+
+  .heroArtwork {
+    min-height: 310px;
+    margin-top: -6px;
+  }
+
+  .gangSection,
+  .merchSection,
+  .gummiesSection {
+    padding-block: 56px;
+  }
+
+  .sectionIntro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .sectionTitle {
+    font-size: 44px;
+  }
+
+  .moodGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .moodCard,
+  .collectCard {
+    min-height: 265px;
+    padding: 15px;
+  }
+
+  .moodCard h3 {
+    font-size: 19px;
+  }
+
+  .collectCard h3 {
+    font-size: 33px;
+  }
+
+  .merchGrid {
+    gap: 14px;
+  }
+
+  .merchCard {
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .merchCard h3 {
+    font-size: 20px;
+  }
+
+  .merchDetails p {
+    font-size: 13px;
+  }
+
+  .merchAction {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .gummiesGrid {
+    gap: 32px;
+  }
+
+  .packGrid {
+    gap: 12px;
+  }
+
+  .packCard {
+    padding: 16px;
+  }
+
+  .packCard h3 {
+    font-size: 20px;
+  }
+
+  .footerMain {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container,
+  .headerInner {
+    width: min(100% - 28px, 430px);
+  }
+
+  .headerBrand {
+    gap: 8px;
+  }
+
+  .backLink {
+    gap: 4px;
+  }
+
+  .backLink span {
+    max-width: 77px;
+    white-space: normal;
+    line-height: 1.15;
+  }
+
+  .brandLogo {
+    width: 66px;
+  }
+
+  .heroActions {
+    gap: 9px;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    min-height: 44px;
+    padding-inline: 17px;
+    font-size: 12px;
+  }
+
+  .heroArtwork {
+    min-height: 255px;
+  }
+
+  .marqueeGroup {
+    gap: 16px;
+    font-size: 17px;
+  }
+
+  .marqueeGroup > span {
+    gap: 16px;
+  }
+
+  .gangContent,
+  .merchSection .container {
+    gap: 28px;
+  }
+
+  .moodCard,
+  .collectCard {
+    min-height: 238px;
+    padding: 12px;
+  }
+
+  .merchGrid,
+  .packGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .merchAction {
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .gummyLogo {
+    height: 70px;
+  }
+
+  .footerIntro h2 {
+    font-size: 40px;
+  }
+
+  .footerBottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueeTrack {
+    animation: none;
+  }
+
+  .moodCard,
+  .collectCard,
+  .primaryButton,
+  .secondaryButton {
+    transition: none;
+  }
+}

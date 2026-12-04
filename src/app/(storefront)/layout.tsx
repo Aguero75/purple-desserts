@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getSettings } from "@/lib/settings";
 import { CartProvider } from "@/components/storefront/CartProvider";
 import { StorefrontNavbar } from "@/components/storefront/StorefrontNavbar";
+import { StorefrontRouteChrome } from "@/components/storefront/StorefrontRouteChrome";
 
 export default async function StorefrontLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSettings();
@@ -10,7 +11,9 @@ export default async function StorefrontLayout({ children }: { children: React.R
 
   return (
     <CartProvider>
-      <div className="min-h-screen flex flex-col">
+      <StorefrontRouteChrome
+        header={
+          <>
         {/* Top Announcement Bar */}
         <div className="w-full bg-bubblegum-pink text-on-bubblegum-pink py-2 px-4 text-center">
           <p className="font-body text-xs sm:text-body-sm">
@@ -26,10 +29,9 @@ export default async function StorefrontLayout({ children }: { children: React.R
 
         {/* Navigation Bar */}
         <StorefrontNavbar />
-
-        <div className="flex-1 flex flex-col">{children}</div>
-
-        {/* Footer with Curved Convex Top Edge */}
+          </>
+        }
+        footer={
         <footer
           id="contact"
           className="bg-gradient-to-b from-royal-purple to-royal-purple-bright text-light-on-primary"
@@ -207,7 +209,10 @@ export default async function StorefrontLayout({ children }: { children: React.R
             </div>
           </div>
         </footer>
-      </div>
+        }
+      >
+        {children}
+      </StorefrontRouteChrome>
     </CartProvider>
   );
 }

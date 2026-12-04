@@ -6,16 +6,19 @@ import { prisma } from "@/lib/prisma";
 import { updateMerch } from "@/actions/merch";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { ImageUploader } from "@/components/admin/ImageUploader";
+import { ActionError } from "@/components/admin/ActionError";
 
 export const dynamic = "force-dynamic";
 
 export default async function EditMerchPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ error?: string }>;
 }) {
   await requireAdmin();
-  const { id } = await params;
+  const [{ id }, { error }] = await Promise.all([params, searchParams]);
   const [item, brands] = await Promise.all([
     prisma.merch.findUnique({ where: { id } }),
     prisma.brand.findMany({ orderBy: { sortOrder: "asc" } }),
@@ -34,6 +37,8 @@ export default async function EditMerchPage({
       status: formData.get("status") === "PUBLISHED" ? "PUBLISHED" : "DRAFT",
     });
     if (result.ok) redirect("/admin/merch");
+    const message = Object.values(result.errors).flat()[0] ?? "Please check the merch details.";
+    redirect(`/admin/merch/${id}?error=${encodeURIComponent(message)}`);
   }
 
   return (
@@ -54,6 +59,7 @@ export default async function EditMerchPage({
         action={save}
         className="grid gap-gutter-md rounded-xl border border-lavender-eyebrow/30 bg-light-surface-container-lowest p-gutter-lg shadow-sm"
       >
+        <ActionError message={error} />
         <label className="flex flex-col gap-1 font-label text-label-md text-ink-purple">
           Brand
           <select
