@@ -44,7 +44,8 @@ const rangeCards = [
   },
   {
     title: "Three bar flavours",
-    description: "Oat Meal and Creamy Milk, Dark Chocolate and Roasted Nuts, Raw Honey and Mixed Nuts.",
+    description:
+      "Oat Meal and Creamy Milk, Dark Chocolate and Roasted Nuts, Raw Honey and Mixed Nuts.",
     tone: styles.rangePeach,
   },
   {
@@ -119,7 +120,8 @@ const questions = [
   },
   {
     question: "Is VIBES safe for nut allergies?",
-    answer: "No. All VIBES nut clusters and snack bars contain roasted and mixed nuts.",
+    answer:
+      "No. All VIBES nut clusters and snack bars contain roasted and mixed nuts.",
   },
   {
     question: "Can I buy in bulk or stock VIBES in my shop?",
@@ -128,7 +130,8 @@ const questions = [
   },
   {
     question: "How do I order?",
-    answer: "Reach us directly by email or phone below with your chosen pouch or bar and quantity.",
+    answer:
+      "Reach us directly by email or phone below with your chosen pouch or bar and quantity.",
   },
 ];
 
@@ -140,13 +143,22 @@ function findProduct(products: VibesProduct[], terms: string[]) {
 }
 
 function effectivePrice(product: VibesProduct | undefined, fallback: number) {
-  return formatNaira(product ? product.salePrice ?? product.price : fallback);
+  return formatNaira(product ? (product.salePrice ?? product.price) : fallback);
 }
 
 function WaveDivider({ from, to }: { from: string; to: string }) {
   return (
-    <div className={styles.wave} style={{ backgroundColor: from }} aria-hidden="true">
-      <svg viewBox="0 0 1440 56" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <div
+      className={styles.wave}
+      style={{ backgroundColor: from }}
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 1440 56"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+      >
         <path
           d="M0 28C120 56 240 0 360 28C480 56 600 0 720 28C840 56 960 0 1080 28C1200 56 1320 0 1440 28V56H0V28Z"
           fill={to}
@@ -166,8 +178,14 @@ export function VibesBrandPage({
   email: string;
 }) {
   const clusterProduct =
-    findProduct(products, ["undilutedhoney", "milkchocolate", "nutclusters"]) ?? products[0];
-  const barProduct = findProduct(products, ["snackbar", "oatmeal", "darkchocolate", "rawhoney"]);
+    findProduct(products, ["undilutedhoney", "milkchocolate", "nutclusters"]) ??
+    products[0];
+  const barProduct = findProduct(products, [
+    "snackbar",
+    "oatmeal",
+    "darkchocolate",
+    "rawhoney",
+  ]);
   const clusterPrice = effectivePrice(clusterProduct, 500000);
   const barPrice = effectivePrice(barProduct, 150000);
   const phoneLink = phone.replace(/[^\d+]/g, "");
@@ -180,7 +198,9 @@ export function VibesBrandPage({
         <section className={styles.hero}>
           <div className={`${styles.container} ${styles.heroGrid}`}>
             <div className={styles.heroCopy}>
-              <span className={styles.heroBadge}>A snack brand by Purple Desserts</span>
+              <span className={styles.heroBadge}>
+                A snack brand by Purple Desserts
+              </span>
               <h1>
                 Honey.
                 <br />
@@ -189,8 +209,8 @@ export function VibesBrandPage({
                 Crunch.
               </h1>
               <p>
-                VIBES nut clusters and snack bars, made in Lagos. Grab a pouch for the table or a
-                bar for the pocket.
+                VIBES nut clusters and snack bars, made in Lagos. Grab a pouch
+                for the table or a bar for the pocket.
               </p>
               <div className={styles.heroActions}>
                 <Link href="#flavours" className={styles.primaryButton}>
@@ -201,13 +221,13 @@ export function VibesBrandPage({
                 </Link>
               </div>
               <p className={styles.heroPrices}>
-                250g nut clusters {clusterPrice} <span aria-hidden="true">|</span> 50g snack bars{" "}
-                {barPrice}
+                250g nut clusters {clusterPrice}{" "}
+                <span aria-hidden="true">|</span> 50g snack bars {barPrice}
               </p>
             </div>
             <div className={styles.heroImage}>
               <Image
-                src="/brands/vibes/hero-products.png"
+                src="/assets/vibes3.png"
                 alt="VIBES honey and chocolate nut clusters and snack bar pouches"
                 width={1200}
                 height={850}
@@ -219,7 +239,10 @@ export function VibesBrandPage({
 
         <WaveDivider from="#F4A62A" to="#FFF4E2" />
 
-        <section className={styles.pillsSection} aria-label="VIBES ingredients and origin">
+        <section
+          className={styles.pillsSection}
+          aria-label="VIBES ingredients and origin"
+        >
           <div className={`${styles.container} ${styles.pills}`}>
             {flavorPills.map((pill) => (
               <span className={`${styles.pill} ${pill.tone}`} key={pill.label}>
@@ -229,7 +252,11 @@ export function VibesBrandPage({
           </div>
         </section>
 
-        <section id="the-range" className={styles.rangeSection} aria-labelledby="range-heading">
+        <section
+          id="the-range"
+          className={styles.rangeSection}
+          aria-labelledby="range-heading"
+        >
           <div className={`${styles.container} ${styles.rangeContent}`}>
             <div className={styles.sectionHeading}>
               <span className={styles.outlineBadge}>The range</span>
@@ -237,7 +264,10 @@ export function VibesBrandPage({
             </div>
             <div className={styles.rangeGrid}>
               {rangeCards.map((card) => (
-                <article className={`${styles.rangeCard} ${card.tone}`} key={card.title}>
+                <article
+                  className={`${styles.rangeCard} ${card.tone}`}
+                  key={card.title}
+                >
                   <h3>{card.title}</h3>
                   <p>
                     {card.description}
@@ -254,7 +284,8 @@ export function VibesBrandPage({
           clusters={[
             {
               name: "Undiluted Honey",
-              description: "Crunchy nut clusters in undiluted honey. 250g pouch.",
+              description:
+                "Crunchy nut clusters in undiluted honey. 250g pouch.",
               price: clusterPrice,
               image: "/brands/vibes/undiluted-honey.png",
               imageAlt: "VIBES Undiluted Honey 250g nut clusters pouch",
@@ -262,7 +293,8 @@ export function VibesBrandPage({
             },
             {
               name: "Milk Chocolate",
-              description: "Crunchy nut clusters wrapped in milk chocolate. 250g pouch.",
+              description:
+                "Crunchy nut clusters wrapped in milk chocolate. 250g pouch.",
               price: clusterPrice,
               image: "/brands/vibes/milk-chocolate.png",
               imageAlt: "VIBES Milk Chocolate 250g nut clusters pouch",
@@ -275,7 +307,10 @@ export function VibesBrandPage({
           }))}
         />
 
-        <section className={styles.momentsSection} aria-labelledby="moments-heading">
+        <section
+          className={styles.momentsSection}
+          aria-labelledby="moments-heading"
+        >
           <div className={`${styles.container} ${styles.momentsContent}`}>
             <div className={styles.sectionHeading}>
               <span className={styles.outlineBadge}>Snack moments</span>
@@ -283,7 +318,10 @@ export function VibesBrandPage({
             </div>
             <div className={styles.momentsGrid}>
               {moments.map((moment) => (
-                <article className={`${styles.momentCard} ${moment.tone}`} key={moment.title}>
+                <article
+                  className={`${styles.momentCard} ${moment.tone}`}
+                  key={moment.title}
+                >
                   <h3>{moment.title}</h3>
                   <p>{moment.description}</p>
                 </article>
@@ -294,7 +332,11 @@ export function VibesBrandPage({
 
         <WaveDivider from="#FFF4E2" to="#2E160B" />
 
-        <section id="our-story" className={styles.storySection} aria-labelledby="story-heading">
+        <section
+          id="our-story"
+          className={styles.storySection}
+          aria-labelledby="story-heading"
+        >
           <div className={`${styles.container} ${styles.storyGrid}`}>
             <h2 id="story-heading">
               Our
@@ -303,18 +345,24 @@ export function VibesBrandPage({
             </h2>
             <div className={styles.storyCopy}>
               <p>
-                VIBES is a snack brand from Purple Desserts Limited, a Lagos food innovation
-                company building brands across different food categories.
+                VIBES is a snack brand from Purple Desserts Limited, a Lagos
+                food innovation company building brands across different food
+                categories.
               </p>
               <p>
-                We started with nut clusters and snack bars, with honey, chocolate, roasted nuts
-                and oats, because a good snack should travel anywhere and still feel like a treat.
-                We want Nigerian brands sitting on the same shelves as the best in the world, and
+                We started with nut clusters and snack bars, with honey,
+                chocolate, roasted nuts and oats, because a good snack should
+                travel anywhere and still feel like a treat. We want Nigerian
+                brands sitting on the same shelves as the best in the world, and
                 VIBES is one of the first.
               </p>
               <div className={styles.storyLinks}>
                 <span>A product of Purple Desserts Limited</span>
-                <a href="https://purpledesserts.com.ng" target="_blank" rel="noopener noreferrer">
+                <a
+                  href="https://purpledesserts.com.ng"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Visit Purpledesserts.com.ng
                 </a>
               </div>
@@ -324,7 +372,11 @@ export function VibesBrandPage({
 
         <WaveDivider from="#2E160B" to="#FFF4E2" />
 
-        <section id="faq" className={styles.faqSection} aria-labelledby="faq-heading">
+        <section
+          id="faq"
+          className={styles.faqSection}
+          aria-labelledby="faq-heading"
+        >
           <div className={styles.faqContainer}>
             <div className={styles.sectionHeading}>
               <span className={styles.outlineBadge}>FAQ</span>
@@ -332,7 +384,11 @@ export function VibesBrandPage({
             </div>
             <div className={styles.faqList}>
               {questions.map((item) => (
-                <details className={styles.faqItem} key={item.question} open={item.open}>
+                <details
+                  className={styles.faqItem}
+                  key={item.question}
+                  open={item.open}
+                >
                   <summary>
                     <span>{item.question}</span>
                     <span className={styles.faqToggle} aria-hidden="true">
@@ -347,11 +403,18 @@ export function VibesBrandPage({
           </div>
         </section>
 
-        <section id="order" className={styles.orderSection} aria-labelledby="order-heading">
+        <section
+          id="order"
+          className={styles.orderSection}
+          aria-labelledby="order-heading"
+        >
           <div className={styles.orderContainer}>
             <div className={styles.sectionHeading}>
               <h2 id="order-heading">Ready for a crunch?</h2>
-              <p>Tell us which pouch or bar you want and how many. We will take it from there.</p>
+              <p>
+                Tell us which pouch or bar you want and how many. We will take
+                it from there.
+              </p>
             </div>
             <div className={styles.contactCards}>
               <article>
@@ -380,7 +443,9 @@ export function VibesBrandPage({
               <Link href="#faq">FAQ</Link>
               <Link href="#order">Order</Link>
             </nav>
-            <p>A product of Purple Desserts Limited. © 2026 All rights reserved.</p>
+            <p>
+              A product of Purple Desserts Limited. © 2026 All rights reserved.
+            </p>
           </div>
           <div className={styles.footerWordmark} aria-label="VIBES">
             <svg viewBox="0 0 1000 220" role="img" aria-hidden="true">

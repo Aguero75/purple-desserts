@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { limiters, getClientIp } from "@/lib/ratelimit";
 import { calcSubtotal, calcDiscount, calcTotal } from "@/lib/pricing";
 import { initializeTransaction } from "@/lib/paystack";
+import { getMerchCartName, getMerchIdFromCartId } from "@/lib/cart-item";
 
 const checkoutSchema = z.object({
   name: z.string().trim().min(1).max(120),
@@ -41,8 +42,28 @@ const FALLBACK_SLUG_MAP: Record<string, string> = {
   "fallback-4": "nut-clusters",
 };
 
-  const pricedLines: Array<{ productId: string; variantId: string | null; quantity: number; price: number; nameSnapshot: string }> = [];
+  const pricedLines: Array<{ productId: string | null; merchId: string | null; variantId: string | null; quantity: number; price: number; nameSnapshot: string }> = [];
   for (const line of parsed.data.lines) {
+    const merchId = getMerchIdFromCartId(line.productId);
+    if (merchId) {
+      const merch = line.variantId
+        ? null
+        : await prisma.merch.findFirst({
+            where: { id: merchId, status: "PUBLISHED", brand: { published: true } },
+          });
+      if (!merch) return { ok: false as const, error: "A cart item is no longer available." };
+      if (!merch.inStock) return { ok: false as const, error: "A cart item is out of stock." };
+      pricedLines.push({
+        productId: null,
+        merchId: merch.id,
+        variantId: null,
+        quantity: line.quantity,
+        price: merch.price,
+        nameSnapshot: getMerchCartName(merch.name),
+      });
+      continue;
+    }
+
     const fallbackSlug = FALLBACK_SLUG_MAP[line.productId];
     const product = await prisma.product.findFirst({
       where: fallbackSlug
@@ -59,6 +80,7 @@ const FALLBACK_SLUG_MAP: Record<string, string> = {
     const price = variant ? variant.salePrice ?? variant.price : product.salePrice ?? product.price;
     pricedLines.push({
       productId: product.id,
+      merchId: null,
       variantId: line.variantId,
       quantity: line.quantity,
       price,
@@ -107,6 +129,7 @@ const FALLBACK_SLUG_MAP: Record<string, string> = {
           items: {
             create: pricedLines.map((line) => ({
               productId: line.productId,
+              merchId: line.merchId,
               variantId: line.variantId,
               nameSnapshot: line.nameSnapshot,
               priceSnapshot: line.price,

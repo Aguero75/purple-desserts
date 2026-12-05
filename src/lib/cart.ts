@@ -5,6 +5,7 @@ import { headers } from "next/headers";
 import { prisma } from "./prisma";
 import { calcDiscount } from "./pricing";
 import { limiters, getClientIp } from "./ratelimit";
+import { getMerchCartName, getMerchIdFromCartId } from "./cart-item";
 
 const cartLineSchema = z.object({
   productId: z.string().min(1),
@@ -30,6 +31,28 @@ export async function getCartDetails(input: unknown): Promise<{ ok: true; lines:
 
   const lines: CartDetailsLine[] = [];
   for (const line of parsed.data) {
+    const merchId = getMerchIdFromCartId(line.productId);
+    if (merchId) {
+      const merch = line.variantId
+        ? null
+        : await prisma.merch.findFirst({
+            where: { id: merchId, status: "PUBLISHED", brand: { published: true } },
+          });
+      if (!merch) {
+        lines.push({ ...line, status: "removed", name: null, image: null, effectivePrice: null, inStock: false });
+        continue;
+      }
+      lines.push({
+        ...line,
+        status: merch.inStock ? "ok" : "out_of_stock",
+        name: getMerchCartName(merch.name),
+        image: merch.imageUrl,
+        effectivePrice: merch.price,
+        inStock: merch.inStock,
+      });
+      continue;
+    }
+
     const product = await prisma.product.findFirst({
       where: { id: line.productId, status: "PUBLISHED", brand: { published: true } },
       include: { variants: true },
