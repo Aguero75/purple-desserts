@@ -62,6 +62,10 @@ export async function markOrderPaid(
     if (order.promoId) await tx.promo.update({ where: { id: order.promoId }, data: { usedCount: { increment: 1 } } });
 
     const lines = await Promise.all(order.items.map(async (item) => {
+      if (item.merchId) {
+        const merch = await tx.merch.findUnique({ where: { id: item.merchId } });
+        return !merch || !merch.inStock;
+      }
       if (!item.productId) return false;
       const product = await tx.product.findUnique({ where: { id: item.productId }, include: { variants: true } });
       if (!product) return true;

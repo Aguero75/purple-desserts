@@ -262,6 +262,36 @@
   filter: drop-shadow(0 18px 22px rgb(0 0 0 / 25%));
 }
 
+.heroCharacter:hover,
+.moodImage:hover,
+.moodFace:hover {
+  animation: character-shake 420ms ease-in-out;
+  transform-origin: center bottom;
+}
+
+@keyframes character-shake {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+
+  20% {
+    transform: translateX(-2px) rotate(-5deg);
+  }
+
+  40% {
+    transform: translateX(2px) rotate(5deg);
+  }
+
+  60% {
+    transform: translateX(-1px) rotate(-4deg);
+  }
+
+  80% {
+    transform: translateX(1px) rotate(3deg);
+  }
+}
+
 .heroHeartbroken {
   z-index: 1;
   left: 12%;
@@ -920,7 +950,8 @@ a.gummyType:hover {
   gap: 10px;
 }
 
-.dialogActions a {
+.dialogActions a,
+.dialogActions button {
   display: inline-flex;
   min-height: 42px;
   align-items: center;
@@ -931,6 +962,7 @@ a.gummyType:hover {
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .dialogCall {
@@ -939,6 +971,49 @@ a.gummyType:hover {
 
 .dialogEmail {
   background: var(--brand-dark);
+}
+
+.dialogCancel {
+  border: 1px solid rgb(19 16 25 / 20%);
+  color: var(--ink);
+  background: #fff;
+}
+
+.blindBoxProceed {
+  border: 0;
+  color: #fff;
+  background: var(--brand-magenta);
+}
+
+.blindBoxProceed:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.characterGallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.characterThumbnail {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: #5b3f47;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.characterThumbnail img {
+  width: 100%;
+  max-width: 76px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f4e1ff;
+  object-fit: contain;
 }
 
 .backLink:focus-visible,
@@ -952,6 +1027,7 @@ a.gummyType:hover {
 .gummyType:focus-visible,
 .orderButton:focus-visible,
 .dialogActions a:focus-visible,
+.dialogActions button:focus-visible,
 .dialogClose:focus-visible {
   outline: 2px solid var(--brand-magenta-light);
   outline-offset: 3px;
@@ -1218,5 +1294,11 @@ a.gummyType:hover {
   .primaryButton,
   .secondaryButton {
     transition: none;
+  }
+
+  .heroCharacter:hover,
+  .moodImage:hover,
+  .moodFace:hover {
+    animation: none;
   }
 }

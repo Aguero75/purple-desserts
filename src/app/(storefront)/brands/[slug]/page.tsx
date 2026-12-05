@@ -154,7 +154,7 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
             <h2 id="merch-heading" className="text-3xl font-bold">Merchandise</h2>
             <div className="mt-6">
               <Suspense fallback={<MerchSkeleton />}>
-                <MerchShelf brandId={brand.id} brandName={brand.name} />
+                <MerchShelf brandId={brand.id} />
               </Suspense>
             </div>
           </section>

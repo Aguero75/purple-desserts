@@ -14,40 +14,43 @@ const moods = [
   {
     name: "Smug",
     line: "Saw it coming.",
-    image: "/brands/dr-jiggles/smug.png",
+    image: "/assets/purple.png",
     cardClass: styles.smugCard,
   },
   {
     name: "Overjoyed",
     line: "Won the whole day.",
+    image: "/assets/green.png",
     cardClass: styles.overjoyedCard,
   },
   {
     name: "Heartbroken",
     line: "Someone ate the last one.",
-    image: "/brands/dr-jiggles/heartbroken.png",
+    image: "/assets/pink.png",
     cardClass: styles.heartbrokenCard,
   },
   {
     name: "Shhh",
     line: "Keep it between us.",
+    image: "/assets/yellow.png",
     cardClass: styles.shhhCard,
   },
   {
     name: "Grumpy",
     line: "Not today. Maybe tomorrow.",
-    image: "/brands/dr-jiggles/grumpy.png",
+    image: "/assets/orange.png",
     cardClass: styles.grumpyCard,
   },
   {
     name: "Furious",
     line: "Who touched my gummies?",
+    image: "/assets/red.png",
     cardClass: styles.furiousCard,
   },
   {
     name: "Calm",
     line: "Everything is fine.",
-    image: "/brands/dr-jiggles/calm.png",
+    image: "/assets/blue.png",
     cardClass: styles.calmCard,
   },
 ];
@@ -97,7 +100,10 @@ function MoodArtwork({ mood }: { mood: (typeof moods)[number] }) {
   }
 
   return (
-    <div className={`${styles.moodFace} ${styles[`face${mood.name}`]}`} aria-hidden="true">
+    <div
+      className={`${styles.moodFace} ${styles[`face${mood.name}`]}`}
+      aria-hidden="true"
+    >
       <span className={styles.faceEye} />
       <span className={styles.faceEye} />
       <span className={styles.faceMouth} />
@@ -116,7 +122,9 @@ export function DrJigglesBrandPage({
   phone: string;
   email: string;
 }) {
-  const productByName = new Map(products.map((product) => [normalizeName(product.name), product]));
+  const productByName = new Map(
+    products.map((product) => [normalizeName(product.name), product]),
+  );
   const phoneLink = phone.replace(/[^\d+]/g, "");
 
   return (
@@ -136,8 +144,8 @@ export function DrJigglesBrandPage({
                 <span>today?</span>
               </h1>
               <p>
-                A cartoon crew from everyday Lagos, Jelly Blast gummies with attitude, and the
-                official merch. Pick your mood and wear it.
+                A cartoon crew from everyday Lagos, Jelly Blast gummies with
+                attitude, and the official merch. Pick your mood and wear it.
               </p>
               <div className={styles.heroActions}>
                 <Link href="#merch" className={styles.primaryButton}>
@@ -148,30 +156,14 @@ export function DrJigglesBrandPage({
                 </Link>
               </div>
             </div>
-            <div className={styles.heroArtwork} aria-label="Meet the Dr. Jiggles characters">
-              <div className={styles.heroOrbit} />
-              <Image
-                src="/brands/dr-jiggles/heartbroken.png"
-                alt="Heartbroken Dr. Jiggles plush character"
-                width={600}
-                height={600}
-                className={styles.heroHeartbroken}
-              />
-              <Image
-                src="/brands/dr-jiggles/smug.png"
-                alt="Smug Dr. Jiggles plush character"
-                width={600}
-                height={600}
-                className={styles.heroSmug}
-              />
-              <Image
-                src="/brands/dr-jiggles/grumpy.png"
-                alt="Grumpy Dr. Jiggles plush character"
-                width={600}
-                height={600}
-                className={styles.heroGrumpy}
-              />
-            </div>
+
+            <Image
+              src="/assets/emoji.png"
+              alt="Smug Dr. Jiggles plush character"
+              width={600}
+              height={600}
+              className={styles.heroCharacter}
+            />
           </div>
         </section>
 
@@ -209,13 +201,17 @@ export function DrJigglesBrandPage({
                 Meet the gang
               </h2>
               <p>
-                An animated cartoon set in everyday Lagos. Seven moods, one lab coat each.
-                Whatever kind of day it is, somebody in the gang is having it too.
+                An animated cartoon set in everyday Lagos. Seven moods, one lab
+                coat each. Whatever kind of day it is, somebody in the gang is
+                having it too.
               </p>
             </div>
             <div className={styles.moodGrid}>
               {moods.map((mood) => (
-                <article className={`${styles.moodCard} ${mood.cardClass}`} key={mood.name}>
+                <article
+                  className={`${styles.moodCard} ${mood.cardClass}`}
+                  key={mood.name}
+                >
                   <div className={styles.moodArtwork}>
                     <MoodArtwork mood={mood} />
                   </div>
@@ -236,7 +232,10 @@ export function DrJigglesBrandPage({
                     <br />
                     gang
                   </h3>
-                  <p>Every mood is also a plush bag charm. Clip your favourite on your bag.</p>
+                  <p>
+                    Every mood is also a plush bag charm. Clip your favourite on
+                    your bag.
+                  </p>
                 </div>
                 <span>See the merch</span>
               </Link>
@@ -244,67 +243,7 @@ export function DrJigglesBrandPage({
           </div>
         </section>
 
-        <DrJigglesMerchSection items={merchItems} phone={phone} email={email} />
-
-        <section id="gummies" className={styles.gummiesSection} aria-labelledby="gummies-heading">
-          <div className={`${styles.container} ${styles.gummiesGrid}`}>
-            <div className={styles.gummiesCopy}>
-              <Image
-                src="/brands/dr-jiggles/jelly-blast-logo.png"
-                alt="Dr. Jiggles Jelly Blast"
-                width={605}
-                height={270}
-                className={styles.gummyLogo}
-              />
-              <h2 id="gummies-heading" className={styles.sectionTitle}>
-                Jelly Blast
-                <br />
-                gummies
-              </h2>
-              <p>
-                The gang started as gummies. Six shapes, each with its own attitude, in 20g minis
-                and 150g share packs.
-              </p>
-              <div className={styles.gummyTypes}>
-                {gummyTypes.map((name) => {
-                  const product = productByName.get(normalizeName(name));
-                  if (product) {
-                    return (
-                      <Link
-                        key={name}
-                        href={`/products/${product.slug}`}
-                        className={styles.gummyType}
-                      >
-                        {name}
-                      </Link>
-                    );
-                  }
-                  return (
-                    <span key={name} className={styles.gummyType}>
-                      {name}
-                    </span>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className={styles.packGrid}>
-              {packs.map((pack) => (
-                <article className={styles.packCard} key={pack.name}>
-                  <h3>{pack.name}</h3>
-                  <dl>
-                    {pack.prices.map(([label, price]) => (
-                      <div key={label}>
-                        <dt>{label}</dt>
-                        <dd>{price}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        <DrJigglesMerchSection items={merchItems} />
       </main>
 
       <footer id="contact" className={styles.footer}>
@@ -336,7 +275,11 @@ export function DrJigglesBrandPage({
               </div>
               <div>
                 <span>Website</span>
-                <a href="https://purpledesserts.com.ng" target="_blank" rel="noopener noreferrer">
+                <a
+                  href="https://purpledesserts.com.ng"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Purpledesserts.com.ng
                 </a>
               </div>
