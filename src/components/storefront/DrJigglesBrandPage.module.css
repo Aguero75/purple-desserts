@@ -210,6 +210,7 @@
   min-height: 48px;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   padding: 0 26px;
   border-radius: 999px;
   font-size: 13px;

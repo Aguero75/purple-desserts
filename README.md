@@ -65,7 +65,7 @@ prisma/
    ```
 
 3. Copy `.env.example` to `.env.local` and fill in your development values. Keep `.env.local` out of Git.
-4. Configure Supabase Auth with sign-up disabled, create the single admin user, create a public-read `media` Storage bucket, and set `ADMIN_USER_ID` to that user's ID.
+4. Configure Supabase Auth with sign-up disabled, create the single admin user, and set `ADMIN_USER_ID` to that user's ID. The first admin image upload creates the public-read `media` Storage bucket automatically.
 5. Apply development migrations and seed the development database:
 
    ```sh

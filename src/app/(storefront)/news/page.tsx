@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays, Newspaper } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { formatLagosDate } from "@/lib/time";
 
@@ -31,7 +31,8 @@ export default async function NewsPage() {
         </div>
 
         {posts.length === 0 ? (
-          <div className="rounded-xl bg-light-surface p-gutter-lg text-center">
+          <div className="flex flex-col items-center gap-3 rounded-xl bg-light-surface p-gutter-lg text-center">
+            <Newspaper className="h-8 w-8 text-royal-purple/70" aria-hidden="true" />
             <p className="font-body text-body-md text-ink-muted">
               No published news posts yet. Add posts from the Admin Dashboard to display them here.
             </p>
@@ -58,17 +59,23 @@ export default async function NewsPage() {
                   )}
                   <p className="font-label text-label-sm uppercase text-ink-muted">
                     {post.category}
-                    {post.publishedAt ? ` · ${formatLagosDate(post.publishedAt)}` : ""}
                   </p>
+                  {post.publishedAt && (
+                    <p className="inline-flex items-center gap-1.5 font-body text-body-sm text-ink-muted">
+                      <CalendarDays className="h-4 w-4" aria-hidden="true" />
+                      {formatLagosDate(post.publishedAt)}
+                    </p>
+                  )}
                   <h2 className="font-headline text-title-lg text-ink-purple">{post.title}</h2>
                   <p className="font-body text-body-md text-ink-muted">{post.excerpt}</p>
                 </div>
                 <div>
                   <Link
-                    className="font-label text-label-lg text-royal-purple underline underline-offset-4 hover:text-light-secondary"
+                    className="inline-flex items-center gap-2 font-label text-label-lg text-royal-purple underline underline-offset-4 hover:text-light-secondary"
                     href={`/news/${post.slug}`}
                   >
                     Read more
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
               </article>

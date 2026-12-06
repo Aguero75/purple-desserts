@@ -1,17 +1,27 @@
+import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { saveProduct } from "@/actions/products";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { ImageUploader } from "@/components/admin/ImageUploader";
+import { ActionError } from "@/components/admin/ActionError";
 
 export const dynamic = "force-dynamic";
 
-export default async function NewProductPage() {
+export default async function NewProductPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
   await requireAdmin();
-  const brands = await prisma.brand.findMany({ orderBy: { sortOrder: "asc" } });
+  const [{ error }, brands] = await Promise.all([
+    searchParams,
+    prisma.brand.findMany({ orderBy: { sortOrder: "asc" } }),
+  ]);
+
   async function create(formData: FormData) {
     "use server";
-    await saveProduct({
+    const result = await saveProduct({
       brandId: String(formData.get("brandId")),
       name: String(formData.get("name")),
       slug: String(formData.get("slug")),
@@ -25,11 +35,20 @@ export default async function NewProductPage() {
       status: formData.get("status") === "PUBLISHED" ? "PUBLISHED" : "DRAFT",
       variants: [],
     });
+    if (!result.ok) {
+      const message =
+        Object.values(result.errors).flat()[0] ??
+        "Please check the product details.";
+      redirect(`/admin/products/new?error=${encodeURIComponent(message)}`);
+    }
+    redirect("/admin/products?created=1");
   }
+
   return (
     <div className="max-w-3xl">
       <PageHeader title="New product" />
       <form action={create} className="grid gap-4">
+        <ActionError message={error} />
         <select name="brandId" required className="rounded border p-2">
           <option value="">Select brand</option>
           {brands.map((brand) => <option key={brand.id} value={brand.id}>{brand.name}</option>)}

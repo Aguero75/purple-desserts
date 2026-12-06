@@ -1,12 +1,22 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowLeft, ArrowRight, Package, Shirt } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { getCatalogImageUrl, getVisibleBrandBySlug, getVisibleBrands, getVisibleMerchByBrand, getVisibleProducts } from "@/lib/catalog";
+import {
+  getCatalogImageUrl,
+  getVisibleBrandBySlug,
+  getVisibleBrands,
+  getVisibleMerchByBrand,
+  getVisibleProducts,
+} from "@/lib/catalog";
 import { ThemeProvider } from "@/components/storefront/ThemeProvider";
 import { MeetTheGang } from "@/components/storefront/MeetTheGang";
-import { MerchShelf, MerchSkeleton } from "@/components/storefront/MerchSection";
+import {
+  MerchShelf,
+  MerchSkeleton,
+} from "@/components/storefront/MerchSection";
 import { formatNaira } from "@/lib/money";
 import { getSettings } from "@/lib/settings";
 import { DrJigglesBrandPage } from "@/components/storefront/DrJigglesBrandPage";
@@ -18,7 +28,11 @@ export async function generateStaticParams() {
   return (await getVisibleBrands()).map((brand) => ({ slug: brand.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
   const brand = await getVisibleBrandBySlug(slug);
   if (!brand) return {};
@@ -29,7 +43,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         "Meet the Dr. Jiggles crew from everyday Lagos, discover Jelly Blast gummies and shop the official merch.",
       openGraph: {
         title: "Dr. Jiggles and the Gang — What's Your Mood Today?",
-        description: brand.tagline || "Meet the gang, discover Jelly Blast gummies and shop the official merch.",
+        description:
+          brand.tagline ||
+          "Meet the gang, discover Jelly Blast gummies and shop the official merch.",
         images: ["/brands/dr-jiggles/logo.png"],
       },
     };
@@ -41,7 +57,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         "VIBES nut clusters and snack bars, made in Lagos. Grab a pouch for the table or a bar for the pocket.",
       openGraph: {
         title: "VIBES — Honey. Chocolate. Crunch.",
-        description: brand.tagline || "Nut clusters and snack bars, made in Lagos.",
+        description:
+          brand.tagline || "Nut clusters and snack bars, made in Nigeria.",
         images: ["/brands/vibes/hero-products.png"],
       },
     };
@@ -49,11 +66,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${brand.name} | Purple Desserts`,
     description: brand.tagline,
-    openGraph: { title: brand.name, description: brand.tagline, images: [getCatalogImageUrl(brand.heroUrl)] },
+    openGraph: {
+      title: brand.name,
+      description: brand.tagline,
+      images: [getCatalogImageUrl(brand.heroUrl)],
+    },
   };
 }
 
-export default async function BrandPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function BrandPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const brand = await getVisibleBrandBySlug(slug);
   if (!brand) notFound();
@@ -110,40 +135,110 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
   }
 
   const heroImage = getCatalogImageUrl(brand.heroUrl);
-  const [allProducts, brands] = await Promise.all([getVisibleProducts(), getVisibleBrands()]);
-  const products = allProducts.filter((product) => product.brandId === brand.id);
+  const [allProducts, brands] = await Promise.all([
+    getVisibleProducts(),
+    getVisibleBrands(),
+  ]);
+  const products = allProducts.filter(
+    (product) => product.brandId === brand.id,
+  );
   const crossLinks = brands.filter((item) => item.id !== brand.id);
 
   return (
     <ThemeProvider bgColor={brand.bgColor} accentColor={brand.accentColor}>
-      <main style={{ background: "var(--brand-bg)", color: "var(--brand-text)", minHeight: "70vh" }}>
-        <Link href="/" className="block border-b px-4 py-3 text-sm font-bold">← Back to Purple Desserts</Link>
+      <main
+        style={{
+          background: "var(--brand-bg)",
+          color: "var(--brand-text)",
+          minHeight: "70vh",
+        }}
+      >
+        <Link href="/" className="inline-flex items-center gap-2 border-b px-4 py-3 text-sm font-bold">
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          Back to Purple Desserts
+        </Link>
         <section className="relative overflow-hidden">
-          <Image src={heroImage} alt={brand.name} width={1600} height={700} sizes="100vw" priority className="h-[420px] w-full object-cover" />
+          <Image
+            src={heroImage}
+            alt={brand.name}
+            width={1600}
+            height={700}
+            sizes="100vw"
+            priority
+            className="h-[420px] w-full object-cover"
+          />
           <div className="absolute inset-0 bg-black/30" />
           <div className="absolute bottom-8 left-1/2 w-full max-w-6xl -translate-x-1/2 px-4 text-white">
-            <h1 className="font-[family-name:var(--font-baloo)] text-5xl font-extrabold">{brand.name}</h1>
+            <h1 className="font-[family-name:var(--font-baloo)] text-5xl font-extrabold">
+              {brand.name}
+            </h1>
             {brand.tagline && <p className="mt-2 text-xl">{brand.tagline}</p>}
           </div>
         </section>
         <div className="mx-auto max-w-6xl px-4 py-12">
-          {brand.story && <p className="max-w-3xl whitespace-pre-wrap text-lg">{brand.story}</p>}
+          {brand.story && (
+            <p className="max-w-3xl whitespace-pre-wrap text-lg">
+              {brand.story}
+            </p>
+          )}
           <section className="mt-12" aria-labelledby="products-heading">
-            <h2 id="products-heading" className="text-3xl font-bold">Products</h2>
+            <h2 id="products-heading" className="inline-flex items-center gap-2 text-3xl font-bold">
+              <Package className="h-6 w-6" aria-hidden="true" />
+              Products
+            </h2>
             <div className="mt-6 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
               {products.map((product) => {
                 const effectivePrices = product.variants.length
-                  ? product.variants.map((variant) => variant.salePrice ?? variant.price)
+                  ? product.variants.map(
+                      (variant) => variant.salePrice ?? variant.price,
+                    )
                   : [product.salePrice ?? product.price];
                 const price = Math.min(...effectivePrices);
-                const outOfStock = !product.inStock || (product.variants.length > 0 && product.variants.every((variant) => !variant.inStock));
+                const outOfStock =
+                  !product.inStock ||
+                  (product.variants.length > 0 &&
+                    product.variants.every((variant) => !variant.inStock));
                 return (
-                  <article key={product.id} className="overflow-hidden rounded-xl border bg-white text-black">
-                    {product.images[0] && <Image src={product.images[0]} alt={product.name} width={600} height={600} sizes="(max-width: 640px) 100vw, 33vw" className="aspect-square w-full object-cover" />}
+                  <article
+                    key={product.id}
+                    className="overflow-hidden rounded-xl border bg-white text-black"
+                  >
+                    {product.images[0] && (
+                      <Image
+                        src={product.images[0]}
+                        alt={product.name}
+                        width={600}
+                        height={600}
+                        sizes="(max-width: 640px) 100vw, 33vw"
+                        className="aspect-square w-full object-cover"
+                      />
+                    )}
                     <div className="p-4">
                       <h3 className="font-bold">{product.name}</h3>
-                      <p>{product.variants.length ? "From " : ""}{formatNaira(price)}</p>
-                      {outOfStock ? <button disabled className="mt-3 rounded border px-4 py-2 opacity-60">Out of stock</button> : <Link href={`/products/${product.slug}`} className="mt-3 inline-block rounded px-4 py-2" style={{ background: "var(--brand-accent)", color: "var(--brand-on-accent)" }}>View product</Link>}
+                      <p>
+                        {product.variants.length ? "From " : ""}
+                        {formatNaira(price)}
+                      </p>
+                      {outOfStock ? (
+                        <button
+                          disabled
+                          className="mt-3 rounded border px-4 py-2 opacity-60"
+                        >
+                          Out of stock
+                        </button>
+                      ) : (
+                        <Link
+                          href={`/products/${product.slug}`}
+                          className="mt-3 inline-flex items-center gap-2 rounded px-4 py-2"
+                          style={{
+                            background: "var(--brand-accent)",
+                            color: "var(--brand-on-accent)",
+                          }}
+                        >
+                          View product
+                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </Link>
+                      )}
                     </div>
                   </article>
                 );
@@ -151,7 +246,10 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
             </div>
           </section>
           <section className="mt-16" aria-labelledby="merch-heading">
-            <h2 id="merch-heading" className="text-3xl font-bold">Merchandise</h2>
+            <h2 id="merch-heading" className="inline-flex items-center gap-2 text-3xl font-bold">
+              <Shirt className="h-6 w-6" aria-hidden="true" />
+              Merchandise
+            </h2>
             <div className="mt-6">
               <Suspense fallback={<MerchSkeleton />}>
                 <MerchShelf brandId={brand.id} />
@@ -163,7 +261,15 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
             <nav className="mt-16 border-t pt-8" aria-label="Other brands">
               <h2 className="text-2xl font-bold">Explore other brands</h2>
               <div className="mt-4 flex flex-wrap gap-3">
-                {crossLinks.map((item) => <Link key={item.id} href={`/brands/${item.slug}`} className="rounded border px-4 py-2">{item.name}</Link>)}
+                {crossLinks.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={`/brands/${item.slug}`}
+                    className="rounded border px-4 py-2"
+                  >
+                    {item.name}
+                  </Link>
+                ))}
               </div>
             </nav>
           )}

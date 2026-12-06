@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, ExternalLink, Mail, Phone } from "lucide-react";
 import { VibesFlavorTabs } from "@/components/storefront/VibesFlavorTabs";
 import { VibesNavigation } from "@/components/storefront/VibesNavigation";
 import { formatNaira } from "@/lib/money";
@@ -18,10 +19,10 @@ const flavorPills = [
   { label: "Dark chocolate", tone: styles.pillBerry },
   { label: "Roasted nuts", tone: styles.pillOutline },
   { label: "Mixed nuts", tone: styles.pillPeach },
-  { label: "Oat meal", tone: styles.pillEspresso },
+  { label: "Coconut", tone: styles.pillEspresso },
   { label: "Creamy milk", tone: styles.pillHoney },
-  { label: "Raw honey", tone: styles.pillBerry },
-  { label: "Made in Lagos", tone: styles.pillOutline },
+  { label: "Sesame seeds", tone: styles.pillBerry },
+  { label: "Made in Nigeria", tone: styles.pillOutline },
 ];
 
 const rangeCards = [
@@ -54,7 +55,7 @@ const rangeCards = [
     tone: styles.rangeDark,
   },
   {
-    title: "Made in Lagos",
+    title: "Made in Nigeria",
     description: "A product of Purple Desserts Limited.",
     tone: styles.rangeOutline,
   },
@@ -202,27 +203,30 @@ export function VibesBrandPage({
                 A snack brand by Purple Desserts
               </span>
               <h1>
-                Honey.
+                FEEL
                 <br />
-                Chocolate.
+                THE
                 <br />
-                Crunch.
+                VIBES.
               </h1>
+              <p>everywhere you go</p>
               <p>
-                VIBES nut clusters and snack bars, made in Lagos. Grab a pouch
+                VIBES nut clusters and snack bars, made in Nigeri. Grab a pouch
                 for the table or a bar for the pocket.
               </p>
               <div className={styles.heroActions}>
                 <Link href="#flavours" className={styles.primaryButton}>
                   Shop the range
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link href="#order" className={styles.secondaryButton}>
                   Order now
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
               <p className={styles.heroPrices}>
-                250g nut clusters {clusterPrice}{" "}
-                <span aria-hidden="true">|</span> 50g snack bars {barPrice}
+                250g nut clusters
+                <span aria-hidden="true">|</span> 50g snack bars
               </p>
             </div>
             <div className={styles.heroImage}>
@@ -257,7 +261,7 @@ export function VibesBrandPage({
           className={styles.rangeSection}
           aria-labelledby="range-heading"
         >
-          <div className={`${styles.container} ${styles.rangeContent}`}>
+          {/* <div className={`${styles.container} ${styles.rangeContent}`}>
             <div className={styles.sectionHeading}>
               <span className={styles.outlineBadge}>The range</span>
               <h2 id="range-heading">Built for snacking, wherever you are</h2>
@@ -277,7 +281,7 @@ export function VibesBrandPage({
                 </article>
               ))}
             </div>
-          </div>
+          </div> */}
         </section>
 
         <VibesFlavorTabs
@@ -364,6 +368,7 @@ export function VibesBrandPage({
                   rel="noopener noreferrer"
                 >
                   Visit Purpledesserts.com.ng
+                  <ExternalLink className="ml-1 inline h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -418,14 +423,26 @@ export function VibesBrandPage({
             </div>
             <div className={styles.contactCards}>
               <article>
-                <span>Email</span>
+                <span className="inline-flex items-center gap-2">
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  Email
+                </span>
                 <p>{email}</p>
-                <a href={`mailto:${email}`}>Email us</a>
+                <a href={`mailto:${email}`}>
+                  Email us
+                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                </a>
               </article>
               <article>
-                <span>Phone</span>
+                <span className="inline-flex items-center gap-2">
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  Phone
+                </span>
                 <p>{phone}</p>
-                <a href={`tel:${phoneLink}`}>Call us</a>
+                <a href={`tel:${phoneLink}`}>
+                  Call us
+                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                </a>
               </article>
             </div>
           </div>

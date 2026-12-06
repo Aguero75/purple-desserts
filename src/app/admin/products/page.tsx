@@ -7,13 +7,20 @@ import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 
 export const dynamic = "force-dynamic";
 
-export default async function ProductsPage() {
+export default async function ProductsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ created?: string }>;
+}) {
   await requireAdmin();
-  const products = await prisma.product.findMany({
-    include: { brand: true },
-    orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
-    take: 25,
-  });
+  const [{ created }, products] = await Promise.all([
+    searchParams,
+    prisma.product.findMany({
+      include: { brand: true },
+      orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+      take: 25,
+    }),
+  ]);
 
   return (
     <div className="flex flex-col gap-gutter-lg">
@@ -29,6 +36,15 @@ export default async function ProductsPage() {
           </Link>
         }
       />
+
+      {created === "1" && (
+        <p
+          role="status"
+          className="rounded-lg bg-lavender-tint px-3.5 py-2.5 font-body text-body-sm text-royal-purple"
+        >
+          Product created successfully.
+        </p>
+      )}
 
       <div className="overflow-x-auto rounded-xl border border-lavender-eyebrow/30 bg-light-surface-container-lowest shadow-sm">
         <table className="w-full text-left">

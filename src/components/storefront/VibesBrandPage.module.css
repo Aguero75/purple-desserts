@@ -196,6 +196,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   padding-inline: 24px;
   border: 1px solid var(--espresso);
   border-radius: 999px;
