@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { getSettings } from "@/lib/settings";
 import { CartProvider } from "@/components/storefront/CartProvider";
 import { StorefrontNavbar } from "@/components/storefront/StorefrontNavbar";
@@ -71,9 +72,18 @@ export default async function StorefrontLayout({ children }: { children: React.R
                 </Link>
                 <div className="flex flex-col gap-gutter-xs font-body text-body-sm text-lavender-light">
                   <p>{settings?.businessName ?? "Purple Desserts Limited"}</p>
-                  <p>{settings?.address || "[ADDRESS], Lagos, Nigeria"}</p>
-                  <p>{settings?.contactPhone || "[PHONE NUMBER]"}</p>
-                  <p>{settings?.contactEmail || "[EMAIL ADDRESS]"}</p>
+                  <p className="flex items-start gap-2">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{settings?.address || "[ADDRESS], Lagos, Nigeria"}</span>
+                  </p>
+                  <p className="flex items-center gap-2">
+                    <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{settings?.contactPhone || "[PHONE NUMBER]"}</span>
+                  </p>
+                  <p className="flex items-center gap-2">
+                    <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{settings?.contactEmail || "[EMAIL ADDRESS]"}</span>
+                  </p>
                 </div>
                 <div className="flex items-center gap-gutter-sm">
                   <a

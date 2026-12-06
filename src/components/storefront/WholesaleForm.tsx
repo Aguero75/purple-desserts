@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Send } from "lucide-react";
 import { z } from "zod";
 import { toast } from "react-toastify";
 import { LogoLoader } from "@/components/LogoLoader";
@@ -211,12 +212,15 @@ export function WholesaleForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full inline-flex items-center justify-center rounded-full bg-bubblegum-pink text-on-bubblegum-pink px-6 py-3 font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-purple disabled:opacity-60"
+          className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-bubblegum-pink text-on-bubblegum-pink px-6 py-3 font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.01] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-purple disabled:opacity-60"
         >
           {submitting ? (
             <LogoLoader label="Sending request" size="sm" />
           ) : (
-            "Request the price list"
+            <>
+              Request the price list
+              <Send className="h-4 w-4" aria-hidden="true" />
+            </>
           )}
         </button>
 

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { useCart } from "./CartProvider";
@@ -105,9 +106,10 @@ export function CartDrawer() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center justify-center rounded-full border border-lavender-light/50 px-3 sm:px-4 py-2 font-label text-xs sm:text-label-lg text-light-on-primary transition-colors duration-state-change hover:bg-light-on-primary/10 whitespace-nowrap"
+        className="inline-flex items-center justify-center gap-2 rounded-full border border-lavender-light/50 px-3 sm:px-4 py-2 font-label text-xs sm:text-label-lg text-light-on-primary transition-colors duration-state-change hover:bg-light-on-primary/10 whitespace-nowrap"
         aria-label={`Open cart with ${totalCount} items`}
       >
+        <ShoppingBag className="h-4 w-4" aria-hidden="true" />
         Cart ({totalCount})
       </button>
       {open && (
@@ -124,17 +126,20 @@ export function CartDrawer() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close cart"
-                className="rounded-full px-3 py-1 font-label text-label-md text-ink-muted hover:bg-lavender-mist hover:text-ink-purple transition-colors"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-ink-muted hover:bg-lavender-mist hover:text-ink-purple transition-colors"
               >
-                Close
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
             {notice && <p className="mt-4 text-sm text-amber-800">{notice}</p>}
             <div className="mt-6 space-y-4 flex-1">
               {displayDetails.length === 0 ? (
-                <p className="font-body text-body-md text-ink-muted text-center py-8">
-                  Your cart is currently empty.
-                </p>
+                <div className="flex flex-col items-center gap-3 py-10 text-center">
+                  <ShoppingBag className="h-8 w-8 text-ink-muted/60" aria-hidden="true" />
+                  <p className="font-body text-body-md text-ink-muted">
+                    Your cart is currently empty.
+                  </p>
+                </div>
               ) : (
                 displayDetails.map((line) => (
                   <article
@@ -179,7 +184,7 @@ export function CartDrawer() {
                             aria-label="Decrease quantity"
                             className="w-7 h-7 rounded-full border border-light-outline-variant flex items-center justify-center hover:bg-lavender-mist disabled:opacity-40"
                           >
-                            −
+                            <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
                           <span className="min-w-6 text-center font-label text-label-md tabular-nums">
                             {line.quantity}
@@ -195,7 +200,7 @@ export function CartDrawer() {
                             aria-label="Increase quantity"
                             className="w-7 h-7 rounded-full border border-light-outline-variant flex items-center justify-center hover:bg-lavender-mist disabled:opacity-40"
                           >
-                            +
+                            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
                           <button
                             type="button"
@@ -203,8 +208,9 @@ export function CartDrawer() {
                               remove(line.productId, line.variantId);
                               toast.info(`${line.name ?? "Item"} removed from cart`);
                             }}
-                            className="ml-auto text-sm text-ink-muted underline hover:text-light-error"
+                            className="ml-auto inline-flex items-center gap-1 text-sm text-ink-muted underline hover:text-light-error"
                           >
+                            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                             Remove
                           </button>
                         </div>
@@ -224,15 +230,19 @@ export function CartDrawer() {
                   disabled
                   className="mt-4 w-full rounded-full bg-gray-200 px-4 py-3 font-label text-label-lg text-gray-500 cursor-not-allowed"
                 >
-                  Checkout
+                  <span className="inline-flex items-center gap-2">
+                    Checkout
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
                 </button>
               ) : (
                 <Link
                   href="/checkout"
                   onClick={() => setOpen(false)}
-                  className="mt-4 block w-full rounded-full bg-royal-purple px-4 py-3 text-center font-label text-label-lg text-light-on-primary hover:bg-royal-purple-bright transition-colors"
+                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-royal-purple px-4 py-3 text-center font-label text-label-lg text-light-on-primary hover:bg-royal-purple-bright transition-colors"
                 >
                   Checkout
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               )}
             </div>

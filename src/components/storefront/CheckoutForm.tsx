@@ -1,6 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import {
+  CircleAlert,
+  CreditCard,
+  Info,
+  Mail,
+  MapPin,
+  Phone,
+  ShoppingBag,
+  Tag,
+  UserRound,
+} from "lucide-react";
 import { toast } from "react-toastify";
 import { LogoLoader } from "@/components/LogoLoader";
 import { useCart } from "./CartProvider";
@@ -153,15 +164,22 @@ export function CheckoutForm({ deliveryNote }: { deliveryNote: string }) {
         onSubmit={submit}
         className="rounded-xl border border-lavender-eyebrow/30 bg-light-surface-container-lowest p-5 sm:p-gutter-lg shadow-sm flex flex-col gap-gutter-md"
       >
-        <h2 className="font-headline text-title-lg text-ink-purple">Delivery details</h2>
+        <h2 className="inline-flex items-center gap-2 font-headline text-title-lg text-ink-purple">
+          <MapPin className="h-5 w-5 text-royal-purple" aria-hidden="true" />
+          Delivery details
+        </h2>
         {error && (
-          <p className="rounded-lg bg-pink-soft p-3 font-body text-body-sm text-light-error" role="alert">
+          <p className="flex items-start gap-2 rounded-lg bg-pink-soft p-3 font-body text-body-sm text-light-error" role="alert">
+            <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             {error}
           </p>
         )}
 
         <label className="flex flex-col gap-gutter-xs">
-          <span className="font-label text-label-md text-ink-purple">Full name</span>
+          <span className="inline-flex items-center gap-2 font-label text-label-md text-ink-purple">
+            <UserRound className="h-4 w-4 text-royal-purple" aria-hidden="true" />
+            Full name
+          </span>
           <input
             id="checkout-name"
             name="name"
@@ -173,7 +191,10 @@ export function CheckoutForm({ deliveryNote }: { deliveryNote: string }) {
 
         <div className="grid gap-gutter-md sm:grid-cols-2">
           <label className="flex flex-col gap-gutter-xs">
-            <span className="font-label text-label-md text-ink-purple">Email address</span>
+            <span className="inline-flex items-center gap-2 font-label text-label-md text-ink-purple">
+              <Mail className="h-4 w-4 text-royal-purple" aria-hidden="true" />
+              Email address
+            </span>
             <input
               id="checkout-email"
               name="email"
@@ -184,7 +205,10 @@ export function CheckoutForm({ deliveryNote }: { deliveryNote: string }) {
             />
           </label>
           <label className="flex flex-col gap-gutter-xs">
-            <span className="font-label text-label-md text-ink-purple">Phone number</span>
+            <span className="inline-flex items-center gap-2 font-label text-label-md text-ink-purple">
+              <Phone className="h-4 w-4 text-royal-purple" aria-hidden="true" />
+              Phone number
+            </span>
             <input
               id="checkout-phone"
               name="phone"
@@ -197,7 +221,10 @@ export function CheckoutForm({ deliveryNote }: { deliveryNote: string }) {
         </div>
 
         <label className="flex flex-col gap-gutter-xs">
-          <span className="font-label text-label-md text-ink-purple">Delivery address</span>
+          <span className="inline-flex items-center gap-2 font-label text-label-md text-ink-purple">
+            <MapPin className="h-4 w-4 text-royal-purple" aria-hidden="true" />
+            Delivery address
+          </span>
           <textarea
             id="checkout-address"
             name="address"
@@ -209,7 +236,10 @@ export function CheckoutForm({ deliveryNote }: { deliveryNote: string }) {
         </label>
 
         <label className="flex flex-col gap-gutter-xs">
-          <span className="font-label text-label-md text-ink-purple">State</span>
+          <span className="inline-flex items-center gap-2 font-label text-label-md text-ink-purple">
+            <MapPin className="h-4 w-4 text-royal-purple" aria-hidden="true" />
+            State
+          </span>
           <select
             id="checkout-state"
             name="state"
@@ -227,7 +257,8 @@ export function CheckoutForm({ deliveryNote }: { deliveryNote: string }) {
         </label>
 
         {deliveryNote && (
-          <p className="rounded-lg bg-lavender-mist p-3.5 font-body text-body-sm text-ink-muted">
+          <p className="flex items-start gap-2 rounded-lg bg-lavender-mist p-3.5 font-body text-body-sm text-ink-muted">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-royal-purple" aria-hidden="true" />
             {deliveryNote}
           </p>
         )}
@@ -245,13 +276,19 @@ export function CheckoutForm({ deliveryNote }: { deliveryNote: string }) {
               className="text-royal-purple"
             />
           ) : (
-            "Pay with Paystack"
+            <span className="inline-flex items-center justify-center gap-2">
+              <CreditCard className="h-4 w-4" aria-hidden="true" />
+              Pay with Paystack
+            </span>
           )}
         </button>
       </form>
 
       <aside className="h-fit rounded-xl border border-lavender-eyebrow/30 bg-light-surface-container-lowest p-5 sm:p-gutter-lg shadow-sm">
-        <h2 className="font-headline text-title-lg text-ink-purple">Order summary</h2>
+        <h2 className="inline-flex items-center gap-2 font-headline text-title-lg text-ink-purple">
+          <ShoppingBag className="h-5 w-5 text-royal-purple" aria-hidden="true" />
+          Order summary
+        </h2>
         <div className="mt-4 space-y-3 border-b border-lavender-tint pb-4">
           {loadingDetails ? (
             <LogoLoader label="Loading cart items" size="sm" />
@@ -290,8 +327,9 @@ export function CheckoutForm({ deliveryNote }: { deliveryNote: string }) {
           <button
             type="button"
             onClick={applyPromo}
-            className="rounded-full border border-royal-purple/30 bg-lavender-mist px-4 py-2 font-label text-label-md text-royal-purple hover:bg-lavender-tint transition-colors"
+            className="inline-flex items-center gap-2 rounded-full border border-royal-purple/30 bg-lavender-mist px-4 py-2 font-label text-label-md text-royal-purple hover:bg-lavender-tint transition-colors"
           >
+            <Tag className="h-4 w-4" aria-hidden="true" />
             Apply
           </button>
         </div>

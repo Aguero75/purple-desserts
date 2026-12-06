@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, ExternalLink, Mail, Phone, Globe2 } from "lucide-react";
 import { DrJigglesMerchSection } from "@/components/storefront/DrJigglesMerchSection";
 import { DrJigglesNavigation } from "@/components/storefront/DrJigglesNavigation";
 import type { MerchDTO } from "@/lib/catalog";
@@ -150,9 +151,11 @@ export function DrJigglesBrandPage({
               <div className={styles.heroActions}>
                 <Link href="#merch" className={styles.primaryButton}>
                   Shop the merch
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link href="#meet-the-gang" className={styles.secondaryButton}>
                   Meet the gang
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -237,7 +240,10 @@ export function DrJigglesBrandPage({
                     your bag.
                   </p>
                 </div>
-                <span>See the merch</span>
+                <span className="inline-flex items-center gap-2">
+                  See the merch
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </span>
               </Link>
             </div>
           </div>
@@ -266,21 +272,38 @@ export function DrJigglesBrandPage({
             </div>
             <div className={styles.contactDetails}>
               <div>
-                <span>Phone</span>
-                <a href={`tel:${phoneLink}`}>{phone}</a>
+                <span className="inline-flex items-center gap-2">
+                  <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                  Phone
+                </span>
+                <a className="inline-flex items-center gap-2" href={`tel:${phoneLink}`}>
+                  {phone}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
               </div>
               <div>
-                <span>Email</span>
-                <a href={`mailto:${email}`}>{email}</a>
+                <span className="inline-flex items-center gap-2">
+                  <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                  Email
+                </span>
+                <a className="inline-flex items-center gap-2" href={`mailto:${email}`}>
+                  {email}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
               </div>
               <div>
-                <span>Website</span>
+                <span className="inline-flex items-center gap-2">
+                  <Globe2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  Website
+                </span>
                 <a
+                  className="inline-flex items-center gap-2"
                   href="https://purpledesserts.com.ng"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   Purpledesserts.com.ng
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
             </div>

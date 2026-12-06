@@ -3,6 +3,7 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import styles from "./VibesBrandPage.module.css";
 
 type FlavorCard = {
@@ -29,7 +30,10 @@ export function VibesFlavorTabs({
     tabRefs.current[index]?.focus();
   }
 
-  function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+  function handleTabKeyDown(
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) {
     let nextIndex: number | null = null;
     if (event.key === "ArrowRight") nextIndex = (index + 1) % 2;
     if (event.key === "ArrowLeft") nextIndex = (index + 1) % 2;
@@ -42,15 +46,24 @@ export function VibesFlavorTabs({
 
   const panels = [clusters, bars];
   return (
-    <section id="flavours" className={styles.flavoursSection} aria-labelledby="flavours-heading">
+    <section
+      id="flavours"
+      className={styles.flavoursSection}
+      aria-labelledby="flavours-heading"
+    >
       <div className={styles.flavoursContainer}>
         <div className={styles.sectionHeading}>
           <span className={styles.outlineBadge}>Flavours</span>
           <h2 id="flavours-heading">Pick your vibe</h2>
+          <h3 id="range-heading">Built for snacking, wherever you are</h3>
         </div>
 
         <div className={styles.tabs}>
-          <div className={styles.tabList} role="tablist" aria-label="Product formats">
+          <div
+            className={styles.tabList}
+            role="tablist"
+            aria-label="Product formats"
+          >
             {["Nut clusters 250g", "Snack bars 50g"].map((label, index) => (
               <button
                 key={label}
@@ -61,7 +74,9 @@ export function VibesFlavorTabs({
                 type="button"
                 role="tab"
                 aria-selected={activeTab === index}
-                aria-controls={index === 0 ? "vibes-clusters-panel" : "vibes-bars-panel"}
+                aria-controls={
+                  index === 0 ? "vibes-clusters-panel" : "vibes-bars-panel"
+                }
                 tabIndex={activeTab === index ? 0 : -1}
                 className={activeTab === index ? styles.tabActive : styles.tab}
                 onClick={() => setActiveTab(index)}
@@ -85,7 +100,9 @@ export function VibesFlavorTabs({
               {panel.map((item) => (
                 <article className={styles.flavorCard} key={item.name}>
                   {item.image ? (
-                    <div className={`${styles.flavorImage} ${item.tone ? styles[item.tone] : ""}`}>
+                    <div
+                      className={`${styles.flavorImage} ${item.tone ? styles[item.tone] : ""}`}
+                    >
                       <Image
                         src={item.image}
                         alt={item.imageAlt ?? item.name}
@@ -103,7 +120,9 @@ export function VibesFlavorTabs({
                     </div>
                   )}
                   <div className={styles.flavorDetails}>
-                    {!item.image && <span className={styles.barBadge}>50g Bar</span>}
+                    {!item.image && (
+                      <span className={styles.barBadge}>50g Bar</span>
+                    )}
                     <h3>{item.name}</h3>
                     <p>
                       {item.image
@@ -112,6 +131,7 @@ export function VibesFlavorTabs({
                     </p>
                     <Link href="#order" className={styles.orderLink}>
                       Order
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   </div>
                 </article>
