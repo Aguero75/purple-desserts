@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "@phosphor-icons/react/ssr";
 import { notFound } from "next/navigation";
 import { getCatalogImageUrl, getVisibleProductBySlug, getVisibleProducts, isOutOfStock } from "@/lib/catalog";
 import { formatNaira } from "@/lib/money";
 import { AddToCartButton } from "@/components/storefront/AddToCartButton";
+import { Reveal } from "@/components/storefront/StorefrontMotion";
 import { VariantPicker } from "@/components/storefront/VariantPicker";
 
 export const revalidate = 60;
@@ -63,7 +64,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <div className="grid gap-10 md:grid-cols-2">
         <div className="grid gap-3">
           {(product.images.length ? product.images : ["/placeholder-brand.svg"]).map((image, index) => (
-            <Image key={image} src={getCatalogImageUrl(image)} alt={`${product.name}${index ? ` view ${index + 1}` : ""}`} width={900} height={900} sizes="(max-width: 768px) 100vw, 50vw" priority={index === 0} className="aspect-square w-full rounded-xl object-cover" />
+            <Reveal key={image} image className="w-full">
+                <Image src={getCatalogImageUrl(image)} alt={`${product.name}${index ? ` view ${index + 1}` : ""}`} width={900} height={900} sizes="(max-width: 768px) 100vw, 50vw" priority={index === 0} className="aspect-square w-full rounded-xl object-cover" />
+            </Reveal>
           ))}
         </div>
         <div>

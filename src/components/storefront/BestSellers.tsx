@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
+import { Minus, Plus, ShoppingBag, Trash as Trash2 } from "@phosphor-icons/react";
 import { toast } from "react-toastify";
 import { LogoLoader } from "@/components/LogoLoader";
 import { formatNaira } from "@/lib/money";

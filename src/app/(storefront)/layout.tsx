@@ -1,10 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import {
+  ArrowRight,
+  Envelope as Mail,
+  MapPin,
+  Phone,
+} from "@phosphor-icons/react/ssr";
 import { getSettings } from "@/lib/settings";
 import { CartProvider } from "@/components/storefront/CartProvider";
 import { StorefrontNavbar } from "@/components/storefront/StorefrontNavbar";
 import { StorefrontRouteChrome } from "@/components/storefront/StorefrontRouteChrome";
+import { PageEntrance } from "@/components/storefront/StorefrontMotion";
 
 export default async function StorefrontLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSettings();
@@ -24,6 +30,7 @@ export default async function StorefrontLayout({ children }: { children: React.R
               className="underline underline-offset-2 font-semibold hover:opacity-80"
             >
               Become a stockist
+              <ArrowRight className="ml-1 inline-block h-3 w-3" aria-hidden="true" />
             </Link>
           </p>
         </div>
@@ -221,7 +228,7 @@ export default async function StorefrontLayout({ children }: { children: React.R
         </footer>
         }
       >
-        {children}
+        <PageEntrance>{children}</PageEntrance>
       </StorefrontRouteChrome>
     </CartProvider>
   );

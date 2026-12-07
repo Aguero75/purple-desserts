@@ -1,4 +1,8 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import {
+  Envelope as Mail,
+  MapPin,
+  Phone,
+} from "@phosphor-icons/react/ssr";
 import { getSettings } from "@/lib/settings";
 import { WholesaleForm } from "@/components/storefront/WholesaleForm";
 

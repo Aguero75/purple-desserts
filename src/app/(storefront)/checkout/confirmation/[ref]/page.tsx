@@ -1,5 +1,10 @@
 import { notFound } from "next/navigation";
-import { CheckCircle2, Clock3, Package, ReceiptText } from "lucide-react";
+import {
+  CheckCircle as CheckCircle2,
+  Clock as Clock3,
+  Package,
+  Receipt as ReceiptText,
+} from "@phosphor-icons/react/ssr";
 import { prisma } from "@/lib/prisma";
 import { formatNaira } from "@/lib/money";
 import { ConfirmationPoller } from "@/components/storefront/ConfirmationPoller";

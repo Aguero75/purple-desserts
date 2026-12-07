@@ -2,14 +2,23 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Menu, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowLeft,
+  Package,
+  Question,
+  ShoppingCart,
+  Sparkle,
+  List as Menu,
+  X,
+} from "@phosphor-icons/react";
 import styles from "./VibesBrandPage.module.css";
 
 const links = [
-  { href: "#our-story", label: "Our story" },
-  { href: "#the-range", label: "The range" },
-  { href: "#faq", label: "FAQ" },
-  { href: "#order", label: "Order", action: true },
+  { href: "#our-story", label: "Our story", icon: Sparkle },
+  { href: "#the-range", label: "The range", icon: Package },
+  { href: "#faq", label: "FAQ", icon: Question },
+  { href: "#order", label: "Order", icon: ShoppingCart, action: true },
 ];
 
 export function VibesNavigation() {
@@ -42,12 +51,13 @@ export function VibesNavigation() {
         </div>
 
         <nav className={styles.desktopNav} aria-label="VIBES navigation">
-          {links.map((link) => (
+          {links.map(({ icon: Icon, ...link }) => (
             <Link
               key={link.href}
               href={link.href}
               className={link.action ? styles.navAction : styles.navLink}
             >
+              <Icon size={15} aria-hidden="true" />
               {link.label}
             </Link>
           ))}
@@ -65,20 +75,31 @@ export function VibesNavigation() {
         </button>
       </div>
 
-      {menuOpen && (
-        <nav id="vibes-mobile-nav" className={styles.mobileNav} aria-label="Mobile VIBES navigation">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setMenuOpen(false)}
-              className={link.action ? styles.mobileNavAction : styles.mobileNavLink}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-      )}
+      <AnimatePresence initial={false}>
+        {menuOpen && (
+          <motion.nav
+            id="vibes-mobile-nav"
+            className={styles.mobileNav}
+            aria-label="Mobile VIBES navigation"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {links.map(({ icon: Icon, ...link }) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className={link.action ? styles.mobileNavAction : styles.mobileNavLink}
+              >
+                <Icon size={15} aria-hidden="true" />
+                {link.label}
+              </Link>
+            ))}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

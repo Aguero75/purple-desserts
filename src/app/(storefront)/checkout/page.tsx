@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "@phosphor-icons/react/ssr";
 import { getSettings } from "@/lib/settings";
 import { CheckoutForm } from "@/components/storefront/CheckoutForm";
 

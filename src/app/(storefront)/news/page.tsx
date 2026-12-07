@@ -1,6 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CalendarDays, Newspaper } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CalendarDots as CalendarDays,
+  Confetti,
+} from "@phosphor-icons/react/ssr";
+import { Reveal } from "@/components/storefront/StorefrontMotion";
 import { prisma } from "@/lib/prisma";
 import { formatLagosDate } from "@/lib/time";
 
@@ -31,54 +37,62 @@ export default async function NewsPage() {
         </div>
 
         {posts.length === 0 ? (
-          <div className="flex flex-col items-center gap-3 rounded-xl bg-light-surface p-gutter-lg text-center">
-            <Newspaper className="h-8 w-8 text-royal-purple/70" aria-hidden="true" />
-            <p className="font-body text-body-md text-ink-muted">
-              No published news posts yet. Add posts from the Admin Dashboard to display them here.
+          <div className="flex flex-col items-center gap-3 rounded-2xl border border-lavender-eyebrow/30 bg-light-surface p-gutter-xl text-center shadow-sm">
+            <Confetti className="h-10 w-10 text-royal-purple" weight="duotone" aria-hidden="true" />
+            <h2 className="font-headline text-title-lg text-ink-purple">
+              The press is still warming up!
+            </h2>
+            <p className="max-w-xl font-body text-body-md text-ink-muted">
+              Our next scoop is baking. Pop back soon for fresh stories, kitchen
+              secrets, and good things from Lagos.
             </p>
           </div>
         ) : (
           <div className="grid gap-gutter-lg md:grid-cols-2">
-            {posts.map((post) => (
-              <article
-                key={post.id}
-                className="rounded-xl bg-light-surface p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md"
-              >
-                <div className="flex flex-col gap-gutter-sm">
-                  {post.imageUrl && (
-                    <div className="aspect-[16/10] w-full rounded-lg overflow-hidden bg-lavender-soft">
-                      <Image
-                        src={post.imageUrl}
-                        alt={post.title}
-                        width={640}
-                        height={400}
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                  )}
-                  <p className="font-label text-label-sm uppercase text-ink-muted">
-                    {post.category}
-                  </p>
-                  {post.publishedAt && (
-                    <p className="inline-flex items-center gap-1.5 font-body text-body-sm text-ink-muted">
-                      <CalendarDays className="h-4 w-4" aria-hidden="true" />
-                      {formatLagosDate(post.publishedAt)}
+            {posts.map((post, index) => (
+              <Reveal key={post.id} className="h-full" delay={index * 0.06}>
+                <article
+                  className="rounded-xl bg-light-surface p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md"
+                >
+                  <div className="flex flex-col gap-gutter-sm">
+                    {post.imageUrl && (
+                      <Reveal
+                        image
+                        className="aspect-[16/10] w-full rounded-lg overflow-hidden bg-lavender-soft"
+                      >
+                        <Image
+                          src={post.imageUrl}
+                          alt={post.title}
+                          width={640}
+                          height={400}
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          className="h-full w-full object-cover"
+                        />
+                      </Reveal>
+                    )}
+                    <p className="font-label text-label-sm uppercase text-ink-muted">
+                      {post.category}
                     </p>
-                  )}
-                  <h2 className="font-headline text-title-lg text-ink-purple">{post.title}</h2>
-                  <p className="font-body text-body-md text-ink-muted">{post.excerpt}</p>
-                </div>
-                <div>
-                  <Link
-                    className="inline-flex items-center gap-2 font-label text-label-lg text-royal-purple underline underline-offset-4 hover:text-light-secondary"
-                    href={`/news/${post.slug}`}
-                  >
-                    Read more
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
+                    {post.publishedAt && (
+                      <p className="inline-flex items-center gap-1.5 font-body text-body-sm text-ink-muted">
+                        <CalendarDays className="h-4 w-4" aria-hidden="true" />
+                        {formatLagosDate(post.publishedAt)}
+                      </p>
+                    )}
+                    <h2 className="font-headline text-title-lg text-ink-purple">{post.title}</h2>
+                    <p className="font-body text-body-md text-ink-muted">{post.excerpt}</p>
+                  </div>
+                  <div>
+                    <Link
+                      className="inline-flex items-center gap-2 font-label text-label-lg text-royal-purple underline underline-offset-4 hover:text-light-secondary"
+                      href={`/news/${post.slug}`}
+                    >
+                      Read more
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
         )}

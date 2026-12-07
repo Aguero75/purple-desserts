@@ -2,16 +2,16 @@
 
 import { useEffect, useState } from "react";
 import {
-  CircleAlert,
+  WarningCircle as CircleAlert,
   CreditCard,
   Info,
-  Mail,
+  Envelope as Mail,
   MapPin,
   Phone,
   ShoppingBag,
   Tag,
-  UserRound,
-} from "lucide-react";
+  UserCircle as UserRound,
+} from "@phosphor-icons/react";
 import { toast } from "react-toastify";
 import { LogoLoader } from "@/components/LogoLoader";
 import { useCart } from "./CartProvider";

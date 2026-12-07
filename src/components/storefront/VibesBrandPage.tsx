@@ -1,8 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ExternalLink, Mail, Phone } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowSquareOut as ExternalLink,
+  Envelope as Mail,
+  Phone,
+} from "@phosphor-icons/react/ssr";
 import { VibesFlavorTabs } from "@/components/storefront/VibesFlavorTabs";
 import { VibesNavigation } from "@/components/storefront/VibesNavigation";
+import { Reveal } from "@/components/storefront/StorefrontMotion";
 import { formatNaira } from "@/lib/money";
 import styles from "./VibesBrandPage.module.css";
 
@@ -196,257 +202,273 @@ export function VibesBrandPage({
       <VibesNavigation />
 
       <main id="top">
-        <section className={styles.hero}>
-          <div className={`${styles.container} ${styles.heroGrid}`}>
-            <div className={styles.heroCopy}>
-              <span className={styles.heroBadge}>
-                A snack brand by Purple Desserts
-              </span>
-              <h1>
-                FEEL
-                <br />
-                THE
-                <br />
-                VIBES.
-              </h1>
-              <p>everywhere you go</p>
-              <p>
-                VIBES nut clusters and snack bars, made in Nigeri. Grab a pouch
-                for the table or a bar for the pocket.
-              </p>
-              <div className={styles.heroActions}>
-                <Link href="#flavours" className={styles.primaryButton}>
-                  Shop the range
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <Link href="#order" className={styles.secondaryButton}>
-                  Order now
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+        <Reveal className="w-full">
+          <section className={styles.hero}>
+            <div className={`${styles.container} ${styles.heroGrid}`}>
+              <div className={styles.heroCopy}>
+                <span className={styles.heroBadge}>
+                  A snack brand by Purple Desserts
+                </span>
+                <h1>
+                  FEEL
+                  <br />
+                  THE
+                  <br />
+                  VIBES.
+                </h1>
+                <p>everywhere you go</p>
+                <p>
+                  VIBES nut clusters and snack bars, made in Nigeri. Grab a pouch
+                  for the table or a bar for the pocket.
+                </p>
+                <div className={styles.heroActions}>
+                  <Link href="#flavours" className={styles.primaryButton}>
+                    Shop the range
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link href="#order" className={styles.secondaryButton}>
+                    Order now
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+                <p className={styles.heroPrices}>
+                  250g nut clusters
+                  <span aria-hidden="true">|</span> 50g snack bars
+                </p>
               </div>
-              <p className={styles.heroPrices}>
-                250g nut clusters
-                <span aria-hidden="true">|</span> 50g snack bars
-              </p>
+              <Reveal image className={styles.heroImage}>
+                <Image
+                  src="/assets/vibes3.png"
+                  alt="VIBES honey and chocolate nut clusters and snack bar pouches"
+                  width={1200}
+                  height={850}
+                  priority
+                />
+              </Reveal>
             </div>
-            <div className={styles.heroImage}>
-              <Image
-                src="/assets/vibes3.png"
-                alt="VIBES honey and chocolate nut clusters and snack bar pouches"
-                width={1200}
-                height={850}
-                priority
-              />
-            </div>
-          </div>
-        </section>
+          </section>
+        </Reveal>
 
         <WaveDivider from="#F4A62A" to="#FFF4E2" />
 
-        <section
-          className={styles.pillsSection}
-          aria-label="VIBES ingredients and origin"
-        >
-          <div className={`${styles.container} ${styles.pills}`}>
-            {flavorPills.map((pill) => (
-              <span className={`${styles.pill} ${pill.tone}`} key={pill.label}>
-                {pill.label}
-              </span>
-            ))}
-          </div>
-        </section>
-
-        <section
-          id="the-range"
-          className={styles.rangeSection}
-          aria-labelledby="range-heading"
-        >
-          {/* <div className={`${styles.container} ${styles.rangeContent}`}>
-            <div className={styles.sectionHeading}>
-              <span className={styles.outlineBadge}>The range</span>
-              <h2 id="range-heading">Built for snacking, wherever you are</h2>
-            </div>
-            <div className={styles.rangeGrid}>
-              {rangeCards.map((card) => (
-                <article
-                  className={`${styles.rangeCard} ${card.tone}`}
-                  key={card.title}
-                >
-                  <h3>{card.title}</h3>
-                  <p>
-                    {card.description}
-                    {card.priceKey === "clusters" ? ` ${clusterPrice}.` : ""}
-                    {card.priceKey === "bars" ? ` ${barPrice}.` : ""}
-                  </p>
-                </article>
+        <Reveal className="w-full">
+          <section
+            className={styles.pillsSection}
+            aria-label="VIBES ingredients and origin"
+          >
+            <div className={`${styles.container} ${styles.pills}`}>
+              {flavorPills.map((pill) => (
+                <span className={`${styles.pill} ${pill.tone}`} key={pill.label}>
+                  {pill.label}
+                </span>
               ))}
             </div>
-          </div> */}
-        </section>
+          </section>
+        </Reveal>
 
-        <VibesFlavorTabs
-          clusters={[
-            {
-              name: "Undiluted Honey",
-              description:
-                "Crunchy nut clusters in undiluted honey. 250g pouch.",
-              price: clusterPrice,
-              image: "/brands/vibes/undiluted-honey.png",
-              imageAlt: "VIBES Undiluted Honey 250g nut clusters pouch",
-              tone: "honey",
-            },
-            {
-              name: "Milk Chocolate",
-              description:
-                "Crunchy nut clusters wrapped in milk chocolate. 250g pouch.",
-              price: clusterPrice,
-              image: "/brands/vibes/milk-chocolate.png",
-              imageAlt: "VIBES Milk Chocolate 250g nut clusters pouch",
-              tone: "espresso",
-            },
-          ]}
-          bars={barFlavors.map((flavor) => ({
-            ...flavor,
-            price: barPrice,
-          }))}
-        />
+        <Reveal className="w-full">
+          <section
+            id="the-range"
+            className={styles.rangeSection}
+            aria-labelledby="range-heading"
+          >
+            {/* <div className={`${styles.container} ${styles.rangeContent}`}>
+              <div className={styles.sectionHeading}>
+                <span className={styles.outlineBadge}>The range</span>
+                <h2 id="range-heading">Built for snacking, wherever you are</h2>
+              </div>
+              <div className={styles.rangeGrid}>
+                {rangeCards.map((card) => (
+                  <article
+                    className={`${styles.rangeCard} ${card.tone}`}
+                    key={card.title}
+                  >
+                    <h3>{card.title}</h3>
+                    <p>
+                      {card.description}
+                      {card.priceKey === "clusters" ? ` ${clusterPrice}.` : ""}
+                      {card.priceKey === "bars" ? ` ${barPrice}.` : ""}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div> */}
+          </section>
+        </Reveal>
 
-        <section
-          className={styles.momentsSection}
-          aria-labelledby="moments-heading"
-        >
-          <div className={`${styles.container} ${styles.momentsContent}`}>
-            <div className={styles.sectionHeading}>
-              <span className={styles.outlineBadge}>Snack moments</span>
-              <h2 id="moments-heading">Open one anywhere</h2>
+        <Reveal className="w-full">
+          <VibesFlavorTabs
+            clusters={[
+              {
+                name: "Undiluted Honey",
+                description:
+                  "Crunchy nut clusters in undiluted honey. 250g pouch.",
+                price: clusterPrice,
+                image: "/brands/vibes/undiluted-honey.png",
+                imageAlt: "VIBES Undiluted Honey 250g nut clusters pouch",
+                tone: "honey",
+              },
+              {
+                name: "Milk Chocolate",
+                description:
+                  "Crunchy nut clusters wrapped in milk chocolate. 250g pouch.",
+                price: clusterPrice,
+                image: "/brands/vibes/milk-chocolate.png",
+                imageAlt: "VIBES Milk Chocolate 250g nut clusters pouch",
+                tone: "espresso",
+              },
+            ]}
+            bars={barFlavors.map((flavor) => ({
+              ...flavor,
+              price: barPrice,
+            }))}
+          />
+        </Reveal>
+
+        <Reveal className="w-full">
+          <section
+            className={styles.momentsSection}
+            aria-labelledby="moments-heading"
+          >
+            <div className={`${styles.container} ${styles.momentsContent}`}>
+              <div className={styles.sectionHeading}>
+                <span className={styles.outlineBadge}>Snack moments</span>
+                <h2 id="moments-heading">Open one anywhere</h2>
+              </div>
+              <div className={styles.momentsGrid}>
+                {moments.map((moment) => (
+                  <article
+                    className={`${styles.momentCard} ${moment.tone}`}
+                    key={moment.title}
+                  >
+                    <h3>{moment.title}</h3>
+                    <p>{moment.description}</p>
+                  </article>
+                ))}
+              </div>
             </div>
-            <div className={styles.momentsGrid}>
-              {moments.map((moment) => (
-                <article
-                  className={`${styles.momentCard} ${moment.tone}`}
-                  key={moment.title}
-                >
-                  <h3>{moment.title}</h3>
-                  <p>{moment.description}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+          </section>
+        </Reveal>
 
         <WaveDivider from="#FFF4E2" to="#2E160B" />
 
-        <section
-          id="our-story"
-          className={styles.storySection}
-          aria-labelledby="story-heading"
-        >
-          <div className={`${styles.container} ${styles.storyGrid}`}>
-            <h2 id="story-heading">
-              Our
-              <br />
-              Story
-            </h2>
-            <div className={styles.storyCopy}>
-              <p>
-                VIBES is a snack brand from Purple Desserts Limited, a Lagos
-                food innovation company building brands across different food
-                categories.
-              </p>
-              <p>
-                We started with nut clusters and snack bars, with honey,
-                chocolate, roasted nuts and oats, because a good snack should
-                travel anywhere and still feel like a treat. We want Nigerian
-                brands sitting on the same shelves as the best in the world, and
-                VIBES is one of the first.
-              </p>
-              <div className={styles.storyLinks}>
-                <span>A product of Purple Desserts Limited</span>
-                <a
-                  href="https://purpledesserts.com.ng"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Visit Purpledesserts.com.ng
-                  <ExternalLink className="ml-1 inline h-4 w-4" aria-hidden="true" />
-                </a>
+        <Reveal className="w-full">
+          <section
+            id="our-story"
+            className={styles.storySection}
+            aria-labelledby="story-heading"
+          >
+            <div className={`${styles.container} ${styles.storyGrid}`}>
+              <h2 id="story-heading">
+                Our
+                <br />
+                Story
+              </h2>
+              <div className={styles.storyCopy}>
+                <p>
+                  VIBES is a snack brand from Purple Desserts Limited, a Lagos
+                  food innovation company building brands across different food
+                  categories.
+                </p>
+                <p>
+                  We started with nut clusters and snack bars, with honey,
+                  chocolate, roasted nuts and oats, because a good snack should
+                  travel anywhere and still feel like a treat. We want Nigerian
+                  brands sitting on the same shelves as the best in the world, and
+                  VIBES is one of the first.
+                </p>
+                <div className={styles.storyLinks}>
+                  <span>A product of Purple Desserts Limited</span>
+                  <a
+                    href="https://purpledesserts.com.ng"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Visit Purpledesserts.com.ng
+                    <ExternalLink className="ml-1 inline h-4 w-4" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </Reveal>
 
         <WaveDivider from="#2E160B" to="#FFF4E2" />
 
-        <section
-          id="faq"
-          className={styles.faqSection}
-          aria-labelledby="faq-heading"
-        >
-          <div className={styles.faqContainer}>
-            <div className={styles.sectionHeading}>
-              <span className={styles.outlineBadge}>FAQ</span>
-              <h2 id="faq-heading">Got questions?</h2>
+        <Reveal className="w-full">
+          <section
+            id="faq"
+            className={styles.faqSection}
+            aria-labelledby="faq-heading"
+          >
+            <div className={styles.faqContainer}>
+              <div className={styles.sectionHeading}>
+                <span className={styles.outlineBadge}>FAQ</span>
+                <h2 id="faq-heading">Got questions?</h2>
+              </div>
+              <div className={styles.faqList}>
+                {questions.map((item) => (
+                  <details
+                    className={styles.faqItem}
+                    key={item.question}
+                    open={item.open}
+                  >
+                    <summary>
+                      <span>{item.question}</span>
+                      <span className={styles.faqToggle} aria-hidden="true">
+                        <span className={styles.faqPlus}>+</span>
+                        <span className={styles.faqMinus}>−</span>
+                      </span>
+                    </summary>
+                    <p>{item.answer}</p>
+                  </details>
+                ))}
+              </div>
             </div>
-            <div className={styles.faqList}>
-              {questions.map((item) => (
-                <details
-                  className={styles.faqItem}
-                  key={item.question}
-                  open={item.open}
-                >
-                  <summary>
-                    <span>{item.question}</span>
-                    <span className={styles.faqToggle} aria-hidden="true">
-                      <span className={styles.faqPlus}>+</span>
-                      <span className={styles.faqMinus}>−</span>
-                    </span>
-                  </summary>
-                  <p>{item.answer}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
+          </section>
+        </Reveal>
 
-        <section
-          id="order"
-          className={styles.orderSection}
-          aria-labelledby="order-heading"
-        >
-          <div className={styles.orderContainer}>
-            <div className={styles.sectionHeading}>
-              <h2 id="order-heading">Ready for a crunch?</h2>
-              <p>
-                Tell us which pouch or bar you want and how many. We will take
-                it from there.
-              </p>
+        <Reveal className="w-full">
+          <section
+            id="order"
+            className={styles.orderSection}
+            aria-labelledby="order-heading"
+          >
+            <div className={styles.orderContainer}>
+              <div className={styles.sectionHeading}>
+                <h2 id="order-heading">Ready for a crunch?</h2>
+                <p>
+                  Tell us which pouch or bar you want and how many. We will take
+                  it from there.
+                </p>
+              </div>
+              <div className={styles.contactCards}>
+                <article>
+                  <span className="inline-flex items-center gap-2">
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    Email
+                  </span>
+                  <p>{email}</p>
+                  <a href={`mailto:${email}`}>
+                    Email us
+                    <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                  </a>
+                </article>
+                <article>
+                  <span className="inline-flex items-center gap-2">
+                    <Phone className="h-4 w-4" aria-hidden="true" />
+                    Phone
+                  </span>
+                  <p>{phone}</p>
+                  <a href={`tel:${phoneLink}`}>
+                    Call us
+                    <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                  </a>
+                </article>
+              </div>
             </div>
-            <div className={styles.contactCards}>
-              <article>
-                <span className="inline-flex items-center gap-2">
-                  <Mail className="h-4 w-4" aria-hidden="true" />
-                  Email
-                </span>
-                <p>{email}</p>
-                <a href={`mailto:${email}`}>
-                  Email us
-                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-                </a>
-              </article>
-              <article>
-                <span className="inline-flex items-center gap-2">
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                  Phone
-                </span>
-                <p>{phone}</p>
-                <a href={`tel:${phoneLink}`}>
-                  Call us
-                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-                </a>
-              </article>
-            </div>
-          </div>
-        </section>
+          </section>
+        </Reveal>
 
         <WaveDivider from="#F4A62A" to="#2E160B" />
       </main>

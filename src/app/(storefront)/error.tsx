@@ -1,6 +1,9 @@
 "use client";
 
-import { CircleAlert, RotateCcw } from "lucide-react";
+import {
+  ArrowCounterClockwise as RotateCcw,
+  WarningCircle as CircleAlert,
+} from "@phosphor-icons/react";
 
 export default function StorefrontError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (

@@ -3,16 +3,26 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { AnimatePresence, motion, MotionConfig } from "framer-motion";
+import {
+  Bag,
+  Envelope,
+  Info,
+  List as Menu,
+  Newspaper,
+  Sparkle,
+  Storefront,
+  X,
+} from "@phosphor-icons/react";
 import { CartDrawer } from "@/components/storefront/CartDrawer";
 
 const NAV_LINKS = [
-  { href: "/#brands", label: "Our Brands" },
-  { href: "/#best-sellers", label: "Best Sellers" },
-  { href: "/#about", label: "About" },
-  { href: "/#wholesale", label: "Wholesale" },
-  { href: "/#news", label: "News" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/#brands", label: "Our Brands", icon: Sparkle },
+  { href: "/#best-sellers", label: "Best Sellers", icon: Bag },
+  { href: "/#about", label: "About", icon: Info },
+  { href: "/#wholesale", label: "Wholesale", icon: Storefront },
+  { href: "/#news", label: "News", icon: Newspaper },
+  { href: "/#contact", label: "Contact", icon: Envelope },
 ];
 
 export function StorefrontNavbar() {
@@ -54,12 +64,13 @@ export function StorefrontNavbar() {
 
         {/* Desktop Nav Links */}
         <div className="hidden lg:flex items-center gap-gutter-lg">
-          {NAV_LINKS.map((link) => (
+          {NAV_LINKS.map(({ icon: Icon, ...link }) => (
             <Link
               key={link.href}
               href={link.href}
-              className="font-label text-label-lg text-lavender-light hover:text-light-on-primary transition-colors duration-state-change whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 font-label text-label-lg text-lavender-light hover:text-light-on-primary transition-colors duration-state-change whitespace-nowrap"
             >
+              <Icon size={16} aria-hidden="true" />
               {link.label}
             </Link>
           ))}
@@ -70,9 +81,10 @@ export function StorefrontNavbar() {
           <CartDrawer />
           <Link
             href="/#wholesale"
-            className="hidden sm:inline-flex items-center justify-center shrink-0 rounded-full bg-bubblegum-pink text-on-bubblegum-pink px-5 py-2 font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary"
+            className="hidden sm:inline-flex items-center justify-center gap-2 shrink-0 rounded-full bg-bubblegum-pink text-on-bubblegum-pink px-5 py-2 font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary"
           >
             Wholesale
+            <Storefront size={18} aria-hidden="true" />
           </Link>
           <button
             type="button"
@@ -94,34 +106,44 @@ export function StorefrontNavbar() {
       </nav>
 
       {/* Mobile Dropdown Menu */}
-      {menuOpen && (
-        <div
-          id="mobile-nav-menu"
-          className="lg:hidden border-t border-lavender-eyebrow/20 bg-royal-purple px-4 sm:px-page-margin pb-6 pt-3"
-        >
-          <div className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
+      <MotionConfig reducedMotion="user">
+        <AnimatePresence initial={false}>
+          {menuOpen && (
+          <motion.div
+            id="mobile-nav-menu"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:hidden overflow-hidden border-t border-lavender-eyebrow/20 bg-royal-purple px-4 sm:px-page-margin pb-6 pt-3"
+          >
+            <div className="flex flex-col gap-1">
+              {NAV_LINKS.map(({ icon: Icon, ...link }) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-3 rounded-lg px-3 py-2.5 font-label text-label-lg text-lavender-light hover:bg-light-on-primary/10 hover:text-light-on-primary transition-colors duration-state-change"
+                >
+                  <Icon size={18} aria-hidden="true" />
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+            <div className="mt-4 pt-4 border-t border-lavender-eyebrow/20 sm:hidden">
               <Link
-                key={link.href}
-                href={link.href}
+                href="/#wholesale"
                 onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-3 py-2.5 font-label text-label-lg text-lavender-light hover:bg-light-on-primary/10 hover:text-light-on-primary transition-colors duration-state-change"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-bubblegum-pink text-on-bubblegum-pink px-5 py-2.5 font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.01]"
               >
-                {link.label}
+                Wholesale
+                <Storefront size={18} aria-hidden="true" />
               </Link>
-            ))}
-          </div>
-          <div className="mt-4 pt-4 border-t border-lavender-eyebrow/20 sm:hidden">
-            <Link
-              href="/#wholesale"
-              onClick={() => setMenuOpen(false)}
-              className="w-full inline-flex items-center justify-center rounded-full bg-bubblegum-pink text-on-bubblegum-pink px-5 py-2.5 font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.01]"
-            >
-              Wholesale
-            </Link>
-          </div>
-        </div>
-      )}
+            </div>
+          </motion.div>
+          )}
+        </AnimatePresence>
+      </MotionConfig>
     </div>
   );
 }

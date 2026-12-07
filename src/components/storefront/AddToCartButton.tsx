@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, ShoppingBag } from "lucide-react";
+import { Check, ShoppingBag } from "@phosphor-icons/react";
 import { toast } from "react-toastify";
 import { useCart } from "./CartProvider";
 
