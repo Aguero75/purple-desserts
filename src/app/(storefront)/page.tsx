@@ -109,14 +109,16 @@ export default async function HomePage() {
 
           {/* Featured products */}
           <div className="lg:col-span-6 flex items-center justify-center py-4">
-            <div className={`${styles.productPair} flex items-center justify-center gap-3 sm:gap-6`}>
+            <div
+              className={`${styles.productPair} flex items-center justify-center gap-3 sm:gap-6`}
+            >
               {featuredProducts.map((product, index) => (
                 <Image
                   key={product.id}
                   src={product.images[0]}
                   alt={product.name}
-                  width={454}
-                  height={600}
+                  width={750}
+                  height={800}
                   priority={index === 0}
                   className={`${styles.productImage} ${index === 0 ? styles.productLeft : styles.productRight} h-52 w-36 object-contain sm:h-72 sm:w-52`}
                 />
@@ -291,7 +293,10 @@ export default async function HomePage() {
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
               <div className="h-full bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-sm flex flex-col items-center text-center gap-gutter-xs">
-                <MapPin className="h-6 w-6 text-royal-purple" aria-hidden="true" />
+                <MapPin
+                  className="h-6 w-6 text-royal-purple"
+                  aria-hidden="true"
+                />
                 <span className="font-headline text-headline-lg-mobile text-light-tertiary">
                   Lagos
                 </span>
@@ -300,7 +305,10 @@ export default async function HomePage() {
                 </p>
               </div>
               <div className="h-full bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-sm flex flex-col items-center text-center gap-gutter-xs">
-                <Package className="h-6 w-6 text-royal-purple" aria-hidden="true" />
+                <Package
+                  className="h-6 w-6 text-royal-purple"
+                  aria-hidden="true"
+                />
                 <span className="font-headline text-headline-lg-mobile text-light-tertiary">
                   {brands.length} {brands.length === 1 ? "brand" : "brands"}
                 </span>
@@ -309,7 +317,10 @@ export default async function HomePage() {
                 </p>
               </div>
               <div className="h-full bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-sm flex flex-col items-center text-center gap-gutter-xs">
-                <CalendarDays className="h-6 w-6 text-royal-purple" aria-hidden="true" />
+                <CalendarDays
+                  className="h-6 w-6 text-royal-purple"
+                  aria-hidden="true"
+                />
                 <span className="font-headline text-headline-lg-mobile text-light-tertiary tabular-nums">
                   2025
                 </span>
@@ -333,7 +344,10 @@ export default async function HomePage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
               <div className="h-full bg-lavender-tint rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
                 <h4 className="flex items-center gap-2 font-headline text-title-lg text-ink-purple">
-                  <Lightbulb className="h-5 w-5 text-royal-purple" aria-hidden="true" />
+                  <Lightbulb
+                    className="h-5 w-5 text-royal-purple"
+                    aria-hidden="true"
+                  />
                   Create
                 </h4>
                 <p className="font-body text-body-sm text-ink-muted text-pretty">
@@ -343,7 +357,10 @@ export default async function HomePage() {
               </div>
               <div className="h-full bg-lavender-tint rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
                 <h4 className="flex items-center gap-2 font-headline text-title-lg text-ink-purple">
-                  <Tags className="h-5 w-5 text-royal-purple" aria-hidden="true" />
+                  <Tags
+                    className="h-5 w-5 text-royal-purple"
+                    aria-hidden="true"
+                  />
                   Build
                 </h4>
                 <p className="font-body text-body-sm text-ink-muted text-pretty">
@@ -353,7 +370,10 @@ export default async function HomePage() {
               </div>
               <div className="h-full bg-lavender-tint rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
                 <h4 className="flex items-center gap-2 font-headline text-title-lg text-ink-purple">
-                  <TrendingUp className="h-5 w-5 text-royal-purple" aria-hidden="true" />
+                  <TrendingUp
+                    className="h-5 w-5 text-royal-purple"
+                    aria-hidden="true"
+                  />
                   Grow
                 </h4>
                 <p className="font-body text-body-sm text-ink-muted text-pretty">
@@ -425,19 +445,28 @@ export default async function HomePage() {
             </p>
             <ul className="flex flex-col gap-gutter-sm pt-gutter-xs">
               <li className="flex items-center gap-gutter-sm">
-                <Check className="h-4 w-4 shrink-0 text-bubblegum-pink" aria-hidden="true" />
+                <Check
+                  className="h-4 w-4 shrink-0 text-bubblegum-pink"
+                  aria-hidden="true"
+                />
                 <span className="font-body text-body-md text-lavender-light">
                   Tiered wholesale pricing
                 </span>
               </li>
               <li className="flex items-center gap-gutter-sm">
-                <Check className="h-4 w-4 shrink-0 text-bubblegum-pink" aria-hidden="true" />
+                <Check
+                  className="h-4 w-4 shrink-0 text-bubblegum-pink"
+                  aria-hidden="true"
+                />
                 <span className="font-body text-body-md text-lavender-light">
                   Display-ready packs for counters and shelves
                 </span>
               </li>
               <li className="flex items-center gap-gutter-sm">
-                <Check className="h-4 w-4 shrink-0 text-bubblegum-pink" aria-hidden="true" />
+                <Check
+                  className="h-4 w-4 shrink-0 text-bubblegum-pink"
+                  aria-hidden="true"
+                />
                 <span className="font-body text-body-md text-lavender-light">
                   Support for retailers and distributors
                 </span>
@@ -641,7 +670,10 @@ export default async function HomePage() {
                   </span>
                   <h3 className="flex items-start justify-between gap-3 font-title text-title-md text-ink-purple group-hover:text-light-secondary">
                     <span>{post.title}</span>
-                    <ArrowRight className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
+                    <ArrowRight
+                      className="mt-1 h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
                   </h3>
                   <span className="inline-flex items-center gap-1.5 font-body text-body-sm text-ink-muted">
                     <CalendarDays className="h-4 w-4" aria-hidden="true" />

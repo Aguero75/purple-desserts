@@ -5,16 +5,24 @@ import { formatNaira } from "@/lib/money";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { deleteMerch } from "@/actions/merch";
+import { ActionNotice } from "@/components/admin/ActionNotice";
 
 export const dynamic = "force-dynamic";
 
-export default async function MerchPage() {
+export default async function MerchPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ created?: string; updated?: string }>;
+}) {
   await requireAdmin();
-  const items = await prisma.merch.findMany({
-    include: { brand: true },
-    orderBy: [{ createdAt: "asc" }, { id: "asc" }],
-    take: 25,
-  });
+  const [{ created, updated }, items] = await Promise.all([
+    searchParams,
+    prisma.merch.findMany({
+      include: { brand: true },
+      orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+      take: 25,
+    }),
+  ]);
 
   return (
     <div className="flex flex-col gap-gutter-lg">
@@ -28,6 +36,16 @@ export default async function MerchPage() {
           >
             New merch
           </Link>
+        }
+      />
+
+      <ActionNotice
+        message={
+          created === "1"
+            ? "Merch created successfully."
+            : updated === "1"
+              ? "Merch updated successfully."
+              : undefined
         }
       />
 

@@ -4,21 +4,46 @@ import { prisma } from "@/lib/prisma";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { createPromoFromForm, deletePromo, setPromoActive } from "@/actions/promos";
+import { redirect } from "next/navigation";
+import { ActionError } from "@/components/admin/ActionError";
+import { ActionNotice } from "@/components/admin/ActionNotice";
 
 export const dynamic = "force-dynamic";
 
-export default async function PromosPage() {
+export default async function PromosPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ created?: string; updated?: string; toggled?: string; error?: string }>;
+}) {
   await requireAdmin();
-  const promos = await prisma.promo.findMany({ orderBy: { createdAt: "desc" }, take: 100 });
+  const [{ created, updated, toggled, error }, promos] = await Promise.all([
+    searchParams,
+    prisma.promo.findMany({ orderBy: { createdAt: "desc" }, take: 100 }),
+  ]);
 
   async function create(formData: FormData) {
     "use server";
-    await createPromoFromForm(formData);
+    const result = await createPromoFromForm(formData);
+    if (!result.ok) redirect(`/admin/promos?error=${encodeURIComponent(result.error)}`);
+    redirect("/admin/promos?created=1");
   }
 
   return (
     <div className="flex flex-col gap-gutter-lg">
       <PageHeader title="Promos" subtitle="Create, edit, delete, and toggle promotional discount codes." />
+
+      <ActionError message={error} />
+      <ActionNotice
+        message={
+          created === "1"
+            ? "Promo created successfully."
+            : updated === "1"
+              ? "Promo updated successfully."
+              : toggled === "1"
+                ? "Promo status updated."
+                : undefined
+        }
+      />
 
       <form
         action={create}
@@ -102,6 +127,7 @@ export default async function PromosPage() {
                     action={async () => {
                       "use server";
                       await setPromoActive(promo.id, !promo.active);
+                      redirect("/admin/promos?toggled=1");
                     }}
                   >
                     <button

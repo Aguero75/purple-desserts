@@ -1,19 +1,40 @@
+import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { createMerch } from "@/actions/merch";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { MoneyInput } from "@/components/admin/MoneyInput";
 import { ImageUploader } from "@/components/admin/ImageUploader";
+import { ActionError } from "@/components/admin/ActionError";
 
 export const dynamic = "force-dynamic";
 
-export default async function NewMerchPage() {
+export default async function NewMerchPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
   await requireAdmin();
-  const brands = await prisma.brand.findMany({ orderBy: { sortOrder: "asc" } });
+  const [{ error }, brands] = await Promise.all([
+    searchParams,
+    prisma.brand.findMany({ orderBy: { sortOrder: "asc" } }),
+  ]);
+
+  async function create(formData: FormData) {
+    "use server";
+    const result = await createMerch(formData);
+    if (!result.ok) {
+      const message = Object.values(result.errors).flat()[0] ?? "Please check the merch details.";
+      redirect(`/admin/merch/new?error=${encodeURIComponent(message)}`);
+    }
+    redirect("/admin/merch?created=1");
+  }
+
   return (
     <div className="max-w-3xl">
       <PageHeader title="New merch" />
-      <form action={createMerch as never} className="grid gap-4">
+      <form action={create} className="grid gap-4">
+        <ActionError message={error} />
         <select name="brandId" required className="rounded border p-2">
           <option value="">Select brand</option>
           {brands.map((brand) => <option key={brand.id} value={brand.id}>{brand.name}</option>)}

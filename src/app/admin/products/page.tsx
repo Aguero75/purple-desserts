@@ -1,19 +1,21 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { setProductStock, deleteProduct } from "@/actions/products";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
+import { ActionNotice } from "@/components/admin/ActionNotice";
 
 export const dynamic = "force-dynamic";
 
 export default async function ProductsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ created?: string }>;
+  searchParams: Promise<{ created?: string; updated?: string; stock?: string }>;
 }) {
   await requireAdmin();
-  const [{ created }, products] = await Promise.all([
+  const [{ created, updated, stock }, products] = await Promise.all([
     searchParams,
     prisma.product.findMany({
       include: { brand: true },
@@ -37,14 +39,17 @@ export default async function ProductsPage({
         }
       />
 
-      {created === "1" && (
-        <p
-          role="status"
-          className="rounded-lg bg-lavender-tint px-3.5 py-2.5 font-body text-body-sm text-royal-purple"
-        >
-          Product created successfully.
-        </p>
-      )}
+      <ActionNotice
+        message={
+          created === "1"
+            ? "Product created successfully."
+            : updated === "1"
+              ? "Product updated successfully."
+              : stock === "1"
+                ? "Product stock updated."
+                : undefined
+        }
+      />
 
       <div className="overflow-x-auto rounded-xl border border-lavender-eyebrow/30 bg-light-surface-container-lowest shadow-sm">
         <table className="w-full text-left">
@@ -78,6 +83,7 @@ export default async function ProductsPage({
                     action={async () => {
                       "use server";
                       await setProductStock(product.id, !product.inStock);
+                      redirect("/admin/products?stock=1");
                     }}
                   >
                     <button

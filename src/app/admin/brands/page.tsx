@@ -4,16 +4,17 @@ import { prisma } from "@/lib/prisma";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { deleteBrand } from "@/actions/brands";
+import { ActionNotice } from "@/components/admin/ActionNotice";
 
 export const dynamic = "force-dynamic";
 
 export default async function BrandsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ created?: string }>;
+  searchParams: Promise<{ created?: string; updated?: string }>;
 }) {
   await requireAdmin();
-  const [{ created }, brands] = await Promise.all([
+  const [{ created, updated }, brands] = await Promise.all([
     searchParams,
     prisma.brand.findMany({
       orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
@@ -36,14 +37,15 @@ export default async function BrandsPage({
         }
       />
 
-      {created === "1" && (
-        <p
-          role="status"
-          className="rounded-lg bg-lavender-tint px-3.5 py-2.5 font-body text-body-sm text-royal-purple"
-        >
-          Brand created successfully.
-        </p>
-      )}
+      <ActionNotice
+        message={
+          created === "1"
+            ? "Brand created successfully."
+            : updated === "1"
+              ? "Brand updated successfully."
+              : undefined
+        }
+      />
 
       <div className="overflow-x-auto rounded-xl border border-lavender-eyebrow/30 bg-light-surface-container-lowest shadow-sm">
         <table className="w-full text-left">

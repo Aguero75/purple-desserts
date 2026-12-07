@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getCatalogImageUrl, getVisibleProductBySlug, getVisibleProducts, isOutOfStock } from "@/lib/catalog";
 import { formatNaira } from "@/lib/money";
@@ -50,6 +52,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-12">
+      <Link
+        href="/"
+        className="mb-6 inline-flex items-center gap-2 rounded-full border border-royal-purple/25 bg-light-surface px-4 py-2 font-label text-label-md text-royal-purple transition-colors hover:bg-lavender-tint"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        Back to shop
+      </Link>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <div className="grid gap-10 md:grid-cols-2">
         <div className="grid gap-3">
@@ -62,7 +71,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <h1 className="mt-2 text-4xl font-bold">{product.name}</h1>
           <p className="mt-4 whitespace-pre-wrap">{product.description}</p>
           <div className="mt-6 text-2xl font-bold">
-            {product.variants.length && <span className="mr-2 text-base">From</span>}
+            {product.variants.length > 0 && <span className="mr-2 text-base">From</span>}
             {hasSale && <span className="mr-2 text-lg line-through">{formatNaira(original)}</span>}
             <span>{formatNaira(low)}</span>
           </div>

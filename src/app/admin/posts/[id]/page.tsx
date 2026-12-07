@@ -35,7 +35,7 @@ export default async function EditPostPage({
       },
       id,
     );
-    if (result.ok) redirect("/admin/posts");
+    if (result.ok) redirect("/admin/posts?updated=1");
     const message = Object.values(result.errors).flat()[0] ?? "Please check the post details.";
     redirect(`/admin/posts/${id}?error=${encodeURIComponent(message)}`);
   }

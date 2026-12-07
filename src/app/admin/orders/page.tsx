@@ -4,6 +4,9 @@ import { prisma } from "@/lib/prisma";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { formatNaira } from "@/lib/money";
 import { verifyOrderPayment } from "@/actions/orders";
+import { redirect } from "next/navigation";
+import { ActionError } from "@/components/admin/ActionError";
+import { ActionNotice } from "@/components/admin/ActionNotice";
 
 export const dynamic = "force-dynamic";
 const statuses = ["PENDING", "PAID", "PACKED", "SHIPPED", "DELIVERED", "CANCELLED", "REFUNDED"];
@@ -16,6 +19,8 @@ export default async function OrdersPage({
   await requireAdmin();
   const params = await searchParams;
   const awaiting = params.tab === "awaiting";
+  const error = typeof params.error === "string" ? params.error : undefined;
+  const verified = params.verified === "1";
   const search = typeof params.search === "string" ? params.search.trim() : "";
   const status = typeof params.status === "string" && statuses.includes(params.status) ? params.status : "";
   const source = params.source === "WEBSITE" || params.source === "WALK_IN" ? params.source : "";
@@ -58,6 +63,11 @@ export default async function OrdersPage({
   return (
     <div className="flex flex-col gap-gutter-md">
       <PageHeader title="Orders" subtitle="Track website and walk-in orders, receipts, and payments." />
+
+      <ActionError message={error} />
+      <ActionNotice
+        message={verified ? "Payment verified successfully." : undefined}
+      />
 
       <nav className="flex flex-wrap gap-2" aria-label="Order views">
         <Link
@@ -188,7 +198,11 @@ export default async function OrdersPage({
                       <form
                         action={async () => {
                           "use server";
-                          await verifyOrderPayment(order.id);
+                          const result = await verifyOrderPayment(order.id);
+                          if (!result.ok) {
+                            redirect(`/admin/orders?tab=awaiting&error=${encodeURIComponent(result.error)}`);
+                          }
+                          redirect("/admin/orders?verified=1");
                         }}
                       >
                         <button className="rounded-full bg-bubblegum-pink px-3.5 py-1.5 font-label text-label-sm text-on-bubblegum-pink hover:opacity-90">

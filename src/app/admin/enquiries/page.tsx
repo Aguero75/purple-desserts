@@ -4,6 +4,8 @@ import { prisma } from "@/lib/prisma";
 import { deleteEnquiry, setEnquiryStatus } from "@/actions/enquiries";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
+import { ActionNotice } from "@/components/admin/ActionNotice";
+import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +19,7 @@ export default async function EnquiriesPage({
   await requireAdmin();
   const params = await searchParams;
   const page = Math.max(1, Number(params.page) || 1);
+  const statusUpdated = params.statusUpdated === "1";
 
   const [enquiries, totalCount] = await Promise.all([
     prisma.enquiry.findMany({
@@ -34,6 +37,10 @@ export default async function EnquiriesPage({
       <PageHeader
         title="Wholesale enquiries"
         subtitle={`${totalCount} total ${totalCount === 1 ? "enquiry" : "enquiries"} received.`}
+      />
+
+      <ActionNotice
+        message={statusUpdated ? "Enquiry status updated." : undefined}
       />
 
       {enquiries.length === 0 ? (
@@ -66,6 +73,7 @@ export default async function EnquiriesPage({
                         enquiry.id,
                         enquiry.status === "NEW" ? "REPLIED" : "NEW",
                       );
+                      redirect(`/admin/enquiries?page=${page}&statusUpdated=1`);
                     }}
                   >
                     <button
