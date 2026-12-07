@@ -11,6 +11,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import {
+  getCatalogImageUrl,
   getBestSellers,
   getVisibleBrands,
   getVisibleProducts,
@@ -23,83 +24,6 @@ import { WholesaleForm } from "@/components/storefront/WholesaleForm";
 import styles from "./HomePage.module.css";
 
 export const revalidate = 60;
-
-const FALLBACK_BEST_SELLERS = [
-  {
-    id: "fallback-1",
-    slug: "grumpy-bears",
-    name: "Grumpy Bears",
-    brandName: "DR. JIGGLES GUMMIES",
-    brandSlug: "dr-jiggles",
-    image: null,
-    effectivePrice: 350000,
-    outOfStock: false,
-    defaultVariantId: null,
-  },
-  {
-    id: "fallback-2",
-    slug: "sweet-and-sour-love",
-    name: "Sweet and Sour Love",
-    brandName: "DR. JIGGLES GUMMIES",
-    brandSlug: "dr-jiggles",
-    image: null,
-    effectivePrice: 350000,
-    outOfStock: false,
-    defaultVariantId: null,
-  },
-  {
-    id: "fallback-3",
-    slug: "peach-rings",
-    name: "Peach Rings",
-    brandName: "DR. JIGGLES GUMMIES",
-    brandSlug: "dr-jiggles",
-    image: null,
-    effectivePrice: 350000,
-    outOfStock: false,
-    defaultVariantId: null,
-  },
-  {
-    id: "fallback-4",
-    slug: "nut-clusters",
-    name: "Nut Clusters",
-    brandName: "VIBES",
-    brandSlug: "vibes",
-    image: null,
-    effectivePrice: 500000,
-    outOfStock: false,
-    defaultVariantId: null,
-  },
-];
-
-const FALLBACK_POSTS = [
-  {
-    id: "post-fallback-1",
-    slug: "new-launch-dr-jiggles",
-    category: "NEW LAUNCH",
-    title: "Meet Dr. Jiggles Gummies: Wiggly, Chewy & Made in Lagos",
-    date: "Demo Preview",
-    bgClass: "bg-lavender-soft",
-    imageUrl: null as string | null,
-  },
-  {
-    id: "post-fallback-2",
-    slug: "behind-the-scenes-lagos-kitchen",
-    category: "BEHIND THE SCENES",
-    title: "Inside Our Lagos Kitchen: How We Craft VIBES Snack Bars",
-    date: "Demo Preview",
-    bgClass: "bg-pink-soft",
-    imageUrl: null as string | null,
-  },
-  {
-    id: "post-fallback-3",
-    slug: "purple-desserts-in-the-press",
-    category: "IN THE PRESS",
-    title: "Purple Desserts Limited Expands Wholesale Stockists Across Lagos",
-    date: "Demo Preview",
-    bgClass: "bg-sky-soft",
-    imageUrl: null as string | null,
-  },
-];
 
 const POST_BGS = ["bg-lavender-soft", "bg-pink-soft", "bg-sky-soft"];
 
@@ -116,43 +40,40 @@ export default async function HomePage() {
 
   const initialProductSource =
     bestSellers.length > 0 ? bestSellers : visibleProducts.slice(0, 4);
+  const featuredProducts = initialProductSource
+    .filter((product) => product.images[0])
+    .slice(0, 2);
 
-  const bestSellerItems =
-    initialProductSource.length > 0
-      ? initialProductSource.map((product) => ({
-          id: product.id,
-          slug: product.slug,
-          name: product.name,
-          brandName: product.brand.name,
-          brandSlug: product.brand.slug,
-          image: product.images[0] ?? null,
-          effectivePrice: product.variants.length
-            ? Math.min(...product.variants.map((v) => v.salePrice ?? v.price))
-            : (product.salePrice ?? product.price),
-          outOfStock:
-            !product.inStock ||
-            (product.variants.length > 0 &&
-              product.variants.every((v) => !v.inStock)),
-          defaultVariantId:
-            product.variants.length > 0
-              ? (product.variants.find((v) => v.inStock)?.id ??
-                product.variants[0].id)
-              : null,
-        }))
-      : FALLBACK_BEST_SELLERS;
+  const bestSellerItems = initialProductSource.map((product) => ({
+    id: product.id,
+    slug: product.slug,
+    name: product.name,
+    brandName: product.brand.name,
+    brandSlug: product.brand.slug,
+    image: product.images[0] ?? null,
+    effectivePrice: product.variants.length
+      ? Math.min(...product.variants.map((v) => v.salePrice ?? v.price))
+      : (product.salePrice ?? product.price),
+    outOfStock:
+      !product.inStock ||
+      (product.variants.length > 0 &&
+        product.variants.every((v) => !v.inStock)),
+    defaultVariantId:
+      product.variants.length > 0
+        ? (product.variants.find((v) => v.inStock)?.id ??
+          product.variants[0].id)
+        : null,
+  }));
 
-  const newsItems =
-    posts.length > 0
-      ? posts.map((post, idx) => ({
-          id: post.id,
-          slug: post.slug,
-          category: post.category,
-          title: post.title,
-          date: post.publishedAt ? formatLagosDate(post.publishedAt) : "",
-          bgClass: POST_BGS[idx % POST_BGS.length],
-          imageUrl: post.imageUrl,
-        }))
-      : FALLBACK_POSTS;
+  const newsItems = posts.map((post, idx) => ({
+    id: post.id,
+    slug: post.slug,
+    category: post.category,
+    title: post.title,
+    date: post.publishedAt ? formatLagosDate(post.publishedAt) : "",
+    bgClass: POST_BGS[idx % POST_BGS.length],
+    imageUrl: post.imageUrl,
+  }));
 
   return (
     <main className="flex-1">
@@ -167,9 +88,8 @@ export default async function HomePage() {
               Sweet things, made in Lagos.
             </h1>
             <p className="font-body text-body-lg text-lavender-light max-w-lg text-pretty">
-              Purple Desserts Limited is the home of Dr. Jiggles Gummies and
-              VIBES snack bars. Playful treats and good-mood snacks, made by
-              Lagos for Lagos.
+              Discover our published brands and their latest products. Playful
+              treats and good-mood snacks, made in Lagos.
             </p>
             <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-gutter-md pt-gutter-xs">
               <a
@@ -190,22 +110,17 @@ export default async function HomePage() {
           {/* Featured products */}
           <div className="lg:col-span-6 flex items-center justify-center py-4">
             <div className={`${styles.productPair} flex items-center justify-center gap-3 sm:gap-6`}>
-              <Image
-                src="/assets/friedeggsweet.png"
-                alt="Dr. Jiggles Fried Eggs gummies"
-                width={454}
-                height={600}
-                priority
-                className={`${styles.productImage} ${styles.productLeft} h-52 w-36 object-contain sm:h-72 sm:w-52`}
-              />
-              <Image
-                src="/assets/vibes_pouch_purple_honey.png"
-                alt="VIBES purple honey nut clusters"
-                width={790}
-                height={1250}
-                priority
-                className={`${styles.productImage} ${styles.productRight} h-52 w-36 object-contain sm:h-72 sm:w-52`}
-              />
+              {featuredProducts.map((product, index) => (
+                <Image
+                  key={product.id}
+                  src={product.images[0]}
+                  alt={product.name}
+                  width={454}
+                  height={600}
+                  priority={index === 0}
+                  className={`${styles.productImage} ${index === 0 ? styles.productLeft : styles.productRight} h-52 w-36 object-contain sm:h-72 sm:w-52`}
+                />
+              ))}
             </div>
           </div>
         </div>
@@ -257,119 +172,66 @@ export default async function HomePage() {
             showControlsAfter={2}
             slideClassName="w-full md:basis-[calc(50%-0.75rem)]"
           >
-            {brands.length > 0
-              ? brands.map((brand, idx) => {
-                  const isFirst = idx % 2 === 0;
-                  const cardBg = isFirst ? "bg-lavender-tint" : "bg-peach-tint";
-                  const boxBg = isFirst
-                    ? "bg-lavender-box border-royal-purple/40"
-                    : "bg-peach-box border-ink-muted/40";
-                  const image = brand.cardImageUrl || brand.heroUrl;
+            {brands.length > 0 ? (
+              brands.map((brand, idx) => {
+                const isFirst = idx % 2 === 0;
+                const cardBg = isFirst ? "bg-lavender-tint" : "bg-peach-tint";
+                const boxBg = isFirst
+                  ? "bg-lavender-box border-royal-purple/40"
+                  : "bg-peach-box border-ink-muted/40";
+                const image = getCatalogImageUrl(
+                  brand.cardImageUrl || brand.heroUrl,
+                );
 
-                  return (
-                    <article
-                      key={brand.id}
-                      className={`h-full ${cardBg} rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md`}
-                    >
-                      <div className="flex flex-col gap-gutter-md">
-                        {image ? (
-                          <div className="h-52 w-full rounded-lg overflow-hidden">
-                            <Image
-                              src={image}
-                              alt={brand.name}
-                              width={800}
-                              height={450}
-                              sizes="(max-width: 768px) 100vw, 50vw"
-                              className="h-full w-full object-cover"
-                            />
-                          </div>
-                        ) : (
-                          <div
-                            className={`h-52 w-full rounded-lg ${boxBg} border border-dashed flex items-center justify-center p-4 text-center`}
-                          >
-                            <span className="font-body text-body-sm text-ink-purple">
-                              [{brand.name} logo and art]
-                            </span>
-                          </div>
-                        )}
-                        <div className="flex flex-col gap-gutter-xs">
-                          <h3 className="font-headline text-title-lg text-ink-purple">
-                            {brand.name}
-                          </h3>
-                          <p className="font-body text-body-md text-ink-muted text-pretty">
-                            {brand.tagline}
-                          </p>
+                return (
+                  <article
+                    key={brand.id}
+                    className={`h-full ${cardBg} rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md`}
+                  >
+                    <div className="flex flex-col gap-gutter-md">
+                      {image ? (
+                        <div className="h-52 w-full rounded-lg overflow-hidden">
+                          <Image
+                            src={image}
+                            alt={brand.name}
+                            width={800}
+                            height={450}
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                            className="h-full w-full object-cover"
+                          />
                         </div>
-                      </div>
-                      <footer>
-                        <Link
-                          href={`/brands/${brand.slug}`}
-                          className="inline-flex items-center gap-2 font-label text-label-lg text-royal-purple underline underline-offset-4 hover:text-light-secondary"
-                        >
-                          Enter the world of {brand.name}
-                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        </Link>
-                      </footer>
-                    </article>
-                  );
-                })
-              : [
-                  <article
-                    key="fallback-dr-jiggles"
-                    className="h-full bg-lavender-tint rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md"
-                  >
-                    <div className="flex flex-col gap-gutter-md">
-                      <div className="h-52 w-full rounded-lg bg-lavender-box border border-dashed border-royal-purple/40 flex items-center justify-center p-4 text-center">
-                        <span className="font-body text-body-sm text-ink-purple">
-                          [Dr. Jiggles logo and character art]
-                        </span>
-                      </div>
+                      ) : (
+                        <div
+                          aria-hidden="true"
+                          className={`h-52 w-full rounded-lg ${boxBg} border border-dashed`}
+                        />
+                      )}
                       <div className="flex flex-col gap-gutter-xs">
                         <h3 className="font-headline text-title-lg text-ink-purple">
-                          Dr. Jiggles Gummies
+                          {brand.name}
                         </h3>
                         <p className="font-body text-body-md text-ink-muted text-pretty">
-                          Gummies with a cast of characters. Wiggly, chewy and a
-                          little cheeky, set in everyday Lagos life.
+                          {brand.tagline}
                         </p>
                       </div>
                     </div>
                     <footer>
-                      <a href="#best-sellers" className="inline-flex items-center gap-2 font-label text-label-lg text-royal-purple underline underline-offset-4 hover:text-light-secondary">
-                        Enter the world of Dr. Jiggles
+                      <Link
+                        href={`/brands/${brand.slug}`}
+                        className="inline-flex items-center gap-2 font-label text-label-lg text-royal-purple underline underline-offset-4 hover:text-light-secondary"
+                      >
+                        Enter the world of {brand.name}
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </a>
+                      </Link>
                     </footer>
-                  </article>,
-
-                  <article
-                    key="fallback-vibes"
-                    className="h-full bg-peach-tint rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md"
-                  >
-                    <div className="flex flex-col gap-gutter-md">
-                      <div className="h-52 w-full rounded-lg bg-peach-box border border-dashed border-ink-muted/40 flex items-center justify-center p-4 text-center">
-                        <span className="font-body text-body-sm text-ink-purple">
-                          [VIBES logo and bar photo]
-                        </span>
-                      </div>
-                      <div className="flex flex-col gap-gutter-xs">
-                        <h3 className="font-headline text-title-lg text-ink-purple">
-                          VIBES
-                        </h3>
-                        <p className="font-body text-body-md text-ink-muted text-pretty">
-                          Snack bars made for good-mood moments, with honey and
-                          chocolate-coated nut clusters.
-                        </p>
-                      </div>
-                    </div>
-                    <footer>
-                      <a href="#best-sellers" className="inline-flex items-center gap-2 font-label text-label-lg text-royal-purple underline underline-offset-4 hover:text-light-secondary">
-                        Enter the world of VIBES
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </a>
-                    </footer>
-                  </article>,
-                ]}
+                  </article>
+                );
+              })
+            ) : (
+              <p className="text-center font-body text-body-md text-ink-muted">
+                No published brands yet.
+              </p>
+            )}
           </Carousel>
         </div>
       </section>
@@ -393,7 +255,13 @@ export default async function HomePage() {
             </h2>
           </div>
 
-          <BestSellers initialItems={bestSellerItems} />
+          {bestSellerItems.length > 0 ? (
+            <BestSellers initialItems={bestSellerItems} />
+          ) : (
+            <p className="text-center font-body text-body-md text-ink-muted">
+              No published products yet.
+            </p>
+          )}
         </div>
       </section>
 
@@ -434,10 +302,10 @@ export default async function HomePage() {
               <div className="h-full bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-sm flex flex-col items-center text-center gap-gutter-xs">
                 <Package className="h-6 w-6 text-royal-purple" aria-hidden="true" />
                 <span className="font-headline text-headline-lg-mobile text-light-tertiary">
-                  2 brands
+                  {brands.length} {brands.length === 1 ? "brand" : "brands"}
                 </span>
                 <p className="font-body text-body-sm text-ink-muted text-balance">
-                  Dr. Jiggles Gummies and VIBES are on the market today.
+                  Published Purple Desserts brands are on the market today.
                 </p>
               </div>
               <div className="h-full bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-sm flex flex-col items-center text-center gap-gutter-xs">
@@ -522,10 +390,6 @@ export default async function HomePage() {
               Purple Desserts Limited was founded in Lagos to build
               confectionery and snack brands that feel fun, familiar and proudly
               Nigerian.
-            </p>
-            <p className="font-body text-body-md text-ink-muted text-pretty">
-              [ADD YOUR STORY: why you started, what you stand for, and where
-              you are headed.]
             </p>
             <div className="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
               <span className="rounded-full bg-lavender-tint text-royal-purple px-4 py-1.5 font-label text-label-sm">
@@ -768,11 +632,8 @@ export default async function HomePage() {
                 ) : (
                   <div
                     className={`aspect-[16/10] w-full rounded-lg ${post.bgClass} border border-dashed border-lavender-eyebrow flex items-center justify-center p-4`}
-                  >
-                    <span className="font-body text-body-sm text-ink-muted">
-                      [Post image]
-                    </span>
-                  </div>
+                    aria-hidden="true"
+                  />
                 )}
                 <div className="flex flex-col gap-gutter-xs">
                   <span className="font-label text-label-sm uppercase text-ink-muted">

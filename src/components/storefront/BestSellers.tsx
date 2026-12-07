@@ -88,11 +88,8 @@ export function BestSellers({ initialItems }: { initialItems: ProductItem[] }) {
                   ) : (
                     <div
                       className={`aspect-square w-full rounded-md ${placeholderBg} border border-dashed border-lavender-eyebrow flex items-center justify-center p-4`}
-                    >
-                      <span className="font-body text-body-sm text-ink-muted">
-                        [Product photo]
-                      </span>
-                    </div>
+                      aria-hidden="true"
+                    />
                   )}
                 </Link>
 

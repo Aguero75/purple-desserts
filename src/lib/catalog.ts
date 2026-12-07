@@ -44,7 +44,7 @@ export const getVisibleBrands = unstable_cache(
       orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
     }),
   ["visible-brands"],
-  { tags: ["brands"] },
+  { tags: ["brands"], revalidate: 60 },
 );
 
 export const getVisibleBrandBySlug = unstable_cache(
@@ -53,7 +53,7 @@ export const getVisibleBrandBySlug = unstable_cache(
       where: { slug, published: true },
     }),
   ["visible-brand-by-slug"],
-  { tags: ["brands"] },
+  { tags: ["brands"], revalidate: 60 },
 );
 
 export const getVisibleProducts = unstable_cache(
@@ -64,7 +64,7 @@ export const getVisibleProducts = unstable_cache(
       orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
     }),
   ["visible-products"],
-  { tags: ["products", "brands"] },
+  { tags: ["products", "brands"], revalidate: 60 },
 );
 
 export const getVisibleProductBySlug = unstable_cache(
@@ -74,7 +74,7 @@ export const getVisibleProductBySlug = unstable_cache(
       include: { brand: true, variants: true },
     }),
   ["visible-product-by-slug"],
-  { tags: ["products", "brands"] },
+  { tags: ["products", "brands"], revalidate: 60 },
 );
 
 export const getBestSellers = unstable_cache(
@@ -86,7 +86,7 @@ export const getBestSellers = unstable_cache(
       take: 4,
     }),
   ["visible-best-sellers"],
-  { tags: ["products", "brands"] },
+  { tags: ["products", "brands"], revalidate: 60 },
 );
 
 export function getVisibleMerchByBrand(brandId: string) {
@@ -113,6 +113,6 @@ export function getVisibleMerchByBrand(brandId: string) {
       }));
     },
     ["visible-merch-by-brand", brandId],
-    { tags: ["merch"] },
+    { tags: ["merch"], revalidate: 60 },
   )();
 }
