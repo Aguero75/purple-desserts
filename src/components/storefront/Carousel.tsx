@@ -21,7 +21,9 @@ export function Carousel({
   const trackRef = useRef<HTMLDivElement>(null);
   const [canScrollBack, setCanScrollBack] = useState(false);
   const [canScrollForward, setCanScrollForward] = useState(false);
-  const hasControls = slides.length > showControlsAfter;
+  const hasControls = slides.length > 1;
+  const desktopControlsHidden =
+    slides.length <= showControlsAfter ? "lg:hidden" : "";
 
   const updateControls = useCallback(() => {
     const track = trackRef.current;
@@ -65,7 +67,7 @@ export function Carousel({
         <div
           role="group"
           aria-label={`${label} carousel controls`}
-          className="flex justify-end gap-gutter-sm"
+          className={`flex justify-end gap-gutter-sm ${desktopControlsHidden}`}
         >
           <button
             type="button"
