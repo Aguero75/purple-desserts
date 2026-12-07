@@ -54,7 +54,7 @@ export default async function EditProductPage({
       },
       id,
     );
-    if (result.ok) redirect("/admin/products");
+    if (result.ok) redirect("/admin/products?updated=1");
     const message = Object.values(result.errors).flat()[0] ?? "Please check the product details.";
     redirect(`/admin/products/${id}?error=${encodeURIComponent(message)}`);
   }

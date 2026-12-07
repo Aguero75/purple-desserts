@@ -22,6 +22,7 @@
   "dependencies": {
     "@base-ui/react": "1.9.0",
     "@hookform/resolvers": "7.0.10",
+    "@phosphor-icons/react": "^2.1.10",
     "@prisma/client": "6.19.3",
     "@react-pdf/renderer": "4.9.2",
     "@supabase/ssr": "0.12.7",
@@ -32,6 +33,7 @@
     "clsx": "2.1.1",
     "cn": "0.5.2",
     "date-fns-tz": "3.2.0",
+    "framer-motion": "^15.0.1",
     "lucide-react": "1.86.0",
     "next": "15.5.29",
     "prisma": "6.19.3",

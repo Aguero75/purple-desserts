@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, X } from "lucide-react";
 import { LogoLoader } from "@/components/LogoLoader";
+import { toast } from "react-toastify";
 
 export function ConfirmDialog({
   action,
@@ -42,6 +43,7 @@ export function ConfirmDialog({
         return;
       }
       setOpen(false);
+      toast.success("Deleted successfully.");
       router.refresh();
     } catch {
       setError("Something went wrong. Please try again.");

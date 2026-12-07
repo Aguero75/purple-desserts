@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import {
   ExternalLink,
   LayoutDashboard,
@@ -52,6 +54,14 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen bg-lavender-mist text-ink-purple md:grid md:h-screen md:grid-cols-[256px_1fr] md:overflow-hidden">
+      <ToastContainer
+        position="bottom-right"
+        autoClose={3000}
+        newestOnTop
+        closeOnClick
+        pauseOnHover
+        theme="light"
+      />
       {/* Mobile Top Bar */}
       <header className="md:hidden bg-royal-purple text-light-on-primary px-4 py-3.5 flex items-center justify-between gap-3 sticky top-0 z-40 shadow-sm">
         <Link href="/admin/dashboard" className="flex items-center gap-2.5">

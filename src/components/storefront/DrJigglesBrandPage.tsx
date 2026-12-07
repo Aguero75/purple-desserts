@@ -1,8 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ExternalLink, Mail, Phone, Globe2 } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowSquareOut as ExternalLink,
+  Envelope as Mail,
+  Globe as Globe2,
+  Phone,
+} from "@phosphor-icons/react/ssr";
 import { DrJigglesMerchSection } from "@/components/storefront/DrJigglesMerchSection";
 import { DrJigglesNavigation } from "@/components/storefront/DrJigglesNavigation";
+import { Reveal } from "@/components/storefront/StorefrontMotion";
 import type { MerchDTO } from "@/lib/catalog";
 import styles from "./DrJigglesBrandPage.module.css";
 
@@ -133,42 +140,49 @@ export function DrJigglesBrandPage({
       <DrJigglesNavigation />
 
       <main id="top">
-        <section className={styles.hero} aria-labelledby="hero-heading">
-          <div className={`${styles.container} ${styles.heroGrid}`}>
-            <div className={styles.heroCopy}>
-              <span className={styles.eyebrow}>Dr. Jiggles and the Gang</span>
-              <h1 id="hero-heading" className={styles.heroTitle}>
-                What&apos;s
-                <br />
-                your mood
-                <br />
-                <span>today?</span>
-              </h1>
-              <p>
-                A cartoon crew from everyday Lagos, Jelly Blast gummies with
-                attitude, and the official merch. Pick your mood and wear it.
-              </p>
-              <div className={styles.heroActions}>
-                <Link href="#merch" className={styles.primaryButton}>
-                  Shop the merch
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <Link href="#meet-the-gang" className={styles.secondaryButton}>
-                  Meet the gang
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+        <Reveal className="w-full">
+          <section
+            className={styles.hero}
+            aria-labelledby="hero-heading"
+          >
+            <div className={`${styles.container} ${styles.heroGrid}`}>
+              <div className={styles.heroCopy}>
+                <span className={styles.eyebrow}>Dr. Jiggles and the Gang</span>
+                <h1 id="hero-heading" className={styles.heroTitle}>
+                  What&apos;s
+                  <br />
+                  your mood
+                  <br />
+                  <span>today?</span>
+                </h1>
+                <p>
+                  A cartoon crew from everyday Lagos, Jelly Blast gummies with
+                  attitude, and the official merch. Pick your mood and wear it.
+                </p>
+                <div className={styles.heroActions}>
+                  <Link href="#merch" className={styles.primaryButton}>
+                    Shop the merch
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link href="#meet-the-gang" className={styles.secondaryButton}>
+                    Meet the gang
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
-            </div>
 
-            <Image
-              src="/assets/emoji.png"
-              alt="Smug Dr. Jiggles plush character"
-              width={600}
-              height={600}
-              className={styles.heroCharacter}
-            />
-          </div>
-        </section>
+              <Reveal image className="w-full">
+                <Image
+                  src="/assets/emoji.png"
+                  alt="Smug Dr. Jiggles plush character"
+                  width={600}
+                  height={600}
+                  className={styles.heroCharacter}
+                />
+              </Reveal>
+            </div>
+          </section>
+        </Reveal>
 
         <div className={styles.marquee} aria-label="Dr. Jiggles highlights">
           <div className={styles.marqueeTrack}>
@@ -193,63 +207,67 @@ export function DrJigglesBrandPage({
           </div>
         </div>
 
-        <section
-          id="meet-the-gang"
-          className={styles.gangSection}
-          aria-labelledby="gang-heading"
-        >
-          <div className={`${styles.container} ${styles.gangContent}`}>
-            <div className={styles.sectionIntro}>
-              <h2 id="gang-heading" className={styles.sectionTitle}>
-                Meet the gang
-              </h2>
-              <p>
-                An animated cartoon set in everyday Lagos. Seven moods, one lab
-                coat each. Whatever kind of day it is, somebody in the gang is
-                having it too.
-              </p>
-            </div>
-            <div className={styles.moodGrid}>
-              {moods.map((mood) => (
-                <article
-                  className={`${styles.moodCard} ${mood.cardClass}`}
-                  key={mood.name}
-                >
-                  <div className={styles.moodArtwork}>
-                    <MoodArtwork mood={mood} />
-                  </div>
+        <Reveal className="w-full">
+          <section
+            id="meet-the-gang"
+            className={styles.gangSection}
+            aria-labelledby="gang-heading"
+          >
+            <div className={`${styles.container} ${styles.gangContent}`}>
+              <div className={styles.sectionIntro}>
+                <h2 id="gang-heading" className={styles.sectionTitle}>
+                  Meet the gang
+                </h2>
+                <p>
+                  An animated cartoon set in everyday Lagos. Seven moods, one lab
+                  coat each. Whatever kind of day it is, somebody in the gang is
+                  having it too.
+                </p>
+              </div>
+              <div className={styles.moodGrid}>
+                {moods.map((mood) => (
+                  <article
+                    className={`${styles.moodCard} ${mood.cardClass}`}
+                    key={mood.name}
+                  >
+                    <div className={styles.moodArtwork}>
+                      <MoodArtwork mood={mood} />
+                    </div>
+                    <div>
+                      <h3>{mood.name}</h3>
+                      <p>{mood.line}</p>
+                    </div>
+                  </article>
+                ))}
+                <Link href="#merch" className={styles.collectCard}>
                   <div>
-                    <h3>{mood.name}</h3>
-                    <p>{mood.line}</p>
+                    <h3>
+                      Collect
+                      <br />
+                      the
+                      <br />
+                      whole
+                      <br />
+                      gang
+                    </h3>
+                    <p>
+                      Every mood is also a plush bag charm. Clip your favourite on
+                      your bag.
+                    </p>
                   </div>
-                </article>
-              ))}
-              <Link href="#merch" className={styles.collectCard}>
-                <div>
-                  <h3>
-                    Collect
-                    <br />
-                    the
-                    <br />
-                    whole
-                    <br />
-                    gang
-                  </h3>
-                  <p>
-                    Every mood is also a plush bag charm. Clip your favourite on
-                    your bag.
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-2">
-                  See the merch
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </span>
-              </Link>
+                  <span className="inline-flex items-center gap-2">
+                    See the merch
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </Link>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </Reveal>
 
-        <DrJigglesMerchSection items={merchItems} />
+        <Reveal className="w-full">
+          <DrJigglesMerchSection items={merchItems} />
+        </Reveal>
       </main>
 
       <footer id="contact" className={styles.footer}>

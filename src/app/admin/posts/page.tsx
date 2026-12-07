@@ -4,12 +4,22 @@ import { prisma } from "@/lib/prisma";
 import { savePost, deletePost } from "@/actions/posts";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
+import { ActionError } from "@/components/admin/ActionError";
+import { ActionNotice } from "@/components/admin/ActionNotice";
+import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
-export default async function PostsPage() {
+export default async function PostsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ created?: string; updated?: string; error?: string }>;
+}) {
   await requireAdmin();
-  const posts = await prisma.post.findMany({ orderBy: { createdAt: "desc" }, take: 25 });
+  const [{ created, updated, error }, posts] = await Promise.all([
+    searchParams,
+    prisma.post.findMany({ orderBy: { createdAt: "desc" }, take: 25 }),
+  ]);
 
   return (
     <div className="flex flex-col gap-gutter-lg">
@@ -18,10 +28,21 @@ export default async function PostsPage() {
         subtitle="Publish blog stories and press updates to the storefront."
       />
 
+      <ActionError message={error} />
+      <ActionNotice
+        message={
+          created === "1"
+            ? "Post created successfully."
+            : updated === "1"
+              ? "Post updated successfully."
+              : undefined
+        }
+      />
+
       <form
         action={async (formData: FormData) => {
           "use server";
-          await savePost({
+          const result = await savePost({
             title: String(formData.get("title")),
             slug: String(formData.get("slug")),
             category: String(formData.get("category")),
@@ -30,6 +51,11 @@ export default async function PostsPage() {
             body: String(formData.get("body")),
             status: formData.get("status") === "PUBLISHED" ? "PUBLISHED" : "DRAFT",
           });
+          if (!result.ok) {
+            const message = Object.values(result.errors).flat()[0] ?? "Please check the post details.";
+            redirect(`/admin/posts?error=${encodeURIComponent(message)}`);
+          }
+          redirect("/admin/posts?created=1");
         }}
         className="rounded-xl border border-lavender-eyebrow/30 bg-light-surface-container-lowest p-gutter-lg shadow-sm grid max-w-3xl gap-gutter-md"
       >

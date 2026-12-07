@@ -2,7 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
+import {
+  ArrowRight,
+  Minus,
+  Plus,
+  ShoppingBag,
+  Trash as Trash2,
+  X,
+} from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { useCart } from "./CartProvider";

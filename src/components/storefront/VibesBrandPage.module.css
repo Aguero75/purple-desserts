@@ -81,6 +81,9 @@
 .navAction,
 .mobileNavLink,
 .mobileNavAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   color: var(--espresso);
   font-size: 12px;
   font-weight: 700;

@@ -42,7 +42,7 @@ export function WalkInForm({ products }: { products: CatalogProduct[] }) {
         setError(result.error);
         return;
       }
-      window.location.assign(`/admin/orders/${result.order.id}`);
+      window.location.assign(`/admin/orders/${result.order.id}?notice=walkInCreated`);
     } catch (saveError) {
       setError(
         saveError instanceof Error

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Send } from "lucide-react";
+import { PaperPlaneRight as Send } from "@phosphor-icons/react";
 import { z } from "zod";
 import { toast } from "react-toastify";
 import { LogoLoader } from "@/components/LogoLoader";

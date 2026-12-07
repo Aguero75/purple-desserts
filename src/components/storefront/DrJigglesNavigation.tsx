@@ -3,14 +3,23 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Menu, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowLeft,
+  Envelope,
+  Package,
+  TShirt,
+  UsersThree,
+  List as Menu,
+  X,
+} from "@phosphor-icons/react";
 import styles from "./DrJigglesBrandPage.module.css";
 
 const links = [
-  { href: "#meet-the-gang", label: "Meet the gang" },
-  { href: "#gummies", label: "Gummies" },
-  { href: "#contact", label: "Contact" },
-  { href: "#merch", label: "Merch", action: true },
+  { href: "#meet-the-gang", label: "Meet the gang", icon: UsersThree },
+  { href: "#gummies", label: "Gummies", icon: Package },
+  { href: "#contact", label: "Contact", icon: Envelope },
+  { href: "#merch", label: "Merch", icon: TShirt, action: true },
 ];
 
 export function DrJigglesNavigation() {
@@ -49,12 +58,13 @@ export function DrJigglesNavigation() {
         </div>
 
         <nav className={styles.desktopNav} aria-label="Dr. Jiggles navigation">
-          {links.map((link) => (
+          {links.map(({ icon: Icon, ...link }) => (
             <Link
               key={link.href}
               href={link.href}
               className={link.action ? styles.navAction : styles.navLink}
             >
+              <Icon size={15} aria-hidden="true" />
               {link.label}
             </Link>
           ))}
@@ -72,24 +82,31 @@ export function DrJigglesNavigation() {
         </button>
       </div>
 
-      {menuOpen && (
-        <nav
-          id="dr-jiggles-mobile-nav"
-          className={styles.mobileNav}
-          aria-label="Mobile Dr. Jiggles navigation"
-        >
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setMenuOpen(false)}
-              className={link.action ? styles.mobileNavAction : styles.mobileNavLink}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-      )}
+      <AnimatePresence initial={false}>
+        {menuOpen && (
+          <motion.nav
+            id="dr-jiggles-mobile-nav"
+            className={styles.mobileNav}
+            aria-label="Mobile Dr. Jiggles navigation"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {links.map(({ icon: Icon, ...link }) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className={link.action ? styles.mobileNavAction : styles.mobileNavLink}
+              >
+                <Icon size={15} aria-hidden="true" />
+                {link.label}
+              </Link>
+            ))}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

@@ -3,7 +3,7 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@phosphor-icons/react";
 import styles from "./VibesBrandPage.module.css";
 
 type FlavorCard = {

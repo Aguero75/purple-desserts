@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Package, Shirt } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Package,
+  TShirt as Shirt,
+} from "@phosphor-icons/react/ssr";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import {

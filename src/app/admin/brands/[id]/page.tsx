@@ -27,7 +27,7 @@ export default async function EditBrandPage({
       const message = Object.values(result.errors).flat()[0] ?? "Please check the brand details.";
       redirect(`/admin/brands/${id}?error=${encodeURIComponent(message)}`);
     }
-    redirect("/admin/brands");
+    redirect("/admin/brands?updated=1");
   }
   return (
     <div className="max-w-3xl">

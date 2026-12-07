@@ -36,7 +36,7 @@ export default async function EditMerchPage({
       inStock: formData.get("inStock") === "on",
       status: formData.get("status") === "PUBLISHED" ? "PUBLISHED" : "DRAFT",
     });
-    if (result.ok) redirect("/admin/merch");
+    if (result.ok) redirect("/admin/merch?updated=1");
     const message = Object.values(result.errors).flat()[0] ?? "Please check the merch details.";
     redirect(`/admin/merch/${id}?error=${encodeURIComponent(message)}`);
   }

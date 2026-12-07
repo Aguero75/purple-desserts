@@ -27,7 +27,7 @@ export default async function EditPromoPage({
   async function save(formData: FormData) {
     "use server";
     const result = await updatePromoFromForm(id, formData);
-    if (result.ok) redirect("/admin/promos");
+    if (result.ok) redirect("/admin/promos?updated=1");
     redirect(`/admin/promos/${id}?error=${encodeURIComponent(result.error)}`);
   }
 
