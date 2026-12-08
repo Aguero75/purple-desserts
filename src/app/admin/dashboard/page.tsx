@@ -171,7 +171,7 @@ export default async function DashboardPage({
       </form>
 
       {/* KPI Cards */}
-      <div className="grid gap-gutter-lg sm:grid-cols-3">
+      <div className="grid gap-gutter-lg sm:grid-cols-2 xl:grid-cols-3">
         <div className="rounded-xl border border-lavender-eyebrow/30 bg-light-surface-container-lowest p-gutter-lg shadow-sm flex flex-col gap-1">
           <p className="font-label text-label-sm uppercase text-ink-muted">Revenue</p>
           <p className="font-headline text-headline-lg-mobile md:text-headline-md text-royal-purple tabular-nums">
@@ -214,7 +214,7 @@ export default async function DashboardPage({
       <AnalyticsCharts daily={daily} sources={sources} />
 
       {/* Top Products & Top Brands */}
-      <div className="grid gap-gutter-lg md:grid-cols-2">
+      <div className="grid gap-gutter-lg xl:grid-cols-2">
         <section className="rounded-xl border border-lavender-eyebrow/30 bg-light-surface-container-lowest p-gutter-lg shadow-sm">
           <h2 className="font-headline text-title-lg text-ink-purple">Top products</h2>
           {topProducts.length === 0 ? (
