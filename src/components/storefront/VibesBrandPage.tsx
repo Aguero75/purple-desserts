@@ -72,16 +72,19 @@ const barFlavors = [
     name: "Oat Meal & Creamy Milk",
     description: "Hearty toasted oats and smooth creamy milk.",
     tone: "honey" as const,
+    image: "/brands/vibes/oatmeal.png",
   },
   {
     name: "Dark Chocolate & Roasted Nuts",
     description: "Rich dark chocolate layered with crunchy roasted nuts.",
     tone: "espresso" as const,
+    image: "/brands/vibes/milk-chocolate.png",
   },
   {
     name: "Raw Honey & Mixed Nuts",
     description: "Pure raw honey binding a crisp mixed nut crunch.",
     tone: "berry" as const,
+    image: "/brands/vibes/undiluted-honey.png",
   },
 ];
 
@@ -218,8 +221,8 @@ export function VibesBrandPage({
                 </h1>
                 <p>everywhere you go</p>
                 <p>
-                  VIBES nut clusters and snack bars, made in Nigeri. Grab a pouch
-                  for the table or a bar for the pocket.
+                  VIBES nut clusters and snack bars, made in Nigeri. Grab a
+                  pouch for the table or a bar for the pocket.
                 </p>
                 <div className={styles.heroActions}>
                   <Link href="#flavours" className={styles.primaryButton}>
@@ -258,7 +261,10 @@ export function VibesBrandPage({
           >
             <div className={`${styles.container} ${styles.pills}`}>
               {flavorPills.map((pill) => (
-                <span className={`${styles.pill} ${pill.tone}`} key={pill.label}>
+                <span
+                  className={`${styles.pill} ${pill.tone}`}
+                  key={pill.label}
+                >
                   {pill.label}
                 </span>
               ))}
@@ -304,7 +310,7 @@ export function VibesBrandPage({
                 description:
                   "Crunchy nut clusters in undiluted honey. 250g pouch.",
                 price: clusterPrice,
-                image: "/brands/vibes/undiluted-honey.png",
+                image: "/assets/vibes_pouch_purple_honey.png",
                 imageAlt: "VIBES Undiluted Honey 250g nut clusters pouch",
                 tone: "honey",
               },
@@ -313,8 +319,17 @@ export function VibesBrandPage({
                 description:
                   "Crunchy nut clusters wrapped in milk chocolate. 250g pouch.",
                 price: clusterPrice,
-                image: "/brands/vibes/milk-chocolate.png",
+                image: "/assets/vibes_pouch_pink_chocolate.png",
                 imageAlt: "VIBES Milk Chocolate 250g nut clusters pouch",
+                tone: "espresso",
+              },
+              {
+                name: "Oatmeal",
+                description:
+                  "Crunchy nut clusters wrapped in oatmeal. 250g pouch.",
+                price: clusterPrice,
+                image: "/assets/vibes_pouch_cream_honey.png",
+                imageAlt: "VIBES Oatmeal 250g nut clusters pouch",
                 tone: "espresso",
               },
             ]}
@@ -374,8 +389,8 @@ export function VibesBrandPage({
                   We started with nut clusters and snack bars, with honey,
                   chocolate, roasted nuts and oats, because a good snack should
                   travel anywhere and still feel like a treat. We want Nigerian
-                  brands sitting on the same shelves as the best in the world, and
-                  VIBES is one of the first.
+                  brands sitting on the same shelves as the best in the world,
+                  and VIBES is one of the first.
                 </p>
                 <div className={styles.storyLinks}>
                   <span>A product of Purple Desserts Limited</span>
@@ -385,7 +400,10 @@ export function VibesBrandPage({
                     rel="noopener noreferrer"
                   >
                     Visit Purpledesserts.com.ng
-                    <ExternalLink className="ml-1 inline h-4 w-4" aria-hidden="true" />
+                    <ExternalLink
+                      className="ml-1 inline h-4 w-4"
+                      aria-hidden="true"
+                    />
                   </a>
                 </div>
               </div>
