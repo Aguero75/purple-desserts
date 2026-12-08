@@ -19,7 +19,7 @@ export function AnalyticsCharts({
   sources: Array<{ source: string; orders: number; revenue: number }>;
 }) {
   return (
-    <div className="grid gap-gutter-lg lg:grid-cols-2">
+    <div className="grid gap-gutter-lg xl:grid-cols-2">
       <section className="h-80 rounded-xl border border-lavender-eyebrow/30 bg-light-surface-container-lowest p-gutter-lg shadow-sm">
         <h2 className="mb-3 font-headline text-title-lg text-ink-purple">Revenue by Lagos day</h2>
         <ResponsiveContainer width="100%" height="88%">
