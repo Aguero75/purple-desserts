@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { savePost } from "@/actions/posts";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { ActionError } from "@/components/admin/ActionError";
+import { ImageUploader } from "@/components/admin/ImageUploader";
 
 export const dynamic = "force-dynamic";
 
@@ -88,14 +89,10 @@ export default async function EditPostPage({
               className="rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-ink-purple"
             />
           </label>
-          <label className="flex flex-col gap-1 font-label text-label-md text-ink-purple">
-            Cover image URL (optional)
-            <input
-              name="imageUrl"
-              defaultValue={post.imageUrl ?? ""}
-              className="rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-ink-purple"
-            />
-          </label>
+          <div className="flex flex-col gap-1 font-label text-label-md text-ink-purple">
+            <label htmlFor="imageUrl-file">Cover image (optional)</label>
+            <ImageUploader name="imageUrl" defaultValue={post.imageUrl ?? ""} />
+          </div>
         </div>
 
         <label className="flex flex-col gap-1 font-label text-label-md text-ink-purple">

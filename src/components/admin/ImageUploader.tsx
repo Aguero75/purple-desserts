@@ -56,6 +56,7 @@ export function ImageUploader({
   return (
     <div className="space-y-2">
       <input
+        id={`${name}-file`}
         type="file"
         accept="image/jpeg,image/png,image/webp,image/avif"
         onChange={handleFileChange}

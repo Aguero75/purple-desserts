@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/admin/PageHeader";
 import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { ActionError } from "@/components/admin/ActionError";
 import { ActionNotice } from "@/components/admin/ActionNotice";
+import { ImageUploader } from "@/components/admin/ImageUploader";
 import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
@@ -79,11 +80,10 @@ export default async function PostsPage({
             placeholder="Category (e.g. NEW LAUNCH)"
             className="rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-ink-purple placeholder:text-ink-muted/60 focus:border-royal-purple focus:ring-2 focus:ring-royal-purple/20"
           />
-          <input
-            name="imageUrl"
-            placeholder="Cover image URL (optional)"
-            className="rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2.5 font-body text-body-md text-ink-purple placeholder:text-ink-muted/60 focus:border-royal-purple focus:ring-2 focus:ring-royal-purple/20"
-          />
+          <div className="flex flex-col gap-1 font-label text-label-md text-ink-purple">
+            <label htmlFor="imageUrl-file">Cover image (optional)</label>
+            <ImageUploader name="imageUrl" />
+          </div>
         </div>
         <textarea
           name="excerpt"
