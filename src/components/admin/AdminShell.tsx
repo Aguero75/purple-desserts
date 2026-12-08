@@ -53,7 +53,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   if (pathname === "/admin/login") return <>{children}</>;
 
   return (
-    <div className="min-h-screen bg-lavender-mist text-ink-purple md:grid md:grid-cols-[256px_minmax(0,1fr)]">
+    <div className="min-h-screen bg-lavender-mist text-ink-purple md:flex">
       <ToastContainer
         position="bottom-right"
         autoClose={3000}
@@ -94,7 +94,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <aside
         className={`${
           mobileOpen ? "block" : "hidden"
-        } admin-scrollbar-hidden md:flex md:flex-col md:justify-between bg-gradient-to-b from-royal-purple to-royal-purple-bright text-light-on-primary p-4 md:p-5 md:sticky md:top-0 md:h-screen md:self-start md:overflow-y-auto`}
+        } admin-scrollbar-hidden md:flex md:w-64 md:flex-none md:flex-col md:justify-between bg-gradient-to-b from-royal-purple to-royal-purple-bright text-light-on-primary p-4 md:p-5 md:sticky md:top-0 md:h-screen md:self-start md:overflow-y-auto`}
       >
         <div>
           <Link
@@ -159,7 +159,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Main Content */}
-      <main className="min-w-0 p-4 sm:p-6 lg:p-8">
+      <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
         <div className="max-w-6xl mx-auto">{children}</div>
       </main>
     </div>
