@@ -116,21 +116,25 @@ export default async function HomePage() {
           {/* Featured products */}
           <div className="lg:col-span-6 flex items-center justify-center py-4">
             <Reveal image>
-                <div
-                  className={`${styles.productPair} flex items-center justify-center gap-3 sm:gap-6`}
-                >
-                  {featuredProducts.map((product, index) => (
-                    <Image
-                      key={product.id}
-                      src={product.images[0]}
-                      alt={product.name}
-                      width={750}
-                      height={800}
-                      priority={index === 0}
-                      className={`${styles.productImage} ${index === 0 ? styles.productLeft : styles.productRight} h-52 w-36 object-contain sm:h-72 sm:w-52`}
-                    />
-                  ))}
-                </div>
+              <div
+                className={`${styles.productPair} flex items-center justify-center gap-3 sm:gap-6`}
+              >
+                {featuredProducts.map((product, index) => (
+                  <Image
+                    key={product.id}
+                    src={product.images[0]}
+                    alt={product.name}
+                    width={750}
+                    height={800}
+                    priority={index === 0}
+                    className={`${styles.productImage} ${index === 0 ? styles.productLeft : styles.productRight} h-52 w-36 object-contain sm:h-72 sm:w-52`}
+                    style={{
+                      WebkitBoxReflect:
+                        "below 10px linear-gradient(transparent, rgba(0, 0, 0, 0.4))",
+                    }}
+                  />
+                ))}
+              </div>
             </Reveal>
           </div>
         </div>
@@ -172,9 +176,9 @@ export default async function HomePage() {
                 Every product deserves a brand of its own
               </h2>
               <p className="font-body text-body-md text-ink-muted text-pretty">
-                Each Purple Desserts brand has its own personality, its own story
-                and its own world. Step inside, and watch the family grow into
-                more categories.
+                Each Purple Desserts brand has its own personality, its own
+                story and its own world. Step inside, and watch the family grow
+                into more categories.
               </p>
             </div>
 
@@ -239,7 +243,10 @@ export default async function HomePage() {
                             className="inline-flex items-center gap-2 font-label text-label-lg text-royal-purple underline underline-offset-4 hover:text-light-secondary"
                           >
                             Enter the world of {brand.name}
-                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                            <ArrowRight
+                              className="h-4 w-4"
+                              aria-hidden="true"
+                            />
                           </Link>
                         </footer>
                       </article>
@@ -300,10 +307,10 @@ export default async function HomePage() {
                 The next great global food brands can come from Nigeria.
               </h2>
               <p className="font-body text-body-md text-ink-muted text-pretty">
-                Purple Desserts Limited is a food innovation company. We turn bold
-                ideas into products, and products into brands, with Nigerian
-                flavour, humour and ambition at the centre. We are building the
-                company that proves it.
+                Purple Desserts Limited is a food innovation company. We turn
+                bold ideas into products, and products into brands, with
+                Nigerian flavour, humour and ambition at the centre. We are
+                building the company that proves it.
               </p>
             </div>
 
@@ -372,8 +379,8 @@ export default async function HomePage() {
                     Create
                   </h4>
                   <p className="font-body text-body-sm text-ink-muted text-pretty">
-                    We turn bold ideas into products people crave, from the first
-                    recipe to the final pack.
+                    We turn bold ideas into products people crave, from the
+                    first recipe to the final pack.
                   </p>
                 </div>
                 <div className="h-full bg-lavender-tint rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
@@ -385,8 +392,8 @@ export default async function HomePage() {
                     Build
                   </h4>
                   <p className="font-body text-body-sm text-ink-muted text-pretty">
-                    We give every product a brand with a personality, a story and
-                    a loyal following.
+                    We give every product a brand with a personality, a story
+                    and a loyal following.
                   </p>
                 </div>
                 <div className="h-full bg-lavender-tint rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
@@ -434,8 +441,8 @@ export default async function HomePage() {
               </h2>
               <p className="font-body text-body-md text-ink-muted text-pretty">
                 Purple Desserts Limited was founded in Lagos to build
-                confectionery and snack brands that feel fun, familiar and proudly
-                Nigerian.
+                confectionery and snack brands that feel fun, familiar and
+                proudly Nigerian.
               </p>
               <div className="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
                 <span className="rounded-full bg-lavender-tint text-royal-purple px-4 py-1.5 font-label text-label-sm">
@@ -468,8 +475,8 @@ export default async function HomePage() {
                 Stock Purple Desserts brands
               </h2>
               <p className="font-body text-body-md text-lavender-light max-w-md text-pretty">
-                Tell us about your store or distribution network and we will send
-                our wholesale price list and minimum order details.
+                Tell us about your store or distribution network and we will
+                send our wholesale price list and minimum order details.
               </p>
               <ul className="flex flex-col gap-gutter-sm pt-gutter-xs">
                 <li className="flex items-center gap-gutter-sm">
@@ -621,9 +628,9 @@ export default async function HomePage() {
                     </span>
                   </div>
                   <p className="font-body text-body-md text-ink-purple text-pretty">
-                    Purple Desserts delivers display-ready cartons on time and the
-                    wholesale margins work really well for our retail partners
-                    across the mainland.
+                    Purple Desserts delivers display-ready cartons on time and
+                    the wholesale margins work really well for our retail
+                    partners across the mainland.
                   </p>
                 </div>
                 <footer className="flex items-center gap-gutter-sm pt-gutter-xs border-t border-lavender-eyebrow/25">
@@ -712,7 +719,10 @@ export default async function HomePage() {
                           />
                         </h3>
                         <span className="inline-flex items-center gap-1.5 font-body text-body-sm text-ink-muted">
-                          <CalendarDays className="h-4 w-4" aria-hidden="true" />
+                          <CalendarDays
+                            className="h-4 w-4"
+                            aria-hidden="true"
+                          />
                           {post.date}
                         </span>
                       </div>
